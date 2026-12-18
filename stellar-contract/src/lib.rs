@@ -1,4 +1,5 @@
 #![no_std]
+#![warn(missing_docs)]
 //! Scavenger Stellar Contract - main contract entry point.
 
 // ── Core contract modules ─────────────────────────────────────────────────────
@@ -136,7 +137,7 @@ pub use types::{
     Auction, BatchStatus, CarbonListing, CertificationLevel, Challenge, ChallengeProgress, ChallengeStatus,
     CollectionRoute, ComplianceReport, ComplianceStatus, ContaminationReport, Dispute, DisputeStatus, GlobalMetrics,
     GradeRecord, Incentive, LeaderboardEntry, LocationRecord, Material, MaterialComposition, Milestone,
-    OptionalWasteType, ParticipantRole, PendingTransfer, PendingTransferStatus, PerformanceSnapshot,
+    OptionalWasteType, ParticipantRole, PendingTransfer, PendingTransferStatus, PerformanceSnapshot, Role,
     PermissionAuditEntry, PermissionType, ProcessingRecord, ProcessingStatus, QualityScore, ReconciliationRecord,
     RecyclingGoal, RecyclingStats, RegulatoryValidation, ReportPeriod, ReputationBadge, RouteStatus,
     SeasonalMultiplier, SubstitutionRecord, TransactionStats, TransferApproval, TransferApprovalStatus,

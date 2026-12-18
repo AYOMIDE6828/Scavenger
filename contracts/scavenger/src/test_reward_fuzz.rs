@@ -29,7 +29,14 @@ fn calc_reward(
 }
 
 proptest! {
-    #![proptest_config(ProptestConfig::with_cases(2048))]
+    #![proptest_config(ProptestConfig {
+        cases: 2048,
+        // Fixed seed for reproducibility — issue #1895.
+        // Changing this value will alter which inputs are generated;
+        // update it only when deliberately refreshing the corpus.
+        rng_seed: proptest::test_runner::RngSeed::Fixed(0xDEAD_BEEF_CAFE_1234),
+        ..ProptestConfig::default()
+    })]
 
     /// Invariant 1: total_distributed never exceeds total_reward.
     /// Invariant 2: recycler_amount is always non-negative.
