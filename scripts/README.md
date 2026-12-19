@@ -38,7 +38,6 @@ canonical implementation.
 | `test-disaster-recovery.sh`  | Full DR drill: locate latest S3 backup, restore to a test DB, validate, clean up.           | Ops (monthly) |
 | `check-line-endings.sh`      | Scan the working tree for CRLF files; exit 1 if any found.                                  | CI pre-commit |
 | `normalize-line-endings.sh`  | Convert all CRLF to LF across tracked text files.                                           | Local         |
-| `validate-error-messages.sh` | Ensure every `new Error(...)` message starts with uppercase and ends with `.`.              | CI            |
 | `secret-detection.sh`        | Run gitleaks, categorise findings, write remediation suggestions, optionally install hooks. | CI / local    |
 | `check-adr-links.sh`         | Verify that ADR documents cross-link correctly.                                             | CI            |
 | `check-api-reference.sh`     | Verify API reference documentation is up to date.                                           | CI            |

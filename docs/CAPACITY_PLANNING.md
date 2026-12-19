@@ -86,11 +86,11 @@ Prometheus alerting rules monitor capacity metrics:
 Regular capacity reports provide visibility into utilization trends:
 
 ```bash
-# Generate weekly capacity report
-./scripts/capacity-report.sh
+# Generate capacity forecast and per-metric reports (default: prod, 90 days history)
+./scripts/capacity-forecast.sh
 
-# Generate report for specific environment
-ENVIRONMENT=staging ./scripts/capacity-report.sh
+# Generate reports for a specific environment (reports land in OUTPUT_DIR)
+ENVIRONMENT=staging OUTPUT_DIR=./capacity-reports ./scripts/capacity-forecast.sh
 ```
 
 ### Report Contents
