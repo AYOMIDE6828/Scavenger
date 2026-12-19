@@ -5,6 +5,9 @@
     "scripts": {
         "test:integration": "pnpm --filter scavenger-integration-tests test",
         "test:root": "vitest run __tests__",
+        "audit": "pnpm run audit:js && pnpm run audit:rust",
+        "audit:js": "pnpm audit --audit-level=high",
+        "audit:rust": "cargo audit --deny warnings",
         "format": "./frontend/node_modules/.bin/prettier --write .",
         "format:check": "./frontend/node_modules/.bin/prettier --check ."
     },
