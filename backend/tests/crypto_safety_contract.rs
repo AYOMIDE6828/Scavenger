@@ -11,11 +11,17 @@ fn ciphertext_round_trip_and_tampering_are_consistent() {
 
     let mut changed = encrypted.clone();
     changed.ciphertext[0] ^= 1;
-    assert!(matches!(decrypt(&changed, &key), Err(CryptoError::IntegrityCheckFailed)));
+    assert!(matches!(
+        decrypt(&changed, &key),
+        Err(CryptoError::IntegrityCheckFailed)
+    ));
 
     let mut changed = encrypted.clone();
     changed.hmac[0] ^= 1;
-    assert!(matches!(decrypt(&changed, &key), Err(CryptoError::IntegrityCheckFailed)));
+    assert!(matches!(
+        decrypt(&changed, &key),
+        Err(CryptoError::IntegrityCheckFailed)
+    ));
 
     let mut changed = encrypted;
     changed.iv[0] ^= 1;

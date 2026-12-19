@@ -46,7 +46,8 @@ describe('wallet service boundary', () => {
 
   it('keeps the initial wallet state shape that the store relies on', () => {
     const serviceSource = readFileSync(SERVICE_FILE, 'utf8')
-    const block = serviceSource.match(/export const initialWalletState[^=]*= \{([\s\S]*?)\}/)?.[1] ?? ''
+    const block =
+      serviceSource.match(/export const initialWalletState[^=]*= \{([\s\S]*?)\}/)?.[1] ?? ''
     const keys = [...block.matchAll(/^\s*(\w+):/gm)].map((m) => m[1]).sort()
     expect(keys).toEqual(['address', 'error', 'isConnected', 'isInstalled', 'isLoading'])
   })

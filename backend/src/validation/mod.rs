@@ -65,7 +65,7 @@ pub fn validate_required(value: &str, field: &str) -> Option<ValidationError> {
 }
 
 pub fn validate_min_length(value: &str, field: &str, min: usize) -> Option<ValidationError> {
-    if value.len() < min {
+    if value.chars().count() < min {
         Some(ValidationError {
             field: field.to_string(),
             message: format!("{} must be at least {} characters", field, min),
@@ -103,14 +103,27 @@ pub fn validate_pagination(page: u32, limit: u32) -> Vec<ValidationError> {
     errors
 }
 
+/// Structural email check: exactly one `@`, a non-empty local part, no
+/// whitespace, and a domain containing a `.` that is neither first nor last.
 pub fn validate_email(email: &str) -> Option<ValidationError> {
-    if !email.contains('@') || !email.contains('.') {
+    let valid = match email.split_once('@') {
+        Some((local, domain)) => {
+            !local.is_empty()
+                && !domain.contains('@')
+                && !email.chars().any(char::is_whitespace)
+                && domain.contains('.')
+                && !domain.starts_with('.')
+                && !domain.ends_with('.')
+        }
+        None => false,
+    };
+    if valid {
+        None
+    } else {
         Some(ValidationError {
             field: "email".to_string(),
             message: "invalid email format".to_string(),
         })
-    } else {
-        None
     }
 }
 
@@ -139,7 +152,7 @@ pub fn validate_doc_type(doc_type: &str) -> Option<ValidationError> {
             message: "doc_type is required".to_string(),
         });
     }
-    if trimmed.len() > crate::services::verification::MAX_DOC_TYPE_LEN {
+    if trimmed.chars().count() > crate::services::verification::MAX_DOC_TYPE_LEN {
         return Some(ValidationError {
             field: "doc_type".to_string(),
             message: format!(
@@ -227,7 +240,7 @@ pub fn validate_waste_weight(weight: u64) -> Option<ValidationError> {
 /// Validates a display name: 1–100 chars, letters/digits/spaces/hyphens only.
 pub fn validate_name(name: &str) -> Option<ValidationError> {
     let trimmed = name.trim();
-    if trimmed.is_empty() || trimmed.len() > 100 {
+    if trimmed.is_empty() || trimmed.chars().count() > 100 {
         return Some(ValidationError {
             field: "name".to_string(),
             message: "name must be between 1 and 100 characters".to_string(),
@@ -242,9 +255,14 @@ pub fn validate_name(name: &str) -> Option<ValidationError> {
     None
 }
 
-/// Trims whitespace and removes control characters.
+/// Removes control characters, then trims surrounding whitespace.
+///
+/// The order matters: trimming first would leave whitespace exposed when a
+/// control character sits at the edge (e.g. `"\x00 a"` -> `" a"`), making the
+/// function non-idempotent.
 pub fn sanitize_string(s: &str) -> String {
-    s.trim().chars().filter(|c| !c.is_control()).collect()
+    let stripped: String = s.chars().filter(|c| !c.is_control()).collect();
+    stripped.trim().to_string()
 }
 
 /// A single field-level rule applied to a JSON payload, in the spirit of a
@@ -261,6 +279,14 @@ pub type FieldRule = Box<dyn Fn(&Value) -> Option<String> + Send + Sync>;
 #[derive(Default)]
 pub struct Schema {
     rules: Vec<(&'static str, FieldRule)>,
+}
+
+impl std::fmt::Debug for Schema {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // Rules are closures and cannot be printed; show the field names instead.
+        let fields: Vec<&str> = self.rules.iter().map(|(field, _)| *field).collect();
+        f.debug_struct("Schema").field("fields", &fields).finish()
+    }
 }
 
 impl Schema {

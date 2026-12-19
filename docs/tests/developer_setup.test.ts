@@ -4,13 +4,19 @@ import { describe, expect, it } from 'vitest'
 import { expectLocalFiles, read, root } from './markdown'
 
 function commands(markdown: string) {
-  return Array.from(markdown.matchAll(/^```(?:bash|sh|shell|console)?[ \t]*\r?\n([\s\S]*?)^```/gm),
-    match => match[1]).join('\n').replace(/^\s*\$ /gm, '')
+  return Array.from(
+    markdown.matchAll(/^```(?:bash|sh|shell|console)?[ \t]*\r?\n([\s\S]*?)^```/gm),
+    (match) => match[1]
+  )
+    .join('\n')
+    .replace(/^\s*\$ /gm, '')
 }
 
 describe('Developer quickstart (#1823)', () => {
-  const sections = read('README.md').split(/^## /m).slice(1)
-    .filter(section => /^(?:developer setup|quick[ -]?start|getting started)\b/i.test(section))
+  const sections = read('README.md')
+    .split(/^## /m)
+    .slice(1)
+    .filter((section) => /^(?:developer setup|quick[ -]?start|getting started)\b/i.test(section))
   const setup = sections[0] ?? ''
   const shell = commands(setup)
 
@@ -22,7 +28,9 @@ describe('Developer quickstart (#1823)', () => {
   })
 
   it('shows a usable clone URL, stack startup and verification step', () => {
-    expect(shell).toMatch(/git clone (?:https:\/\/github\.com\/|git@github\.com:)Xoulomon\/Scavenger(?:\.git)?(?:\s|$)/i)
+    expect(shell).toMatch(
+      /git clone (?:https:\/\/github\.com\/|git@github\.com:)Xoulomon\/Scavenger(?:\.git)?(?:\s|$)/i
+    )
     expect(shell).toMatch(/docker compose\b.*\bup\b/)
     expect(shell).toMatch(/verify-setup\.sh|docker compose ps|curl .*health|cargo test/)
   })
@@ -35,9 +43,10 @@ describe('Developer quickstart (#1823)', () => {
   })
 
   it('does not repeat the full clone-to-start sequence in other setup guides', () => {
-    const guides = readdirSync(resolve(root, 'docs'))
-      .filter(name => /(?:setup|onboarding|getting-started).*\.md$/i.test(name))
-    const duplicates = guides.filter(name => {
+    const guides = readdirSync(resolve(root, 'docs')).filter((name) =>
+      /(?:setup|onboarding|getting-started).*\.md$/i.test(name)
+    )
+    const duplicates = guides.filter((name) => {
       const examples = commands(read(`docs/${name}`))
       return /^git clone\b/m.test(examples) && /^docker compose\b.*\bup\b/m.test(examples)
     })

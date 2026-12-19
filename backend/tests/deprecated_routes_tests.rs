@@ -5,8 +5,7 @@
 use std::{fs, path::Path};
 
 fn production_router() -> String {
-    fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("src/main.rs"))
-        .expect("main.rs is readable")
+    fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("src/main.rs")).expect("main.rs is readable")
 }
 
 #[test]
