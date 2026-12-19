@@ -456,7 +456,7 @@ The Indexer API is **unauthenticated** by default. For production deployments be
 ### Indexer API
 
 > **Deployment note for external consumers.** The indexer ships a Redis-backed
-> `RateLimiter` (`indexer/src/rate-limit/rate-limiter.ts`) with per-tier, per-endpoint
+> `RateLimiter` (`indexer/src/rate-limit/rateLimiter.ts`) with per-tier, per-endpoint
 > windows plus whitelist/blacklist support, but **it is not currently attached to the
 > HTTP server** — a stock `npm start` serves requests unthrottled. Public deployments
 > are expected to enforce limits at the ingress/gateway layer, or to wire the limiter

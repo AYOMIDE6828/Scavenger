@@ -1,5 +1,5 @@
-import { RedisCache } from './redis-client'
-import { CacheManager } from './cache-manager'
+import { RedisCache } from './redisClient'
+import { CacheManager } from './cacheManager'
 
 export { RedisCache, CacheManager }
-export type { CacheConfig } from './redis-client'
+export type { CacheConfig } from './redisClient'

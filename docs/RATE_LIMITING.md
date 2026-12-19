@@ -37,4 +37,4 @@ When rate limited, the API returns HTTP `429` with a plain-text body. Clients sh
 
 Each request timestamp is stored in an in-memory bucket keyed by `<ip>:<window>`. On every request, timestamps older than the window duration are evicted, and the remaining count is compared against the limit. This avoids the burst problem of fixed-window counters.
 
-For production deployments with multiple instances, replace the in-memory store with a shared Redis-backed implementation (see `indexer/src/rate-limit/rate-limiter.ts` for a Redis reference implementation).
+For production deployments with multiple instances, replace the in-memory store with a shared Redis-backed implementation (see `indexer/src/rate-limit/rateLimiter.ts` for a Redis reference implementation).

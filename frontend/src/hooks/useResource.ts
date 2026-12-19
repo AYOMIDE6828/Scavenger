@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react'
-import { useAsync, type AsyncState } from './useAsync'
+
+import { type AsyncState, useAsync } from './useAsync'
 
 export interface UseResourceReturn<T> extends AsyncState<T> {
   reload: () => Promise<T | undefined>
@@ -47,7 +48,7 @@ export function useResource<T>(
   const { run, reset: _reset, ...state } = useAsync(fetcher)
 
   // `run` is stable and always calls the latest fetcher; deps control refetch
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the caller supplies deps to control refetch; `run` is stable and reads the latest fetcher
   const reload = useCallback(() => run(), deps)
 
   useEffect(() => {

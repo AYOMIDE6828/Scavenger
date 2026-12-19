@@ -1,19 +1,20 @@
-import { useState, useMemo } from 'react'
+import { BarChart2, FileText, Shield, Vote } from 'lucide-react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Vote, FileText, Shield, BarChart2 } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+
 import { Button } from '@/components/ui/Button'
-import { useAppTitle } from '@/hooks/useAppTitle'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { StatusBadge } from '@/design-system'
+import { useAppTitle } from '@/hooks/useAppTitle'
 import {
-  createProposal,
-  getProposals,
   castVote,
-  vetoProposal,
-  tallyVotes,
+  createProposal,
   getGovernanceStats,
+  getProposals,
   type Proposal,
   type ProposalCategory,
+  tallyVotes,
+  vetoProposal,
   type VoteChoice
 } from '@/lib/governance'
 
@@ -191,11 +192,11 @@ export function GovernancePage() {
 
   const proposals = useMemo(
     () => getProposals(filter === 'all' ? undefined : filter),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refresh is a manual re-fetch trigger; the getter itself reads no props or state
     [filter, refresh]
   )
 
-  const stats = useMemo(() => getGovernanceStats(), [refresh]) // eslint-disable-line react-hooks/exhaustive-deps
+  const stats = useMemo(() => getGovernanceStats(), [refresh]) // eslint-disable-line react-hooks/exhaustive-deps -- refresh is a manual re-fetch trigger; the getter reads no props or state
 
   function handleVote(id: string, choice: VoteChoice) {
     try {

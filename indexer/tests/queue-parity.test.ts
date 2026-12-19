@@ -7,7 +7,7 @@
  */
 
 import { PRODUCER_JOB_TYPES, CONSUMER_JOB_TYPES } from '../src/jobs'
-import { JobQueue } from '../src/jobs/job-queue'
+import { JobQueue } from '../src/jobs/jobQueue'
 
 describe('Job queue parity (#795)', () => {
   // ── Static registry parity ────────────────────────────────────────────────

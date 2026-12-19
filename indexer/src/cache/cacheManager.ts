@@ -1,4 +1,4 @@
-import { RedisCache } from './redis-client'
+import { RedisCache } from './redisClient'
 
 export class CacheManager {
   private cache: RedisCache

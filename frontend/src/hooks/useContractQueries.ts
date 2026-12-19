@@ -14,7 +14,7 @@
 import { WasteType } from '@/api/types'
 import { useContractQuery } from '@/hooks/useContractQuery'
 import { cacheKeys } from '@/lib/cacheKeys'
-import { queryCachePolicy } from '@/lib/queryClient'
+import { queryCachePolicy } from '@/lib/queryCachePolicy'
 
 /**
  * Query participant data by address.

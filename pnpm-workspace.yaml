@@ -13,12 +13,9 @@ packages:
 allowBuilds:
   '@firebase/util': true
   core-js: true
-  core-js-pure: true
-  cpu-features: true
   esbuild: true
   msw: true
   protobufjs: true
-  ssh2: true
   unrs-resolver: true
   # Transitive install scripts that are not needed in CI. Listed explicitly as
   # false so `pnpm install --frozen-lockfile` does not fail with

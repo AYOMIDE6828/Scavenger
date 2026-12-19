@@ -94,7 +94,7 @@ export function useRegistrationForm() {
     if (step === 4 && !draft.latitude && !draft.longitude) {
       requestGeolocation()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- geolocation is requested only when the wizard reaches step 4; re-running on other requestGeolocation changes would re-prompt the user
   }, [step])
 
   // ---- File dropzones ----
