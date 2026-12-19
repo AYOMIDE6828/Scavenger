@@ -1,18 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import axios from 'axios'
-
-const API_URL = process.env.API_URL || 'http://localhost:3000/api'
+import { API_URL, registerParticipant } from './support/api'
 
 describe('Event Handling Integration', () => {
   it('should emit participant registered event', async () => {
     const userId = `event_test_${Date.now()}`
 
-    const response = await axios.post(`${API_URL}/participants/register`, {
+    const response = await registerParticipant({
       address: userId,
       role: 'recycler',
-      name: 'Event Test',
-      lat: 0,
-      lon: 0
+      name: 'Event Test'
     })
 
     expect(response.status).toBe(200)
@@ -23,13 +20,7 @@ describe('Event Handling Integration', () => {
     const userId = `waste_event_${Date.now()}`
 
     // Register first
-    await axios.post(`${API_URL}/participants/register`, {
-      address: userId,
-      role: 'recycler',
-      name: 'Waste Event Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: userId, role: 'recycler', name: 'Waste Event Test' })
 
     // Submit waste
     const response = await axios.post(`${API_URL}/waste/submit`, {
@@ -49,21 +40,9 @@ describe('Event Handling Integration', () => {
     const collector = `collector_event_${Date.now()}`
 
     // Register participants
-    await axios.post(`${API_URL}/participants/register`, {
-      address: recycler,
-      role: 'recycler',
-      name: 'Recycler',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: recycler, role: 'recycler', name: 'Recycler' })
 
-    await axios.post(`${API_URL}/participants/register`, {
-      address: collector,
-      role: 'collector',
-      name: 'Collector',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: collector, role: 'collector', name: 'Collector' })
 
     // Submit waste
     const wasteRes = await axios.post(`${API_URL}/waste/submit`, {
@@ -92,13 +71,7 @@ describe('Event Handling Integration', () => {
     const manufacturer = `mfr_event_${Date.now()}`
 
     // Register
-    await axios.post(`${API_URL}/participants/register`, {
-      address: manufacturer,
-      role: 'manufacturer',
-      name: 'Manufacturer',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: manufacturer, role: 'manufacturer', name: 'Manufacturer' })
 
     // Create incentive
     const response = await axios.post(`${API_URL}/incentives/create`, {
@@ -116,12 +89,10 @@ describe('Event Handling Integration', () => {
     const userId = `order_test_${Date.now()}`
 
     // Register
-    const regRes = await axios.post(`${API_URL}/participants/register`, {
+    const regRes = await registerParticipant({
       address: userId,
       role: 'recycler',
-      name: 'Order Test',
-      lat: 0,
-      lon: 0
+      name: 'Order Test'
     })
 
     // Submit waste
@@ -141,12 +112,10 @@ describe('Event Handling Integration', () => {
     const userId = `listener_test_${Date.now()}`
 
     // Subscribe to events (if supported)
-    const response = await axios.post(`${API_URL}/participants/register`, {
+    const response = await registerParticipant({
       address: userId,
       role: 'recycler',
-      name: 'Listener Test',
-      lat: 0,
-      lon: 0
+      name: 'Listener Test'
     })
 
     expect(response.status).toBe(200)
@@ -159,13 +128,7 @@ describe('Database Integration', () => {
     const userId = `db_test_${Date.now()}`
 
     // Register
-    await axios.post(`${API_URL}/participants/register`, {
-      address: userId,
-      role: 'recycler',
-      name: 'DB Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: userId, role: 'recycler', name: 'DB Test' })
 
     // Query database
     const response = await axios.get(`${API_URL}/participants/${userId}`)
@@ -178,21 +141,9 @@ describe('Database Integration', () => {
     const collector = `ref_collector_${Date.now()}`
 
     // Register participants
-    await axios.post(`${API_URL}/participants/register`, {
-      address: recycler,
-      role: 'recycler',
-      name: 'Recycler',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: recycler, role: 'recycler', name: 'Recycler' })
 
-    await axios.post(`${API_URL}/participants/register`, {
-      address: collector,
-      role: 'collector',
-      name: 'Collector',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: collector, role: 'collector', name: 'Collector' })
 
     // Submit waste
     const wasteRes = await axios.post(`${API_URL}/waste/submit`, {
@@ -241,13 +192,7 @@ describe('Database Integration', () => {
     const userId = `tx_test_${Date.now()}`
 
     // Register
-    await axios.post(`${API_URL}/participants/register`, {
-      address: userId,
-      role: 'recycler',
-      name: 'Transaction Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: userId, role: 'recycler', name: 'Transaction Test' })
 
     // Submit waste (should be atomic)
     const wasteRes = await axios.post(`${API_URL}/waste/submit`, {

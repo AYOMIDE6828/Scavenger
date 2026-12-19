@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
+import { REPO_ROOT } from '../support/repo'
 
 /**
  * Regression test for Issue #1781: Resolve all TODO/FIXME with issues or removal.
@@ -11,8 +12,6 @@ import path from 'path'
  * instead of inline comments.
  */
 describe('TODO/FIXME Resolution (Issue #1781)', () => {
-  const repoRoot = path.resolve(__dirname, '../..')
-
   // Directories to skip — test fixtures, docs, and generated code may
   // legitimately contain these terms in non-marker contexts.
   const skipDirs = ['node_modules', '.git', 'dist', 'build', 'target', 'docs']
@@ -56,21 +55,21 @@ describe('TODO/FIXME Resolution (Issue #1781)', () => {
 
   it('should not have unresolved todo!() or unimplemented!() in Rust source', () => {
     const results: string[] = []
-    scanDir(path.join(repoRoot, 'backend', 'src'), results)
-    scanDir(path.join(repoRoot, 'stellar-contract', 'src'), results)
+    scanDir(path.join(REPO_ROOT, 'backend', 'src'), results)
+    scanDir(path.join(REPO_ROOT, 'stellar-contract', 'src'), results)
     expect(results).toEqual([])
   })
 
   it('should not have unresolved TODO/FIXME comments in TypeScript/JavaScript source', () => {
     const results: string[] = []
-    scanDir(path.join(repoRoot, 'frontend', 'src'), results)
-    scanDir(path.join(repoRoot, 'indexer', 'src'), results)
-    scanDir(path.join(repoRoot, 'packages'), results)
+    scanDir(path.join(REPO_ROOT, 'frontend', 'src'), results)
+    scanDir(path.join(REPO_ROOT, 'indexer', 'src'), results)
+    scanDir(path.join(REPO_ROOT, 'packages'), results)
     expect(results).toEqual([])
   })
 
   it('should not have the removed app_with_counter todo!() in idempotency.rs', () => {
-    const filePath = path.join(repoRoot, 'backend', 'src', 'middleware', 'idempotency.rs')
+    const filePath = path.join(REPO_ROOT, 'backend', 'src', 'middleware', 'idempotency.rs')
     const content = fs.readFileSync(filePath, 'utf-8')
     expect(content).not.toContain('todo!()')
     expect(content).not.toContain('app_with_counter')
