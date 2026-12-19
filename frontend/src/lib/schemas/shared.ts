@@ -4,8 +4,8 @@
  * Forms and the API contract both validate against these, so a value that the
  * shared package defines is accepted by the form that collects it.
  */
-import { z } from 'zod'
 import { WasteType } from '@scavngr/types'
+import { z } from 'zod'
 
 /** Waste material type, derived from the shared enum. */
 export const wasteTypeSchema = z.nativeEnum(WasteType)

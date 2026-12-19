@@ -40,7 +40,10 @@ describe('CalendarGrid', () => {
 
   it('renders renderDayContent output inside each day cell', () => {
     render(
-      <CalendarGrid month={month} renderDayContent={(day) => <span data-testid="dot">{day}</span>} />
+      <CalendarGrid
+        month={month}
+        renderDayContent={(day) => <span data-testid="dot">{day}</span>}
+      />
     )
 
     expect(screen.getAllByTestId('dot')).toHaveLength(28)

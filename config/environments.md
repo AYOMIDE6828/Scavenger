@@ -4,7 +4,7 @@
 
 The **indexer** declares every environment variable it reads in one typed
 schema: [`indexer/src/config/index.ts`](../indexer/src/config/index.ts)
-(built on the helpers in `indexer/src/config/env-schema.ts`). Nothing else in
+(built on the helpers in `indexer/src/config/envSchema.ts`). Nothing else in
 the indexer may read `process.env` (enforced by
 `indexer/tests/no-direct-process-env.test.ts`).
 

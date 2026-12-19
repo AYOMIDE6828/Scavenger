@@ -1,0 +1,9 @@
+# depcheck configuration for the repository root (issue #1925).
+# Every entry below is a justified exception, not a suppressed bug:
+#   k6 — provided by the k6 load-testing runtime (performance/*.js), not npm.
+#   @types/node, @types/jest — referenced by backend/tsconfig.json, which has
+#     no TypeScript sources (backend is Rust); the config is a placeholder.
+ignores:
+  - k6
+  - '@types/node'
+  - '@types/jest'

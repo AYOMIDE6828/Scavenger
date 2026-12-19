@@ -35,7 +35,9 @@ function exportedTypeNames(file: string): string[] {
 describe('shared type consolidation (#1849)', () => {
   it('exports UI types through the single src/types barrel', () => {
     expectTypeOf<UiState['theme']>().toEqualTypeOf<'light' | 'dark' | 'system'>()
-    expectTypeOf<NotificationItem['type']>().toEqualTypeOf<'success' | 'error' | 'warning' | 'info'>()
+    expectTypeOf<NotificationItem['type']>().toEqualTypeOf<
+      'success' | 'error' | 'warning' | 'info'
+    >()
     expectTypeOf<ModalProps['size']>().toEqualTypeOf<'sm' | 'md' | 'lg' | 'xl' | undefined>()
     expectTypeOf<FormFieldProps['required']>().toEqualTypeOf<boolean | undefined>()
     expectTypeOf<TableColumn['sortable']>().toEqualTypeOf<boolean | undefined>()

@@ -13,11 +13,13 @@ packages:
 allowBuilds:
   '@firebase/util': true
   core-js: true
-  # Explicit decisions for build scripts pnpm 12 otherwise reports as ignored (ERR_PNPM_IGNORED_BUILDS).
-  core-js-pure: true
-  cpu-features: false # optional native accelerator for ssh2; pure-JS fallback is used
-  ssh2: false # optional native crypto accelerators; not needed by any workspace
   esbuild: true
   msw: true
   protobufjs: true
   unrs-resolver: true
+  # Transitive install scripts that are not needed in CI. Listed explicitly as
+  # false so `pnpm install --frozen-lockfile` does not fail with
+  # ERR_PNPM_IGNORED_BUILDS. Their scripts were already skipped.
+  core-js-pure: false
+  cpu-features: false
+  ssh2: false

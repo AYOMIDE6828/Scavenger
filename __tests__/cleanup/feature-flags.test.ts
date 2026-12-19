@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
+import { REPO_ROOT } from '../support/repo'
 
 describe('Feature Flag Cleanup', () => {
   const removedFlags = [
@@ -77,12 +78,10 @@ describe('Feature Flag Cleanup', () => {
 })
 
 describe('IMPLEMENTATION_SUMMARY regression coverage', () => {
-  const repoRoot = path.resolve(__dirname, '..', '..')
-
   function listImplementationSummaries(): string[] {
-    if (!fs.existsSync(repoRoot)) return []
+    if (!fs.existsSync(REPO_ROOT)) return []
     return fs
-      .readdirSync(repoRoot)
+      .readdirSync(REPO_ROOT)
       .filter((file) => /^IMPLEMENTATION_SUMMARY_.*\.md$/.test(file))
       .sort()
   }
@@ -102,7 +101,7 @@ describe('IMPLEMENTATION_SUMMARY regression coverage', () => {
   }
 
   const summaries = listImplementationSummaries()
-  const testFiles = collectTestFiles(path.join(repoRoot, '__tests__'))
+  const testFiles = collectTestFiles(path.join(REPO_ROOT, '__tests__'))
   const testCorpus = testFiles
     .map((file) => fs.readFileSync(file, 'utf-8'))
     .join('\n')

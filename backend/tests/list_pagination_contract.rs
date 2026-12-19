@@ -1,20 +1,37 @@
 //! Shared list pagination behavior for issue #1864.
 
 use actix_web::{body::to_bytes, http::StatusCode, test, web};
-use scavenger_backend::{api::{contracts::{list_wastes, WasteQueryParams}, pagination::PaginationParams}, cache::Cache};
+use scavenger_backend::{
+    api::{
+        contracts::{list_wastes, WasteQueryParams},
+        pagination::PaginationParams,
+    },
+    cache::Cache,
+};
 use serde_json::Value;
 
 fn waste_query(page: Option<u32>, limit: Option<u32>) -> web::Query<WasteQueryParams> {
     web::Query(WasteQueryParams {
-        page, limit, status: None, waste_type: None, participant_id: None,
-        sort_by: None, sort_order: None,
+        page,
+        limit,
+        status: None,
+        waste_type: None,
+        participant_id: None,
+        sort_by: None,
+        sort_order: None,
     })
 }
 
 #[test]
 fn shared_pagination_enforces_both_boundaries() {
-    assert_eq!(PaginationParams::resolve(None, None).unwrap(), PaginationParams { page: 1, limit: 20 });
-    assert_eq!(PaginationParams::resolve(Some(2), Some(100)).unwrap(), PaginationParams { page: 2, limit: 100 });
+    assert_eq!(
+        PaginationParams::resolve(None, None).unwrap(),
+        PaginationParams { page: 1, limit: 20 }
+    );
+    assert_eq!(
+        PaginationParams::resolve(Some(2), Some(100)).unwrap(),
+        PaginationParams { page: 2, limit: 100 }
+    );
     assert!(PaginationParams::resolve(Some(0), Some(20)).is_err());
     assert!(PaginationParams::resolve(Some(1), Some(0)).is_err());
     assert!(PaginationParams::resolve(Some(1), Some(101)).is_err());

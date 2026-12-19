@@ -1,5 +1,5 @@
 /**
- * Issue #1300: Additional unit tests for analytics-service.ts aggregation logic.
+ * Issue #1300: Additional unit tests for analyticsService.ts aggregation logic.
  *
  * Covers the gaps identified in the issue:
  *  - Empty dataset edge cases

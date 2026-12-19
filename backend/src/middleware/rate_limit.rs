@@ -531,11 +531,8 @@ mod tests {
             requests_per_minute: 7,
             requests_per_hour: 70,
         };
-        let mw = RateLimitMiddleware::new(
-            default,
-            web::Data::new(RedisClient::new("redis://localhost").unwrap()),
-        )
-        .route("/api/v1/admin/", RateLimitTier::Admin);
+        let mw = RateLimitMiddleware::new(default, web::Data::new(RedisClient::new("redis://localhost").unwrap()))
+            .route("/api/v1/admin/", RateLimitTier::Admin);
 
         let c = mw.config_for_path("/health");
         assert_eq!(c.requests_per_minute, 7);

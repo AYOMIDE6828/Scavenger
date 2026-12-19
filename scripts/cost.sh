@@ -84,8 +84,9 @@ aws_cli() {
 validate_days() {
     local value="$1"
     local name="$2"
-    [[ "$value" =~ ^[0-9]+$ ]] && (( value > 0 )) \
-        || die "$name must be a positive integer (got: '$value')"
+    if [[ ! "$value" =~ ^[0-9]+$ ]] || (( value <= 0 )); then
+        die "$name must be a positive integer (got: '$value')"
+    fi
 }
 
 # Compute the start date for a lookback window (YYYY-MM-DD).
@@ -276,7 +277,8 @@ cmd_report() {
     end="$(end_date)"
 
     mkdir -p "$out_dir"
-    local report_file="$out_dir/cost-report-${ENVIRONMENT}-$(date -u '+%Y%m%d').txt"
+    local report_file
+    report_file="$out_dir/cost-report-${ENVIRONMENT}-$(date -u '+%Y%m%d').txt"
 
     log "Generating cost report for environment '$ENVIRONMENT' in '$AWS_REGION' ($start to $end)"
 
@@ -371,7 +373,8 @@ cmd_allocation() {
     end="$(end_date)"
 
     mkdir -p "$out_dir"
-    local allocation_file="$out_dir/cost-allocation-${ENVIRONMENT}-$(date -u '+%Y%m%d').txt"
+    local allocation_file
+    allocation_file="$out_dir/cost-allocation-${ENVIRONMENT}-$(date -u '+%Y%m%d').txt"
 
     log "Computing cost allocation by tag '$tag_key' in '$AWS_REGION' ($start to $end)"
 

@@ -179,21 +179,22 @@ pub fn parse_query(query: &str) -> Value {
     Value::Object(map)
 }
 
+/// Decode `%XX` escapes and `+` (as space) in a query-string value.
+///
+/// Works on raw bytes so that slicing can never split a multi-byte UTF-8
+/// character, and only accepts ASCII hex digits so that inputs such as `%+1`
+/// are not misread as an escape (`u8::from_str_radix` would accept the sign).
 fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
     while i < bytes.len() {
         match bytes[i] {
-            b'%' if i + 2 < bytes.len() => {
-                let hex = &input[i + 1..i + 3];
-                if let Ok(byte) = u8::from_str_radix(hex, 16) {
-                    out.push(byte);
-                    i += 3;
-                    continue;
-                }
-                out.push(bytes[i]);
-                i += 1;
+            b'%' if i + 2 < bytes.len() && bytes[i + 1].is_ascii_hexdigit() && bytes[i + 2].is_ascii_hexdigit() => {
+                let hi = hex_value(bytes[i + 1]);
+                let lo = hex_value(bytes[i + 2]);
+                out.push((hi << 4) | lo);
+                i += 3;
             }
             b'+' => {
                 out.push(b' ');
@@ -206,6 +207,16 @@ fn percent_decode(input: &str) -> String {
         }
     }
     String::from_utf8_lossy(&out).into_owned()
+}
+
+/// Value of an ASCII hex digit. Callers must check `is_ascii_hexdigit` first.
+fn hex_value(digit: u8) -> u8 {
+    match digit {
+        b'0'..=b'9' => digit - b'0',
+        b'a'..=b'f' => digit - b'a' + 10,
+        b'A'..=b'F' => digit - b'A' + 10,
+        _ => 0,
+    }
 }
 
 /// Validate a request payload against a schema for the given target.

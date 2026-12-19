@@ -14,17 +14,20 @@ useDefault = true
 paths = [
   # Security test fixtures intentionally contain fake tokens/credentials to
   # exercise the scanner and auth rejection paths. These are not real secrets.
-  '''.*/security-tests/tests/.*\.ts$''',
+  # Paths are matched relative to the repo root, so each pattern must allow an
+  # empty prefix: `.*/dir/` alone never matches a top-level `dir/` (issue #1929).
+  '''(^|.*/)security-tests/tests/.*\.ts$''',
   # Documentation may show example commands with placeholder values.
-  '''.*/docs/.*\.md$''',
-  '''.*/README\.md$''',
+  '''(^|.*/)docs/.*\.md$''',
+  '''(^|.*/)README\.md$''',
   # Example env files contain only placeholder values, never real secrets.
   '''.*\.env\.example$''',
   # Local/dev compose and k8s manifests use non-production dev credentials
   # that are documented and rotated; they are not deployed to production.
   '''.*docker-compose.*\.yml$''',
-  '''.*k8s/.*\.yml$''',
-  '''.*/config/.*\.md$'''
+  '''.*k8s/.*\.yml$'''
+  # config/**/*.md is intentionally NOT allowlisted: a full scan of config/
+  # (issue #1929) found no secrets, so the path exception only hid future leaks.
 ]
 regexes = [
   # Explicit sentinel used by tests to assert token rejection.

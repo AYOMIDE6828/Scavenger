@@ -16,21 +16,28 @@ export function prose(markdown: string) {
 
 export function localLinks(path: string) {
   const directory = dirname(resolve(root, path))
-  const links = prose(read(path)).matchAll(/\]\(<?([^\s)>?#]+)(?:[?#][^\s)>]*)?>?(?:\s+"[^"]*")?\)/g)
+  const links = prose(read(path)).matchAll(
+    /\]\(<?([^\s)>?#]+)(?:[?#][^\s)>]*)?>?(?:\s+"[^"]*")?\)/g
+  )
   return Array.from(links, ([, target]) => target)
-    .filter(target => !/^(?:[a-z]+:|\/\/)/i.test(target))
-    .map(target => resolve(target.startsWith('/') ? root : directory, decodeURIComponent(target.replace(/^\//, ''))))
+    .filter((target) => !/^(?:[a-z]+:|\/\/)/i.test(target))
+    .map((target) =>
+      resolve(
+        target.startsWith('/') ? root : directory,
+        decodeURIComponent(target.replace(/^\//, ''))
+      )
+    )
 }
 
 export function expectLocalFiles(path: string) {
-  const missing = localLinks(path).filter(target => !existsSync(target))
+  const missing = localLinks(path).filter((target) => !existsSync(target))
   expect(missing, `Missing local links in ${path}`).toEqual([])
 }
 
 export function decisionRecords() {
   return readdirSync(resolve(root, 'docs/adr'))
-    .filter(name => /^\d+.*\.md$/i.test(name))
-    .map(name => {
+    .filter((name) => /^\d+.*\.md$/i.test(name))
+    .map((name) => {
       const path = `docs/adr/${name}`
       const text = prose(read(path))
       const decision = text.split(/^## Decision\b[^\n]*\n/im)[1]?.split(/^## /m)[0] ?? ''

@@ -45,20 +45,21 @@ for tool in rustc cargo pnpm soroban docker; do
   grep -qi "$tool" "$README" || fail "$README prerequisites do not mention '$tool'"
 done
 
-# Env vars listed in the README env table must exist in docker-compose.dev.yml
-# or one of the .env.example files.
+# Env vars listed in the README env table must exist in a compose file (the base
+# docker-compose.yml defines shared values, the dev override may add local ones)
+# or in one of the .env.example files.
 env_vars="$(awk '/^```/{f=!f; next} !f' "$README" \
   | grep -oE '\b[A-Z][A-Z0-9_]{2,}\b' \
   | grep -E '_(URL|URI|PORT|HOST|SECRET|KEY|PASSWORD|USER|NAME|DSN|NETWORK|ID)$' \
   | sort -u || true)"
 while IFS= read -r var; do
   [ -z "$var" ] && continue
-  if grep -q "$var" docker-compose.dev.yml 2>/dev/null; then continue; fi
+  if grep -q "$var" docker-compose.yml docker-compose.dev.yml 2>/dev/null; then continue; fi
   found=0
   for env in .env.example frontend/.env.example indexer/.env.example; do
     [ -f "$env" ] && grep -q "$var" "$env" && found=1
   done
-  [ "$found" -eq 1 ] || fail "env var '$var' in $README not found in docker-compose.dev.yml or .env.example"
+  [ "$found" -eq 1 ] || fail "env var '$var' in $README not found in docker-compose(.dev).yml or .env.example"
 done <<< "$env_vars"
 
 # Relative links in the README setup section must resolve.

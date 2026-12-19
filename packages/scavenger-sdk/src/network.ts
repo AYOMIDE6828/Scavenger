@@ -65,8 +65,12 @@ export function resolveNetwork(network: Network | NetworkConfig): NetworkConfig 
  * // => true
  * ```
  */
+// Intentional duplicate (#1941): the SDK must not import from the frontend or
+// from @scavngr/shared at runtime, so it mirrors the canonical base-32 pattern
+// from frontend/src/lib/validation/stellarAddress.ts and packages/shared. The
+// alphabet is A-Z2-7 (RFC 4648 base32); digits 0, 1, 8 and 9 are never valid.
 export function isValidStellarAddress(address: string): boolean {
-  return /^G[A-Z0-9]{55}$/.test(address)
+  return /^G[A-Z2-7]{55}$/.test(address)
 }
 
 /**

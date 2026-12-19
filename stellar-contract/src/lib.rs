@@ -7,8 +7,8 @@
 // callers, tests, and integration harnesses can reference Error variants
 // without importing through lib.rs indirection.
 mod analytics;
-mod constants;
 mod audit_log;
+mod constants;
 pub mod errors;
 mod events;
 #[cfg(feature = "debug")]
@@ -96,20 +96,20 @@ pub mod transfer_mgmt;
 
 // ── Internal test modules (compile-time only) ─────────────────────────────────
 #[cfg(test)]
+#[path = "../../contracts/scavenger/src/test_auth_failures.rs"]
+mod test_auth_failures_coverage;
+#[cfg(test)]
 #[cfg(test)]
 #[path = "../../contracts/scavenger/src/test_edge_cases.rs"]
 mod test_edge_cases_coverage;
 #[cfg(test)]
-#[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_negative_paths.rs"]
-mod test_negative_paths_coverage;
-#[cfg(test)]
-#[path = "../../contracts/scavenger/src/test_auth_failures.rs"]
-mod test_auth_failures_coverage;
-#[cfg(test)]
 mod test_expiration;
 #[cfg(test)]
 mod test_grading;
+#[cfg(test)]
+#[cfg(test)]
+#[path = "../../contracts/scavenger/src/test_negative_paths.rs"]
+mod test_negative_paths_coverage;
 #[cfg(test)]
 #[path = "../../contracts/scavenger/src/test_pause.rs"]
 mod test_pause_coverage;
@@ -120,7 +120,6 @@ mod test_transfer_path_validation;
 mod test_upgrade_migration;
 
 #[cfg(test)]
-
 #[cfg(test)]
 #[path = "../../contracts/scavenger/src/test_reward_fuzz.rs"]
 mod test_reward_fuzz_coverage;
@@ -137,9 +136,9 @@ pub use types::{
     Auction, BatchStatus, CarbonListing, CertificationLevel, Challenge, ChallengeProgress, ChallengeStatus,
     CollectionRoute, ComplianceReport, ComplianceStatus, ContaminationReport, Dispute, DisputeStatus, GlobalMetrics,
     GradeRecord, Incentive, LeaderboardEntry, LocationRecord, Material, MaterialComposition, Milestone,
-    OptionalWasteType, ParticipantRole, PendingTransfer, PendingTransferStatus, PerformanceSnapshot, Role,
+    OptionalWasteType, ParticipantRole, PendingTransfer, PendingTransferStatus, PerformanceSnapshot,
     PermissionAuditEntry, PermissionType, ProcessingRecord, ProcessingStatus, QualityScore, ReconciliationRecord,
-    RecyclingGoal, RecyclingStats, RegulatoryValidation, ReportPeriod, ReputationBadge, RouteStatus,
+    RecyclingGoal, RecyclingStats, RegulatoryValidation, ReportPeriod, ReputationBadge, Role, RouteStatus,
     SeasonalMultiplier, SubstitutionRecord, TransactionStats, TransferApproval, TransferApprovalStatus,
     TransferItemType, TransferRecord, TransferStatus, Waste, WasteBatch, WasteCertification, WasteGrade, WasteTransfer,
     WasteType,
@@ -743,7 +742,10 @@ impl ScavengerContract {
         Self::only_admin(&env, &admin);
 
         validation::validate_percentage_sum(&env, collector_percentage, owner_percentage);
-        if collector_percentage.checked_add(owner_percentage).map_or(true, |sum| sum > 100) {
+        if collector_percentage
+            .checked_add(owner_percentage)
+            .map_or(true, |sum| sum > 100)
+        {
             Self::unlock(&env);
             panic_with_error!(&env, Error::InvalidPercentage);
         }
@@ -1150,7 +1152,8 @@ impl ScavengerContract {
                     // #923: apply multipliers here instead of double-distributing
                     let cert_multiplier = p.certification.reward_multiplier() as u128;
                     let tier_multiplier = p.tier.reward_multiplier() as u128;
-                    let adjusted_share = (collector_share * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
+                    let adjusted_share =
+                        (collector_share * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
                     total_distributed = total_distributed
                         .checked_add(adjusted_share)
                         .unwrap_or_else(|| panic_with_error!(&env, Error::Overflow));
@@ -1177,7 +1180,8 @@ impl ScavengerContract {
                 if let Some(participant) = env.storage().instance().get::<_, Participant>(&key) {
                     let cert_multiplier = participant.certification.reward_multiplier() as u128;
                     let tier_multiplier = participant.tier.reward_multiplier() as u128;
-                    let adjusted_total = (submitter_total * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
+                    let adjusted_total =
+                        (submitter_total * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
 
                     let mut participant = participant; // make mutable
                     participant.total_tokens_earned = participant
@@ -1190,8 +1194,10 @@ impl ScavengerContract {
                     Self::add_to_total_tokens(env, adjusted_total);
 
                     // Emit two events to preserve existing behaviour / test expectations
-                    let adjusted_owner_share = (owner_share * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
-                    let adjusted_recycler_amount = (recycler_amount * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
+                    let adjusted_owner_share =
+                        (owner_share * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
+                    let adjusted_recycler_amount =
+                        (recycler_amount * cert_multiplier * tier_multiplier) / constants::BASIS_POINTS_DIVISOR;
                     events::emit_tokens_rewarded(env, &material.submitter, adjusted_owner_share, waste_id as u128);
                     if adjusted_recycler_amount > 0 {
                         events::emit_tokens_rewarded(

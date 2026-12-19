@@ -24,15 +24,14 @@ cognitive-complexity-threshold = 25
 # Maximum number of lines allowed in a function body.
 too-many-lines-threshold = 100
 
-# Minimum number of characters in a string literal before Clippy suggests
-# extracting it to a named constant.
+# Minimum number of characters in a binding name before Clippy flags it as
+# too short (`min_ident_chars` lint).
 min-ident-chars-threshold = 1
 
-# Allow closures with a single expression to remain on one line.
-# Keeps simple iterator chains readable.
+# Maximum number of single-character binding names allowed in one scope
+# (`many_single_char_names` lint).
 single-char-binding-names-threshold = 4
 
-# Disallow shadowing of variables with the same name in nested scopes only
-# when the type also changes (more restrictive than the default).
-# Not a lint level — this is a behavioural hint to the shadow lint.
-allow-shadowing = false
+# NOTE: `allow-shadowing` was removed here (issue #1923). It is not a Clippy
+# configuration key, and Clippy rejects the whole file when it is present,
+# which made every `cargo clippy` run fail before linting started.

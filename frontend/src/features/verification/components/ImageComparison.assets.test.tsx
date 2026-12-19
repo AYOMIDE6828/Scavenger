@@ -20,7 +20,9 @@ describe('ImageComparison image delivery', () => {
     render(<ImageComparison materialId={7} />)
     fireEvent.click(screen.getByRole('button', { name: 'Slider comparison view' }))
 
-    expect(screen.getByRole('slider', { name: 'Drag to compare before and after images' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('slider', { name: 'Drag to compare before and after images' })
+    ).toBeInTheDocument()
     for (const image of screen.getAllByRole('img')) {
       expect(image).toHaveAttribute('loading', 'lazy')
       expect(image).toHaveAttribute('decoding', 'async')
