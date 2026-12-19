@@ -316,6 +316,13 @@ impl Incentive {
     }
 }
 
+/// Type alias for [`ParticipantRole`] — issue #1893.
+///
+/// Provides a shorter name used by the `contracts/scavenger` test suite
+/// while keeping full backward compatibility with all existing call sites
+/// that reference `ParticipantRole`.
+pub type Role = ParticipantRole;
+
 /// Represents the role of a participant in the Scavenger ecosystem
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

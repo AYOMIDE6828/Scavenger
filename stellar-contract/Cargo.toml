@@ -20,7 +20,7 @@ soroban-sdk = { workspace = true }
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
 proptest = "=1.11.0"
-criterion = { version = "=0.5.1", features = ["html_reports"] }
+criterion = { version = "=0.5.1" }
 
 [[bench]]
 name = "contract_benchmarks"
