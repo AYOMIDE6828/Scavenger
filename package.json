@@ -5,9 +5,17 @@
     "scripts": {
         "test:integration": "pnpm --filter scavenger-integration-tests test",
         "format": "./frontend/node_modules/.bin/prettier --write .",
-        "format:check": "./frontend/node_modules/.bin/prettier --check ."
+        "format:check": "./frontend/node_modules/.bin/prettier --check .",
+        "prepare": "husky",
+        "lint-staged": "lint-staged"
     },
     "devDependencies": {
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.0",
         "ts-prune": "^0.10.3"
+    },
+    "lint-staged": {
+        "*": "./frontend/node_modules/.bin/prettier --write --ignore-unknown",
+        "frontend/src/**/*.{ts,tsx}": "pnpm --dir frontend exec eslint --fix --max-warnings 0 --no-warn-ignored"
     }
 }

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Husky pre-commit hook (#1935). Bypass policy: see CONTRIBUTING.md.
+
+# JS/TS formatting and linting on staged files (config: "lint-staged" in package.json).
+pnpm lint-staged || exit 1
+
+# Husky points core.hooksPath at .husky, so hooks installed by the pre-commit
+# framework (.pre-commit-config.yaml) no longer run on their own. Run the ones
+# that guard Rust formatting and secrets, when the tool is available.
+if command -v pre-commit >/dev/null 2>&1; then
+  pre-commit run cargo-fmt --hook-stage pre-commit || exit 1
+  pre-commit run gitleaks --hook-stage pre-commit || exit 1
+else
+  echo "pre-commit not found: skipping cargo-fmt and gitleaks hooks (install it per CONTRIBUTING.md)." >&2
+fi

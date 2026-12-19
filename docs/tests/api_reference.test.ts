@@ -13,7 +13,9 @@ describe('External API reference (#1824)', () => {
     if (!existsSync(resolve(root, legacy))) return
 
     expect(localLinks(legacy)).toContain(resolve(root, path))
-    expect(prose(read(legacy))).not.toMatch(/^##+ (?:Routes|Endpoints|Conventions)\b|^\|\s*`?(?:GET|POST|PUT|DELETE)\b/im)
+    expect(prose(read(legacy))).not.toMatch(
+      /^##+ (?:Routes|Endpoints|Conventions)\b|^\|\s*`?(?:GET|POST|PUT|DELETE)\b/im
+    )
   })
 
   it('documents protected and public backend requests alongside error examples', () => {
@@ -23,7 +25,8 @@ describe('External API reference (#1824)', () => {
   })
 
   it('shows the list parameters and corresponding response metadata', () => {
-    const wastes = backend.split(/^#### `GET \/api\/v1\/contracts\/wastes`/m)[1]?.split(/^#### /m)[0] ?? ''
+    const wastes =
+      backend.split(/^#### `GET \/api\/v1\/contracts\/wastes`/m)[1]?.split(/^#### /m)[0] ?? ''
     expect(wastes).toMatch(/`page`.*default/i)
     expect(wastes).toMatch(/`limit`.*max/i)
     const example = wastes.match(/```json\s+([\s\S]*?)```/)?.[1]
@@ -32,7 +35,7 @@ describe('External API reference (#1824)', () => {
       expect(JSON.parse(example).pagination).toMatchObject({
         page: expect.any(Number),
         limit: expect.any(Number),
-        total: expect.any(Number),
+        total: expect.any(Number)
       })
     }
   })

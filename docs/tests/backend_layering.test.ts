@@ -3,12 +3,18 @@ import { describe, expect, it } from 'vitest'
 import { decisionRecords, expectLocalFiles, localLinks, root } from './markdown'
 
 describe('Backend layering ADR (#1821)', () => {
-  const records = decisionRecords().filter(({ decision }) =>
-    /\bapi\b/i.test(decision) && /\bservices?\b/i.test(decision) && /\brepositor(?:y|ies)\b/i.test(decision)
+  const records = decisionRecords().filter(
+    ({ decision }) =>
+      /\bapi\b/i.test(decision) &&
+      /\bservices?\b/i.test(decision) &&
+      /\brepositor(?:y|ies)\b/i.test(decision)
   )
 
   it('records the responsibilities of all three layers and their consequences', () => {
-    expect(records.length, 'Describe API, service and repository boundaries under Decision').toBeGreaterThan(0)
+    expect(
+      records.length,
+      'Describe API, service and repository boundaries under Decision'
+    ).toBeGreaterThan(0)
     for (const { path, text, decision } of records) {
       expect(text, path).toMatch(/^## Consequences\b/im)
       expect(decision, path).toMatch(/\b(http|handlers?|requests?|routing)\b/i)
