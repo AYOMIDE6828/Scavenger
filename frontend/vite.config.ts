@@ -187,7 +187,8 @@ export default defineConfig({
       '@/api': path.resolve(__dirname, './src/api'),
       '@/assets': path.resolve(__dirname, './src/assets'),
       '@/i18n': path.resolve(__dirname, './src/i18n'),
-      '@/test-utils': path.resolve(__dirname, './src/test-utils')
+      '@/test-utils': path.resolve(__dirname, './src/test-utils'),
+      '@e2e': path.resolve(__dirname, './e2e')
     }
   },
   test: {

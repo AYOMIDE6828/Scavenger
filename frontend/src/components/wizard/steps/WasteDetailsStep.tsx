@@ -1,5 +1,7 @@
 import { UseFormRegister, FieldErrors } from 'react-hook-form'
-import { Input } from '../../ui/Input'
+
+import { Input } from '@/components/ui/Input'
+
 import { WasteSubmissionFormData } from '../types'
 
 interface WasteDetailsStepProps {

@@ -1,5 +1,6 @@
-import { memo, useMemo } from 'react'
 import { PieChart } from 'lucide-react'
+import { memo, useMemo } from 'react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 
 const WASTE_DATA = [

@@ -1,11 +1,13 @@
-import { useState } from 'react'
 import { Search, Ban } from 'lucide-react'
-import { wasteTypeLabel, formatDate, formatAddress } from '@/lib/helpers'
+import { useState } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
 import { useAdminWasteLookup } from '@/hooks/useAdminDashboard'
+import { wasteTypeLabel, formatDate, formatAddress } from '@/lib/helpers'
+
 import { addAuditEntry } from './auditLog'
 
 export function WastesTab() {

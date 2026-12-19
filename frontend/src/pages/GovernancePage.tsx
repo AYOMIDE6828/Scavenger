@@ -1,10 +1,11 @@
+import { Vote, FileText, Shield, BarChart2 } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Vote, FileText, Shield, BarChart2 } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+
 import { Button } from '@/components/ui/Button'
-import { useAppTitle } from '@/hooks/useAppTitle'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { StatusBadge } from '@/design-system'
+import { useAppTitle } from '@/hooks/useAppTitle'
 import {
   createProposal,
   getProposals,

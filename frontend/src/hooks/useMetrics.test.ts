@@ -1,7 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+// in one place across all test files.
+import { createMockClient } from '@/test-utils/mockScavengerClient'
 import { useMetrics } from './useMetrics'
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
@@ -29,8 +32,6 @@ vi.mock('@/lib/cacheKeys', () => ({
 // ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
 // ScavengerClient speaks Soroban RPC (not REST HTTP) so MSW cannot intercept
 // its requests.  We use the shared mock factory so the mock shape is defined
-// in one place across all test files.
-import { createMockClient } from '@/test-utils/mockScavengerClient'
 
 const mockGetMetrics = vi.fn()
 

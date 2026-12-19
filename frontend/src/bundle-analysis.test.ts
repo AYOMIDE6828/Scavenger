@@ -1,7 +1,8 @@
-import type { Manifest } from 'vite'
-import { describe, it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'fs'
 import path from 'path'
+
+import type { Manifest } from 'vite'
+import { describe, it, expect } from 'vitest'
 
 describe('Bundle Size Analysis', () => {
   describe('Code-splitting implementation', () => {

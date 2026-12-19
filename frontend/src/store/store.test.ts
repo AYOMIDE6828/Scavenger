@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import {
   authReducer,
   authInitialState,
@@ -7,8 +8,8 @@ import {
   clearPersistedAuth,
   type AuthState
 } from './auth'
-import { walletReducer, walletInitialState, type WalletState } from './wallet'
 import { uiReducer, uiInitialState, type UiState } from './ui'
+import { walletReducer, walletInitialState, type WalletState } from './wallet'
 
 /* ────────────────────────────────────────────────────────────────
    Auth slice

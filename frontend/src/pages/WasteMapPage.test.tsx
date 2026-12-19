@@ -1,7 +1,9 @@
-import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { WasteMapPage } from './WasteMapPage'
+import { describe, expect, it, vi } from 'vitest'
+
 import { WasteType, Role } from '@/api/types'
+
+import { WasteMapPage } from './WasteMapPage'
 
 vi.mock('@/hooks/useAppTitle', () => ({ useAppTitle: vi.fn() }))
 

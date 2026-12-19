@@ -1,4 +1,8 @@
 import { describe, it, expect } from 'vitest'
+
+import { WasteType } from '@/api/types'
+import type { Incentive } from '@/api/types'
+import { sortIncentives, filterIncentives } from '@/lib/incentivesUtils'
 import {
   filterListings,
   sortListings,
@@ -8,9 +12,6 @@ import {
   type MarketplaceListing,
   type RatingEntry
 } from '@/pages/WasteMarketplacePage'
-import { sortIncentives, filterIncentives } from '@/lib/incentivesUtils'
-import { WasteType } from '@/api/types'
-import type { Incentive } from '@/api/types'
 
 const listings: MarketplaceListing[] = [
   {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { WasteType, Role } from '@/api/types'
 import type { WasteMapPoint, ParticipantMapPoint } from '@/hooks/useMapData'
 import {

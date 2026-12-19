@@ -1,13 +1,14 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { getSearchHistory, addSearchHistory } from '@/lib/searchStorage'
-import { countActiveFilters, DEFAULT_FILTERS } from '@/components/ui/SearchPanel'
-import { WasteType } from '@/api/types'
+import { describe, it, expect, beforeEach } from 'vitest'
+
 import type { Waste, Participant } from '@/api/types'
+import { WasteType } from '@/api/types'
 import { Role } from '@/api/types'
+import { countActiveFilters, DEFAULT_FILTERS } from '@/components/ui/SearchPanel'
 import { useSearch } from '@/hooks/useSearch'
+import { getSearchHistory, addSearchHistory } from '@/lib/searchStorage'
 
 describe('search history', () => {
   beforeEach(() => {

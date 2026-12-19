@@ -1,8 +1,9 @@
 // Feature: frontend-enhancements, Property 11: Active filter count matches applied filters
 // Validates: Requirements 7.4
 
-import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import { countActiveFilters, DEFAULT_FILTERS } from '@/components/ui/SearchPanel'
 import type { SearchFilters } from '@/lib/searchStorage'

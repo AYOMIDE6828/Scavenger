@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
+import { playwright } from '@vitest/browser-playwright'
 
 export default defineConfig({
   plugins: [react()],
@@ -72,7 +73,8 @@ export default defineConfig({
         // '@/' prefix must be declared here for unit tests to resolve source imports.
         resolve: {
           alias: {
-            '@': path.resolve(__dirname, './src')
+            '@': path.resolve(__dirname, './src'),
+            '@e2e': path.resolve(__dirname, './e2e')
           }
         }
       },
@@ -85,7 +87,7 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: 'playwright',
+            provider: playwright(),
             instances: [{ browser: 'chromium' }]
           },
           setupFiles: ['.storybook/vitest.setup.ts']
@@ -95,7 +97,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
+      '@': path.resolve(__dirname, './src'),
+      '@e2e': path.resolve(__dirname, './e2e')
     }
   }
 })

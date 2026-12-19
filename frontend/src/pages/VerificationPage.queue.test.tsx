@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+
 import { WasteType } from '@/api/types'
+
 import { VerificationPage } from './VerificationPage'
 
 const { wallet, getParticipantWastes, getMaterial } = vi.hoisted(() => ({
@@ -10,6 +12,7 @@ const { wallet, getParticipantWastes, getMaterial } = vi.hoisted(() => ({
   getMaterial: vi.fn()
 }))
 
+// eslint-disable-next-line no-restricted-imports -- justified: packages/types is outside frontend/ and has no alias; mirrors the source module path.
 vi.mock('@/api/types', () => import('../../../packages/types/src/index'))
 vi.mock('@/context/WalletContext', () => ({ useWallet: () => wallet }))
 vi.mock('@/context/ContractContext', () => ({ useContract: () => ({ config: {} }) }))

@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { wasteTypeLabel, formatAddress } from '@/lib/helpers'
+
 import { Badge } from '@/components/ui/Badge'
 import { Input } from '@/components/ui/Input'
 import { useAdminIncentives } from '@/hooks/useAdminDashboard'
+import { wasteTypeLabel, formatAddress } from '@/lib/helpers'
 
 export function IncentivesTab() {
   const { data: incentives = [], isLoading } = useAdminIncentives()

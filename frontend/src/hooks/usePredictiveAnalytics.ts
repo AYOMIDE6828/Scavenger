@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+
 import { Waste, WasteType } from '@/api/types'
 
 export interface DataPoint {

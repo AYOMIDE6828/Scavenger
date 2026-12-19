@@ -1,4 +1,3 @@
-import { useState, useMemo } from 'react'
 import {
   Award,
   Download,
@@ -9,13 +8,15 @@ import {
   QrCode,
   Search
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
+import { useState, useMemo } from 'react'
+
+import { WasteType } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { wasteTypeLabel, formatDate } from '@/lib/helpers'
-import { WasteType } from '@/api/types'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import {
   Activity,
   CheckCircle2,
@@ -10,8 +9,10 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
+import { useState, useEffect } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
 import { useAsync } from '@/hooks/useAsync'
 import {
   DEFAULT_SERVICES,

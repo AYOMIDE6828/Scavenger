@@ -1,8 +1,9 @@
 // Test suite for Registration Role Selection Step (#1221)
 // Validates role selection in participant registration wizard flow
 
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+
 import { Role } from '@/api/types'
 
 interface RegistrationRoleStepProps {

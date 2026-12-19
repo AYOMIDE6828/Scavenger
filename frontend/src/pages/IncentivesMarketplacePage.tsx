@@ -1,17 +1,15 @@
+import { LayoutGrid, List, SlidersHorizontal, X, Zap, GitCompare } from 'lucide-react'
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { List as VirtualList, type RowComponentProps } from 'react-window'
-import { LayoutGrid, List, SlidersHorizontal, X, Zap, GitCompare } from 'lucide-react'
-import { useIncentives } from '@/hooks/useIncentives'
-import { useIncentivesClaim } from '@/hooks/useIncentivesClaim'
-import { useAuth } from '@/context/AuthContext'
+
 import { Incentive, WasteType } from '@/api/types'
-import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { IncentiveCard } from '@/components/ui/IncentiveCard'
 import { IncentiveDetailModal } from '@/components/ui/IncentiveDetailModal'
+import { Input } from '@/components/ui/Input'
 import {
   Select,
   SelectContent,
@@ -19,7 +17,9 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/Select'
-import { cn } from '@/lib/utils'
+import { useAuth } from '@/context/AuthContext'
+import { useIncentives } from '@/hooks/useIncentives'
+import { useIncentivesClaim } from '@/hooks/useIncentivesClaim'
 import { wasteTypeLabel } from '@/lib/helpers'
 import {
   sortIncentives,
@@ -32,10 +32,11 @@ import {
   type SortDir,
   type IncentiveFilters
 } from '@/lib/incentivesUtils'
+import { cn } from '@/lib/utils'
 
 // Re-export pure functions and types for consumers / tests
-export { sortIncentives, filterIncentives, readViewMode, writeViewMode, toggleCompareId }
-export type { ViewMode, SortField, SortDir, IncentiveFilters }
+export { filterIncentives, readViewMode, sortIncentives, toggleCompareId, writeViewMode }
+export type { IncentiveFilters, SortDir, SortField, ViewMode }
 
 // ─── localStorage helpers for claimed incentives ──────────────────────────────
 

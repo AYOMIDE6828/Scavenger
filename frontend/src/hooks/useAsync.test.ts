@@ -5,8 +5,9 @@
  * suppression, unmount safety, and the reset() helper.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useAsync } from './useAsync'
 
 describe('useAsync', () => {
@@ -228,7 +229,7 @@ describe('useAsync', () => {
     })
     expect(result.current.status).toBe('error')
 
-    let _loadingObserved = false
+    const _loadingObserved = false
     act(() => {
       void result.current.run().then(() => {
         // After run starts the error should be cleared in loading state

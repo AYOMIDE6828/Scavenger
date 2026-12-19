@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+
+import { describe, it, expect } from 'vitest'
 import { expectTypeOf } from 'vitest'
+
 import type { UiState, NotificationItem, TableColumn, ModalProps, FormFieldProps } from '@/types'
 
 /**
@@ -35,7 +37,9 @@ function exportedTypeNames(file: string): string[] {
 describe('shared type consolidation (#1849)', () => {
   it('exports UI types through the single src/types barrel', () => {
     expectTypeOf<UiState['theme']>().toEqualTypeOf<'light' | 'dark' | 'system'>()
-    expectTypeOf<NotificationItem['type']>().toEqualTypeOf<'success' | 'error' | 'warning' | 'info'>()
+    expectTypeOf<NotificationItem['type']>().toEqualTypeOf<
+      'success' | 'error' | 'warning' | 'info'
+    >()
     expectTypeOf<ModalProps['size']>().toEqualTypeOf<'sm' | 'md' | 'lg' | 'xl' | undefined>()
     expectTypeOf<FormFieldProps['required']>().toEqualTypeOf<boolean | undefined>()
     expectTypeOf<TableColumn['sortable']>().toEqualTypeOf<boolean | undefined>()

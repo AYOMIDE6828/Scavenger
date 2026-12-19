@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { mapError, getErrorMessage, type AppError } from './errorMapper'
 
 describe('mapError', () => {

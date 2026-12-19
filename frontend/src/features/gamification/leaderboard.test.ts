@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { buildLeaderboard } from './leaderboard'
 import { UserStats } from './types'
 

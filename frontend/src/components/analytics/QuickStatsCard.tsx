@@ -1,4 +1,5 @@
 import { Activity } from 'lucide-react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { TOP_MATERIALS, type MaterialVolume } from '@/lib/analytics'
 

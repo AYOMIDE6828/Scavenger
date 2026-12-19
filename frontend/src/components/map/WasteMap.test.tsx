@@ -1,8 +1,10 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { WasteMap } from './WasteMap'
+import { describe, it, expect, vi } from 'vitest'
+
 import { WasteType, Role } from '@/api/types'
 import type { WasteMapPoint, ParticipantMapPoint } from '@/hooks/useMapData'
+
+import { WasteMap } from './WasteMap'
 
 // Mock config dependency used by AddressDisplay
 vi.mock('@/config', () => ({ config: { network: 'TESTNET' } }))

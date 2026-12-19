@@ -1,6 +1,8 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
 import { logger, setLogLevel, createLogger } from './logger'
 
 /**
@@ -84,7 +86,12 @@ describe('production source uses the logger instead of console (#1847)', () => {
 
   it('has no direct console calls outside lib/logger', () => {
     const offenders = listSource(SRC)
-      .map((f) => f.slice(SRC.length + 1).split('\\').join('/'))
+      .map((f) =>
+        f
+          .slice(SRC.length + 1)
+          .split('\\')
+          .join('/')
+      )
       .filter((rel) => !ALLOWED.has(rel))
       .flatMap((rel) =>
         readFileSync(join(SRC, rel), 'utf8')

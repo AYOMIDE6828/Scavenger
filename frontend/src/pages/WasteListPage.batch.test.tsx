@@ -2,9 +2,9 @@
 // Validates: checkbox selection, select all/none, bulk toolbar, batch transfer/verify/confirm/deactivate,
 // progress indicator, partial failure handling
 
-import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import React, { useState } from 'react'
+import { describe, it, expect } from 'vitest'
 
 // ── Selection state tests ──────────────────────────────────────────────────────
 

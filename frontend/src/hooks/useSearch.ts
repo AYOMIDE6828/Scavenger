@@ -1,9 +1,10 @@
-import { useMemo, useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useMemo, useEffect, useState } from 'react'
+
 import type { Participant, Waste } from '@/api/types'
-import type { SearchFilters, SearchResult } from '@/lib/searchStorage'
 import { cacheKeys } from '@/lib/cacheKeys'
 import { queryCachePolicy } from '@/lib/queryClient'
+import type { SearchFilters, SearchResult } from '@/lib/searchStorage'
 
 // Simple debounce hook — delays the value by `delay` ms
 export function useDebounce<T>(value: T, delay: number): T {

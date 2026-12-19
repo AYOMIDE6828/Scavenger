@@ -1,8 +1,9 @@
-import React, { useState, useCallback } from 'react'
 import { ChevronDown, ChevronUp, X, Save, Trash2 } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/Button'
+import React, { useState, useCallback } from 'react'
+
+import { WasteType } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import {
   Select,
@@ -13,7 +14,7 @@ import {
 } from '@/components/ui/Select'
 import { getFilterPresets, saveFilterPreset, deleteFilterPreset } from '@/lib/searchStorage'
 import type { SearchFilters, FilterPreset } from '@/lib/searchStorage'
-import { WasteType } from '@/api/types'
+import { cn } from '@/lib/utils'
 
 // ─── Default filter state ────────────────────────────────────────────────────
 

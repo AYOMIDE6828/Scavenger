@@ -8,13 +8,14 @@
  *  - empty CSV input produces no download
  *  - URL lifecycle (createObjectURL → click → revokeObjectURL) is respected
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
 import { useExport } from './useExport'
 
 // ── DOM mocks ─────────────────────────────────────────────────────────────
 
-let _capturedBlob: Blob | null = null
+const _capturedBlob: Blob | null = null
 let capturedFilename: string | null = null
 
 beforeEach(() => {

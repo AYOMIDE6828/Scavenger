@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
 import { onAuthStateChanged, User } from 'firebase/auth'
 import { collection, query, DocumentData, onSnapshot } from 'firebase/firestore'
+import { useState, useEffect } from 'react'
+
 import { auth, db } from '@/lib/firebase'
 
 export const useFirebaseAuth = () => {

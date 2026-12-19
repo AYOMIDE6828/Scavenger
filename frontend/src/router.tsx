@@ -1,13 +1,13 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
-import { useAuth } from '@/context/AuthContext'
 import { AppShell } from '@/components/layout/AppShell'
+import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { PageSkeleton } from '@/components/ui/Skeletons'
 // Unified error strategy: `RouteErrorBoundary` is a thin wrapper around the
 // single app-level `ErrorBoundary` and reports through the shared toast/error
 // reporter. The router only ever references this one boundary — there are no
 // console.error-only fallbacks in the route configuration.
-import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
+import { useAuth } from '@/context/AuthContext'
 import { ROUTES } from '@/lib/constants'
 
 // Eagerly load tiny pages that are always needed at startup

@@ -1,23 +1,12 @@
+import { Plus, Pencil, Trash2, Loader2, Zap } from 'lucide-react'
 import { useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plus, Pencil, Trash2, Loader2, Zap } from 'lucide-react'
-import { useIncentives } from '@/hooks/useIncentives'
+
 import { Incentive, WasteType, Role } from '@/api/types'
-import { useAuth } from '@/context/AuthContext'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { Input } from '@/components/ui/Input'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { IncentiveCardSkeleton } from '@/components/ui/Skeletons'
 import { AddressDisplay } from '@/components/ui/AddressDisplay'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/Select'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import {
   Dialog,
   DialogContent,
@@ -25,6 +14,18 @@ import {
   DialogTitle,
   DialogFooter
 } from '@/components/ui/Dialog'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Input } from '@/components/ui/Input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/Select'
+import { IncentiveCardSkeleton } from '@/components/ui/Skeletons'
+import { useAuth } from '@/context/AuthContext'
+import { useIncentives } from '@/hooks/useIncentives'
 
 const WASTE_LABEL_KEYS: Record<WasteType, string> = {
   [WasteType.Paper]: 'incentives.wasteTypes.paper',

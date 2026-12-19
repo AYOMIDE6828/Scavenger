@@ -2,6 +2,7 @@
 // Responses are parsed with zod instead of being cast to their TypeScript type.
 import { describe, it, expect } from 'vitest'
 import { z } from 'zod'
+
 import { coordinatesSchema, stellarAddressSchema, wasteWeightSchema } from '../lib/schemas/shared'
 
 const VALID_ADDRESS = 'G' + 'A'.repeat(55)

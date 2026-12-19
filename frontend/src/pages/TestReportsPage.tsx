@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import {
   FileText,
   CheckCircle2,
@@ -14,11 +14,12 @@ import {
   TrendingUp,
   Activity
 } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
-import { StatCard } from '@/components/ui/StatCard'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
+import { useState, useMemo, useCallback } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { Input } from '@/components/ui/Input'
 import {
   Select,
@@ -27,7 +28,7 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/Select'
-import { EmptyState } from '@/components/ui/EmptyState'
+import { StatCard } from '@/components/ui/StatCard'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { cacheKeys } from '@/lib/cacheKeys'
 

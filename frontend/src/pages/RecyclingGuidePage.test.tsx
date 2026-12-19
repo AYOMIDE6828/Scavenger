@@ -2,7 +2,9 @@
 // Tests: searchGuides, getGuideByWasteType, guide data completeness
 
 import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
+
 import { searchGuides, getGuideByWasteType, RECYCLING_GUIDES } from './RecyclingGuidePage'
 
 describe('RecyclingGuidePage — RECYCLING_GUIDES data', () => {

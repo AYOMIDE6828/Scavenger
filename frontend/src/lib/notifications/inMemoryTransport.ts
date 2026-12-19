@@ -1,5 +1,5 @@
-import type { Notification, NotificationType } from './types'
 import { newestFirst, type NotificationTransport } from './transport'
+import type { Notification, NotificationType } from './types'
 
 type Listener = (items: Notification[]) => void
 

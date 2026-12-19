@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
+
 import { ScavengerClient } from '@/api/client'
 import { WasteTransfer } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { networkConfig } from '@/lib/stellar'
 
 export function useTransferHistory(wasteId: number | bigint | undefined) {
   const { config } = useContract()

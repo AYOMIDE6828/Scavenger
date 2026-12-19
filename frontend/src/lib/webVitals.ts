@@ -246,4 +246,4 @@ export function validatePerformanceBudgets(metrics: PerformanceMetrics): {
   }
 }
 
-export type { WebVital, PerformanceMetrics }
+export type { PerformanceMetrics, WebVital }

@@ -1,8 +1,8 @@
 // Feature: frontend-enhancements, Property: Waste list filtering, pagination, and selection
 // Validates: Waste filtering, status determination, pagination correctness, batch selection
 
-import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect } from 'vitest'
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 

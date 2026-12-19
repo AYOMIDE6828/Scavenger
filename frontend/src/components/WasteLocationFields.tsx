@@ -1,10 +1,12 @@
+import { LocateFixed } from 'lucide-react'
 import { useId, useState } from 'react'
 import { type UseFormRegister, type UseFormSetValue, type FieldErrors } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { LocateFixed } from 'lucide-react'
-import { cn } from '@/lib/utils'
+
 import { Input } from '@/components/ui/Input'
 import { LoadingState } from '@/components/ui/LoadingState'
+import { cn } from '@/lib/utils'
+
 import type { WasteFormValues } from './WasteSubmissionFields'
 
 // Coordinates are validated by the shared zod schema (see wasteFormSchema);

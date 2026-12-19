@@ -1,8 +1,10 @@
 // Feature: RewardsPage enhancements
 // Validates: tier logic, reward calculator, redemption dialogs, transaction history
 
-import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import React from 'react'
+import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
 
 // ── Tier logic (pure) ─────────────────────────────────────────────────────────
@@ -113,8 +115,6 @@ function RewardCalculatorStub() {
     </div>
   )
 }
-
-import React from 'react'
 
 describe('RewardCalculator component', () => {
   it('shows no estimate when weight is empty', () => {

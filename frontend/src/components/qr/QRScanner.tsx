@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react'
 import { Html5Qrcode } from 'html5-qrcode'
-import { Button } from '../ui/Button'
-import { Input } from '../ui/Input'
-import { Card } from '../ui/Card'
+import { useState, useEffect } from 'react'
+
 import { decodeQR, handleQRScanError, sanitizeQRData } from '@/lib/qr'
+
+import { Button } from '../ui/Button'
+import { Card } from '../ui/Card'
+import { Input } from '../ui/Input'
 
 interface QRScannerProps {
   onScan: (wasteId: string) => void

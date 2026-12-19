@@ -1,4 +1,5 @@
 import { Networks } from '@stellar/stellar-sdk'
+
 import { config } from '../config'
 
 export interface NetworkConfig {

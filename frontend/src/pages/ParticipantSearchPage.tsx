@@ -1,11 +1,12 @@
-import { useState, useMemo } from 'react'
 import { Search, MapPin, Award, Zap, Filter } from 'lucide-react'
-import { useSearch } from '@/hooks/useSearch'
+import { useState, useMemo } from 'react'
+
+import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
-import { Badge } from '@/components/ui/Badge'
 import { useAppTitle } from '@/hooks/useAppTitle'
+import { useSearch } from '@/hooks/useSearch'
 
 export function ParticipantSearchPage() {
   useAppTitle('Find Participants')

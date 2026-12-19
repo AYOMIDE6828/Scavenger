@@ -1,15 +1,11 @@
+import { Plus, PackageCheck, Zap, History, Gift } from 'lucide-react'
 import { useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plus, PackageCheck, Zap, History, Gift } from 'lucide-react'
-import { useManufacturerDashboard } from '@/hooks/useManufacturerDashboard'
-import { useDistributeRewards } from '@/hooks/useDistributeRewards'
+
 import { WasteType, Incentive, Material } from '@/api/types'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import {
   Dialog,
   DialogContent,
@@ -17,6 +13,8 @@ import {
   DialogTitle,
   DialogFooter
 } from '@/components/ui/Dialog'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Input } from '@/components/ui/Input'
 import {
   Select,
   SelectContent,
@@ -24,6 +22,9 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/Select'
+import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
+import { useDistributeRewards } from '@/hooks/useDistributeRewards'
+import { useManufacturerDashboard } from '@/hooks/useManufacturerDashboard'
 
 const WASTE_TYPE_LABEL_KEYS: Record<WasteType, string> = {
   [WasteType.Paper]: 'wasteTypes.paper',

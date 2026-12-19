@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+
 import { bundleMonitor } from './bundleMonitor'
 
 describe('Bundle Monitor', () => {

@@ -1,5 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockScavengerClient'
 import { useCollectorDashboard } from './useCollectorDashboard'
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
@@ -24,9 +27,6 @@ vi.mock('@/lib/stellar', () => ({
     TESTNET: { networkPassphrase: 'Test SDF Network ; September 2015' }
   }
 }))
-
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
 
 const mockGetStats = vi.fn()
 const mockGetMetrics = vi.fn()

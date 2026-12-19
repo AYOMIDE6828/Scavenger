@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
+
+import { NotificationStore } from '@/lib/notifications'
 import {
   SubscriptionStorage,
   Subscription,
   SubscriptionHistoryEntry,
   SubscriptionFrequency
 } from '@/lib/subscriptionStorage'
-import { NotificationStore } from '@/lib/notifications'
 
 export interface CreateSubscriptionInput {
   recyclerAddress: string

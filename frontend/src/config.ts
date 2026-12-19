@@ -1,5 +1,6 @@
-import { NETWORKS, type Network } from './lib/constants'
 import { z } from 'zod'
+
+import { NETWORKS, type Network } from './lib/constants'
 
 const VALID_NETWORKS = Object.values(NETWORKS) as readonly Network[]
 const VALID_LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const
@@ -85,4 +86,4 @@ export const config = Object.freeze({
 
 export type AppConfig = typeof config
 
-export { VALID_NETWORKS, VALID_LOG_LEVELS, envSchema, parseEnv }
+export { envSchema, parseEnv, VALID_LOG_LEVELS, VALID_NETWORKS }

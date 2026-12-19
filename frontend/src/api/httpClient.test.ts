@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest'
 import { http, HttpResponse } from 'msw'
-import { ApiClient, ApiError, createApiClient, normalizeApiError } from './httpClient'
+import { describe, it, expect } from 'vitest'
+
 import { server } from '@/test-utils/msw/server'
+
+import { ApiClient, ApiError, createApiClient, normalizeApiError } from './httpClient'
 
 describe('ApiClient', () => {
   describe('get()', () => {

@@ -1,9 +1,10 @@
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { EmptyState } from '@/components/EmptyState'
+import { LoadingState } from '@/components/LoadingState'
 import { cn } from '@/lib/cn'
 import { buildCalendarCells, getDaysInMonth, getTodayDayInMonth } from '@/lib/date'
-import { LoadingState } from '@/components/LoadingState'
-import { EmptyState } from '@/components/EmptyState'
 
 interface Props {
   month: Date

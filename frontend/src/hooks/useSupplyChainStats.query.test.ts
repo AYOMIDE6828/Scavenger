@@ -1,7 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useSupplyChainStats } from './useSupplyChainStats'
 
 /**
@@ -68,10 +69,9 @@ describe('useSupplyChainStats with TanStack Query (#1846)', () => {
     getSupplyChainStats.mockResolvedValue(STATS)
     const qc = newClient()
 
-    const { result } = renderHook(
-      () => ({ a: useSupplyChainStats(), b: useSupplyChainStats() }),
-      { wrapper: makeWrapper(qc) }
-    )
+    const { result } = renderHook(() => ({ a: useSupplyChainStats(), b: useSupplyChainStats() }), {
+      wrapper: makeWrapper(qc)
+    })
 
     await waitFor(() => expect(result.current.a.isLoading).toBe(false))
     expect(result.current.b.totalWastes).toBe(12n)

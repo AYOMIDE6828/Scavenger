@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
+import { describe, it, expect } from 'vitest'
+
 import { FormError } from './FormError'
 
 expect.extend(toHaveNoViolations)

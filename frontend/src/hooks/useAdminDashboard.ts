@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
+
 import { ScavengerClient } from '@/api/client'
-import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
 import type { GlobalMetrics, Incentive } from '@/api/types'
+import { useContract } from '@/context/ContractContext'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { networkConfig } from '@/lib/stellar'
 
 function useAdminClient() {
   const { config } = useContract()

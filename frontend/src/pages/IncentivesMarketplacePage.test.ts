@@ -3,8 +3,9 @@
 // Feature: frontend-enhancements, Property 15: View preference persistence
 // Validates: Requirements 10.2, 10.3, 10.4
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import type { Incentive } from '@/api/types'
 import {

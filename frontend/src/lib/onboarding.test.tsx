@@ -1,9 +1,10 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { renderHook, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
+import { OnboardingTutorial } from '@/components/OnboardingTutorial'
 import { useOnboarding } from '@/hooks/useOnboarding'
 import { getOnboardingSteps } from '@/lib/onboardingSteps'
-import { OnboardingTutorial } from '@/components/OnboardingTutorial'
 
 // Mock localStorage
 const localStorageMock = {

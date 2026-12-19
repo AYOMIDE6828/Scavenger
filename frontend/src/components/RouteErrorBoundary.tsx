@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom'
+
 import { Button } from '@/components/ui/Button'
-import { useToast } from '@/components/ui/Toast'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { useToast } from '@/components/ui/Toast'
 
 // Vite's dynamic import() rejects with messages like this when a route chunk
 // fails to load (e.g. a stale chunk hash after a new deployment).

@@ -1,7 +1,8 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
 import { ErrorBoundary } from './ErrorBoundary'
 
 // Issue #1837: one shared ErrorBoundary + fallback. These tests pin the

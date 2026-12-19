@@ -1,11 +1,13 @@
 // Feature: WasteJourneyTimeline component
 // Validates: horizontal/vertical layout, zoom, export, event building
 
-import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { WasteJourneyTimeline } from './WasteJourneyTimeline'
+import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import type { Waste, WasteTransfer } from '@/api/types'
+
+import { WasteJourneyTimeline } from './WasteJourneyTimeline'
 
 const mockWaste: Waste = {
   waste_id: 42n,

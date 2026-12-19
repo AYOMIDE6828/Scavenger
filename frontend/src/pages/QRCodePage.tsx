@@ -1,12 +1,13 @@
-import { useState } from 'react'
 import { QrCode, History, X, ScanLine } from 'lucide-react'
+import { useState } from 'react'
+
+import { QRGenerator } from '@/components/qr/QRGenerator'
+import { QRScanner } from '@/components/qr/QRScanner'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useScanHistory } from '@/hooks/useScanHistory'
-import { QRScanner } from '@/components/qr/QRScanner'
-import { QRGenerator } from '@/components/qr/QRGenerator'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
 
 function formatTs(ts: number) {
   return new Date(ts).toLocaleString()

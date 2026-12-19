@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from 'react'
 import { Activity, Gauge, Timer, Layers, AlertTriangle, CheckCircle2, XCircle } from 'lucide-react'
-import { StatCard } from '@/components/ui/StatCard'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
+import { useState, useEffect, useCallback } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
+import { StatCard } from '@/components/ui/StatCard'
 import { usePerformanceMonitoring } from '@/hooks/usePerformanceMonitoring'
 import {
   initWebVitals,

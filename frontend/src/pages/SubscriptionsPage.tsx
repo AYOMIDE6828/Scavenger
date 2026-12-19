@@ -1,13 +1,10 @@
+import { CalendarDays, Plus, Pause, Play, X, Clock } from 'lucide-react'
 import { useState } from 'react'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { useSubscriptions } from '@/hooks/useSubscriptions'
-import { useWallet } from '@/context/WalletContext'
+
 import { SubscriptionCalendar } from '@/components/SubscriptionCalendar'
-import { Subscription, SubscriptionFrequency } from '@/lib/subscriptionStorage'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import {
   Dialog,
   DialogContent,
@@ -15,8 +12,12 @@ import {
   DialogTitle,
   DialogFooter
 } from '@/components/ui/Dialog'
-import { CalendarDays, Plus, Pause, Play, X, Clock } from 'lucide-react'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { useWallet } from '@/context/WalletContext'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { useSubscriptions } from '@/hooks/useSubscriptions'
 import { formatDate } from '@/lib/helpers'
+import { Subscription, SubscriptionFrequency } from '@/lib/subscriptionStorage'
 
 const FREQUENCIES: { value: SubscriptionFrequency; label: string }[] = [
   { value: 'weekly', label: 'Weekly' },

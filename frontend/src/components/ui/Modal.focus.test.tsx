@@ -1,7 +1,8 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useRef, useState } from 'react'
+import { describe, it, expect, vi } from 'vitest'
+
 import { Modal } from './Modal'
 
 // Issue #1838: focus traps and focus management for modals.

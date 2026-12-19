@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState, useEffect, useRef } from 'react'
+
 import { NotificationStore, type Notification } from '@/lib/notifications'
-import { cacheKeys } from '@/lib/queryClient'
 import { queryCachePolicy } from '@/lib/queryCachePolicy'
+import { cacheKeys } from '@/lib/queryClient'
 
 const MAX_NOTIFICATIONS = 20
 const UNREAD_CAP = 99

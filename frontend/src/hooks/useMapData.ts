@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
+
 import { ScavengerClient } from '@/api/client'
 import { WasteType } from '@/api/types'
 import type { Waste, Participant } from '@/api/types'
-import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
+import { useWallet } from '@/context/WalletContext'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { networkConfig } from '@/lib/stellar'
 
 export interface MapFilters {
   wasteType?: WasteType

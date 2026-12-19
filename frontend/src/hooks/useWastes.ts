@@ -1,12 +1,13 @@
-import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
+
 import { ScavengerClient } from '@/api/client'
 import { Waste, WasteType } from '@/api/types'
-import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
+import { useWallet } from '@/context/WalletContext'
 import { cacheKeys } from '@/lib/cacheKeys'
 import { queryCachePolicy } from '@/lib/queryClient'
+import { networkConfig } from '@/lib/stellar'
 
 /**
  * Filters applied to the participant's waste list.

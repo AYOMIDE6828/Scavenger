@@ -1,12 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/lib/contract'
+
 import { Role, Participant } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
 import { useToast } from '@/hooks/useToast'
-import { roleLabel } from '@/lib/helpers'
-import { cacheKeys } from '@/lib/cacheKeys'
 import { useTransactionStatus, type TransactionLifecycle } from '@/hooks/useTransactionStatus'
+import { cacheKeys } from '@/lib/cacheKeys'
+import { ScavengerClient } from '@/lib/contract'
+import { roleLabel } from '@/lib/helpers'
+import { networkConfig } from '@/lib/stellar'
 
 export interface RegisterParticipantParams {
   address: string

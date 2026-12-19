@@ -2,8 +2,9 @@
  * Issue #1299: Unit tests for useRTL hook.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useRTL } from './useRTL'
 
 const mockI18n = { language: 'en' }

@@ -1,7 +1,9 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { ParticipantRegistrationPage } from './ParticipantRegistrationPage'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+
 import { Role } from '@/api/types'
+
+import { ParticipantRegistrationPage } from './ParticipantRegistrationPage'
 
 vi.mock('react-router-dom', () => ({
   useNavigate: vi.fn()
@@ -368,7 +370,7 @@ describe('ParticipantRegistrationPage', () => {
       const recyclerCard = screen.getByText(/Recycler/).closest('button')
       fireEvent.click(recyclerCard!)
 
-      let nextButton = screen.getByText(/Next/)
+      const nextButton = screen.getByText(/Next/)
       fireEvent.click(nextButton)
 
       await waitFor(() => {

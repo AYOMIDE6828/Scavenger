@@ -19,7 +19,7 @@ export enum Role {
   Manufacturer = 'Manufacturer'
 }
 
-export { WasteType, WasteStatus, TransferStatus }
+export { TransferStatus, WasteStatus, WasteType }
 
 export interface Participant {
   address: string

@@ -1,6 +1,7 @@
 // Tests for CalendarGrid rendering and date helpers (#1844).
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+
 import { CalendarGrid } from './CalendarGrid'
 
 vi.mock('react-i18next', () => ({
@@ -40,7 +41,10 @@ describe('CalendarGrid', () => {
 
   it('renders renderDayContent output inside each day cell', () => {
     render(
-      <CalendarGrid month={month} renderDayContent={(day) => <span data-testid="dot">{day}</span>} />
+      <CalendarGrid
+        month={month}
+        renderDayContent={(day) => <span data-testid="dot">{day}</span>}
+      />
     )
 
     expect(screen.getAllByTestId('dot')).toHaveLength(28)

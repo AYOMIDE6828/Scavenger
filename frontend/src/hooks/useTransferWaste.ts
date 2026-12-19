@@ -1,16 +1,17 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { ScavengerClient } from '@/api/client'
-import { useWallet } from '@/context/WalletContext'
-import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
 import { StrKey } from '@stellar/stellar-sdk'
+import { useQueryClient } from '@tanstack/react-query'
+
+import { ScavengerClient } from '@/api/client'
+import { useContract } from '@/context/ContractContext'
+import { useWallet } from '@/context/WalletContext'
 import { useOfflineMutation } from '@/hooks/useOfflineMutation'
-import { invalidateKeys, invalidationPlan } from '@/lib/cacheInvalidation'
 import {
   useTransactionStatus,
   type TransactionStatus,
   type TransactionLifecycle
 } from '@/hooks/useTransactionStatus'
+import { invalidateKeys, invalidationPlan } from '@/lib/cacheInvalidation'
+import { networkConfig } from '@/lib/stellar'
 
 export interface TransferWasteParams {
   wasteId: bigint

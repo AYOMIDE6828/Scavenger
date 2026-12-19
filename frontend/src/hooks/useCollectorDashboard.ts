@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react'
+
 import { ScavengerClient } from '@/api/client'
+import { Material, ParticipantStats, WasteType } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
 import { useWallet } from '@/context/WalletContext'
-import { Material, ParticipantStats, WasteType } from '@/api/types'
 import { NETWORK_CONFIGS } from '@/lib/stellar'
 
 export interface CollectorDashboardData {

@@ -1,15 +1,16 @@
-import { useState, useMemo } from 'react'
 import { Download, Filter, MapPin, Clock, User } from 'lucide-react'
-import { useParticipantWastes } from '@/hooks/useParticipantWastes'
-import { useTransferHistory } from '@/hooks/useTransferHistory'
-import { useWallet } from '@/context/WalletContext'
-import { formatDate, wasteTypeLabel } from '@/lib/helpers'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { useState, useMemo } from 'react'
+
+import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
-import { Badge } from '@/components/ui/Badge'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
+import { useParticipantWastes } from '@/hooks/useParticipantWastes'
+import { useTransferHistory } from '@/hooks/useTransferHistory'
+import { formatDate, wasteTypeLabel } from '@/lib/helpers'
 
 export function WasteHistoryPage() {
   useAppTitle('Waste History')

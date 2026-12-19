@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
 import { QueryClient } from '@tanstack/react-query'
-import { cacheKeys } from './cacheKeys'
+import { describe, it, expect } from 'vitest'
+
 import { invalidateKeys, invalidationPlan } from './cacheInvalidation'
+import { cacheKeys } from './cacheKeys'
 
 const seed = (qc: QueryClient, keys: readonly (readonly unknown[])[]) =>
   keys.forEach((k) => qc.setQueryData(k, { seeded: true }))

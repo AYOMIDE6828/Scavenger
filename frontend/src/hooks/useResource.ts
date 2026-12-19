@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react'
+
 import { useAsync, type AsyncState } from './useAsync'
 
 export interface UseResourceReturn<T> extends AsyncState<T> {

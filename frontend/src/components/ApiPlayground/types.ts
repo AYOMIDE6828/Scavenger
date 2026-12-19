@@ -2,14 +2,14 @@
 // the frontend and any other consumers. Re-exported here for backwards
 // compatibility with existing imports from this module.
 export type {
-  HttpMethod,
-  Header,
-  QueryParam,
-  AuthConfig,
   ApiRequest,
   ApiResponse,
+  AuthConfig,
+  ExampleRequest,
+  Header,
   HistoryEntry,
-  ExampleRequest
+  HttpMethod,
+  QueryParam
 } from '@greenledger/packages/api-playground-types'
 
 import type { ExampleRequest } from '@greenledger/packages/api-playground-types'

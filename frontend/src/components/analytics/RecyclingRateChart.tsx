@@ -1,4 +1,5 @@
 import { TrendingUp } from 'lucide-react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 
 const data = [

@@ -1,9 +1,10 @@
-import { lazy, Suspense, useState } from 'react'
 import { MapPin } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
+
+import { WasteMapFilters } from '@/components/map/WasteMapFilters'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useMapData } from '@/hooks/useMapData'
 import type { MapFilters } from '@/hooks/useMapData'
-import { WasteMapFilters } from '@/components/map/WasteMapFilters'
 
 const WasteMap = lazy(() =>
   import('@/components/map/WasteMap').then((m) => ({ default: m.WasteMap }))

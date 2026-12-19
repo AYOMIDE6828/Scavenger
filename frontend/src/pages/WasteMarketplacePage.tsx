@@ -1,4 +1,3 @@
-import { useState, useMemo } from 'react'
 import {
   ShoppingCart,
   Tag,
@@ -11,10 +10,13 @@ import {
   History,
   Plus
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
+import { useState, useMemo } from 'react'
+
+import { WasteType } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
 import {
   Select,
   SelectContent,
@@ -23,7 +25,6 @@ import {
   SelectValue
 } from '@/components/ui/Select'
 import { useAppTitle } from '@/hooks/useAppTitle'
-import { WasteType } from '@/api/types'
 import { wasteTypeLabel } from '@/lib/helpers'
 
 // ── Types ─────────────────────────────────────────────────────────────────────

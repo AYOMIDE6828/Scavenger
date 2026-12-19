@@ -2,8 +2,9 @@
  * Issue #1299: Unit tests for useOnlineStatus hook.
  */
 
-import { describe, it, expect, vi, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+
 import { useOnlineStatus } from './useOnlineStatus'
 
 describe('useOnlineStatus', () => {

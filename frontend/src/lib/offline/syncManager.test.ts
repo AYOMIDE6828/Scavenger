@@ -2,6 +2,8 @@
 // Validates offline queue persistence, retry logic, and conflict resolution
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
+import { getPendingMutations, updateMutationStatus, deleteMutation } from './storage'
 import { SyncManager } from './syncManager'
 
 interface QueuedMutation {
@@ -20,8 +22,6 @@ vi.mock('./storage', () => ({
   updateMutationStatus: vi.fn(),
   deleteMutation: vi.fn()
 }))
-
-import { getPendingMutations, updateMutationStatus, deleteMutation } from './storage'
 
 describe('SyncManager', () => {
   let syncManager: SyncManager

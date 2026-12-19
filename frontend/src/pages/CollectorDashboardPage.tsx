@@ -1,17 +1,18 @@
-import { useNavigate } from 'react-router-dom'
+import { Coins, ArrowDownToLine, Package, BarChart3 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { useCollectorDashboard } from '@/hooks/useCollectorDashboard'
-import { useWallet } from '@/context/WalletContext'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { useNavigate } from 'react-router-dom'
+
+import { Material } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { Material } from '@/api/types'
-import { formatTokenAmount, wasteTypeLabel, formatDate, formatAddress } from '@/lib/helpers'
 import { ROUTES } from '@/constants/routes'
 import { ALL_WASTE_TYPES } from '@/constants/wasteTypes'
-import { Coins, ArrowDownToLine, Package, BarChart3 } from 'lucide-react'
+import { useWallet } from '@/context/WalletContext'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { useCollectorDashboard } from '@/hooks/useCollectorDashboard'
+import { formatTokenAmount, wasteTypeLabel, formatDate, formatAddress } from '@/lib/helpers'
 
 function WasteRow({
   material,

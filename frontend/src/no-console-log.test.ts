@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { findMatches, listProductionSourceFiles } from '@/test-utils/source-scan'
 
 describe('no console.log in production source', () => {

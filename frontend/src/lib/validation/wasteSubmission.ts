@@ -1,4 +1,5 @@
 import { z } from 'zod'
+
 import { wasteTypeSchema } from '@/lib/schemas/shared'
 
 export type WeightUnit = 'grams' | 'kilograms'

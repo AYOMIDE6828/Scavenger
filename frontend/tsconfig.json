@@ -16,7 +16,8 @@
             "@/api/*": ["src/api/*"],
             "@/assets/*": ["src/assets/*"],
             "@/i18n/*": ["src/i18n/*"],
-            "@/test-utils/*": ["src/test-utils/*"]
+            "@/test-utils/*": ["src/test-utils/*"],
+            "@e2e/*": ["e2e/*"]
         },
         "outDir": "./dist",
         "rootDir": "./src",

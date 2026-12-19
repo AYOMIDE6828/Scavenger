@@ -1,10 +1,6 @@
 import { ShieldAlert, AlertTriangle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAuth } from '@/context/AuthContext'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { useAdminTabs } from '@/hooks/useAdminTabs'
-import { ROLES } from '@/lib/constants'
-import { Button } from '@/components/ui/Button'
+
 import {
   OverviewTab,
   UsersTab,
@@ -15,6 +11,11 @@ import {
   ConfigTab,
   AuditLogTab
 } from '@/components/admin'
+import { Button } from '@/components/ui/Button'
+import { useAuth } from '@/context/AuthContext'
+import { useAdminTabs } from '@/hooks/useAdminTabs'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { ROLES } from '@/lib/constants'
 
 export function AdminDashboardPage() {
   const { t } = useTranslation()

@@ -1,7 +1,9 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { ImageUpload } from './ImageUpload'
+import { describe, it, expect, vi } from 'vitest'
+
 import type { ImageFile } from '@/hooks/useImageUpload'
+
+import { ImageUpload } from './ImageUpload'
 
 vi.mock('@/lib/ipfs', () => ({
   ipfsGatewayUrl: (cid: string) => `https://gateway.pinata.cloud/ipfs/${cid}`

@@ -1,16 +1,16 @@
-import type { Notification, NewNotification, NotificationPreferences } from './notifications/types'
-import type { NotificationTransport } from './notifications/transport'
 import { LocalStorageNotificationTransport } from './notifications/localStorageTransport'
+import type { NotificationTransport } from './notifications/transport'
+import type { Notification, NewNotification, NotificationPreferences } from './notifications/types'
 
-export type {
-  Notification,
-  NotificationType,
-  NotificationPreferences,
-  NewNotification
-} from './notifications/types'
-export type { NotificationTransport } from './notifications/transport'
 export { InMemoryNotificationTransport } from './notifications/inMemoryTransport'
 export { LocalStorageNotificationTransport } from './notifications/localStorageTransport'
+export type { NotificationTransport } from './notifications/transport'
+export type {
+  NewNotification,
+  Notification,
+  NotificationPreferences,
+  NotificationType
+} from './notifications/types'
 
 export const DEFAULT_PREFS: NotificationPreferences = {
   transfer: true,

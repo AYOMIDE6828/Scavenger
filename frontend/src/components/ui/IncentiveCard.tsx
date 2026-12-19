@@ -1,11 +1,12 @@
-import { memo } from 'react'
 import { Pencil, PowerOff } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { memo } from 'react'
+
 import { Incentive } from '@/api/types'
-import { formatAddress, wasteTypeLabel, formatTokenAmount } from '@/lib/helpers'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/Card'
+import { formatAddress, wasteTypeLabel, formatTokenAmount } from '@/lib/helpers'
+import { cn } from '@/lib/utils'
 
 export interface IncentiveCardProps {
   incentive: Incentive

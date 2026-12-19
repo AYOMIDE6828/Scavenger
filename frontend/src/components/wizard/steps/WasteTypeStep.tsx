@@ -1,5 +1,7 @@
-import { WasteType } from '@/api/types'
 import { Newspaper, Recycle, Package, Wrench, GlassWater } from 'lucide-react'
+
+import { WasteType } from '@/api/types'
+
 import { WasteTypeStepProps } from '../types'
 
 const WASTE_TYPES: { value: WasteType; label: string; icon: React.ReactNode }[] = [

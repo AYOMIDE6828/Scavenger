@@ -1,8 +1,8 @@
 // Test suite for Registration KYC Step (#1221)
 // Validates Know Your Customer verification in wizard flow
 
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
 
 interface FileInfo {
   name: string

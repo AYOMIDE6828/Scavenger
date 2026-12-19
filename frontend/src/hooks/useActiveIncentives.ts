@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
+
 import { ScavengerClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
-import { getNetworkPassphrase } from '@/lib/stellar'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { getNetworkPassphrase } from '@/lib/stellar'
 
 function useClient() {
   const { config } = useContract()

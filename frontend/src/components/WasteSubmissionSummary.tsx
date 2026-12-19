@@ -1,7 +1,8 @@
 import { Recycle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent } from '@/components/ui/Card'
+
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 export interface WasteSubmissionSummaryProps {

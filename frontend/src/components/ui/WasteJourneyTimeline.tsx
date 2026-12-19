@@ -1,4 +1,3 @@
-import { useState, useRef, useCallback } from 'react'
 import {
   CheckCircle2,
   Clock,
@@ -12,9 +11,12 @@ import {
   Truck,
   PackageCheck
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useState, useRef, useCallback } from 'react'
+
 import { WasteTransfer, Waste } from '@/api/types'
 import { formatAddress, formatDate, wasteTypeLabel } from '@/lib/helpers'
+import { cn } from '@/lib/utils'
+
 import { Button } from './Button'
 
 export type TimelineLayout = 'horizontal' | 'vertical'

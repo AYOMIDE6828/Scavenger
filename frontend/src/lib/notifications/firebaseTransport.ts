@@ -14,9 +14,11 @@ import {
   limit,
   increment
 } from 'firebase/firestore'
+
 import { db } from '@/lib/firebase'
-import type { Notification, NotificationType } from './types'
+
 import type { NotificationTransport } from './transport'
+import type { Notification, NotificationType } from './types'
 
 const items = (address: string) => collection(db, 'notifications', address, 'items')
 

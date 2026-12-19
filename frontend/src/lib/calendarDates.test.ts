@@ -1,5 +1,6 @@
 // Tests for calendar date helpers extracted to lib/date (#1844).
 import { describe, it, expect } from 'vitest'
+
 import { getMonthGrid, getNextMonth, getPreviousMonth } from './date'
 
 describe('calendar date helpers', () => {

@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+
 import { StoreProvider, useAuthStore, useUiStore, useWalletStore } from './index'
 
 function useStores() {

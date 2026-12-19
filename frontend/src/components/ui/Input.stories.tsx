@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Search } from 'lucide-react'
+
 import { Input } from './Input'
 
 const meta: Meta<typeof Input> = {

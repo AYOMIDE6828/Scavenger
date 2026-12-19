@@ -1,8 +1,9 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { lazy, Suspense } from 'react'
 import { RouterProvider } from 'react-router-dom'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { router } from '@/router'
+
 import { queryCachePolicy } from '@/lib/queryCachePolicy'
+import { router } from '@/router'
 import '@/config'
 
 const _LazyAppShell = lazy(() =>

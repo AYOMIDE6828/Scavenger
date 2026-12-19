@@ -1,10 +1,12 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe, toHaveNoViolations } from 'jest-axe'
-import { ThemeToggle, ThemeSelector } from './ThemeToggle'
-import { useTheme } from '@/context/ThemeProvider'
 import { ReactNode } from 'react'
+import { describe, it, expect, vi } from 'vitest'
+
+import { useTheme } from '@/context/ThemeProvider'
+
+import { ThemeToggle, ThemeSelector } from './ThemeToggle'
 
 expect.extend(toHaveNoViolations)
 

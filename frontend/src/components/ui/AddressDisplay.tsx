@@ -1,7 +1,8 @@
-import { useState } from 'react'
 import { Copy, Check, ExternalLink } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useState } from 'react'
+
 import { config } from '@/config'
+import { cn } from '@/lib/utils'
 
 const EXPLORER_ROOTS: Record<string, string> = {
   TESTNET: 'https://stellar.expert/explorer/testnet/account',

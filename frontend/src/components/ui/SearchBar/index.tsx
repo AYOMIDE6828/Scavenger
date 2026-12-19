@@ -1,10 +1,11 @@
+import { Search, Clock, Package, User } from 'lucide-react'
 import React, { useRef, useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, Clock, Package, User } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { getSearchHistory, addSearchHistory } from '@/lib/searchStorage'
+
 import { useSearch, useDebounce } from '@/hooks/useSearch'
+import { getSearchHistory, addSearchHistory } from '@/lib/searchStorage'
 import type { SearchResult } from '@/lib/searchStorage'
+import { cn } from '@/lib/utils'
 
 const MAX_PREVIEW = 5
 const MAX_HISTORY = 5

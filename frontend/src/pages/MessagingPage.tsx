@@ -1,13 +1,14 @@
+import { Mail, Send, Archive, Search, Pencil, X, Reply, Ban } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mail, Send, Archive, Search, Pencil, X, Reply, Ban } from 'lucide-react'
+
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useMessaging, Message, MessageFolder, ComposeData } from '@/hooks/useMessaging'
-import { useWallet } from '@/context/WalletContext'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { formatDate } from '@/lib/helpers'
 
 function ComposeModal({

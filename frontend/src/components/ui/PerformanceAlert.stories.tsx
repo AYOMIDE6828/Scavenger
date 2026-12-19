@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+
 import { PerformanceAlert, PerformanceSummary } from './PerformanceAlert'
 
 const meta: Meta = {

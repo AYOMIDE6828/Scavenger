@@ -1,7 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import { useToast } from './useToast'
 import * as sonner from 'sonner'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+import { useToast } from './useToast'
 
 vi.mock('sonner', () => ({
   toast: {

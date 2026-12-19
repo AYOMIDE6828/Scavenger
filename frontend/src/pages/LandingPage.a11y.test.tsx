@@ -5,9 +5,10 @@
  * Serious violations (critical/serious) fail the suite; minor/moderate are
  * surfaced but do not block the build (see `axe` options below).
  */
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
+import { describe, it, expect, vi } from 'vitest'
+
 import { LandingPage } from './LandingPage'
 
 expect.extend(toHaveNoViolations)

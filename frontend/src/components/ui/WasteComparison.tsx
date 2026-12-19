@@ -1,8 +1,9 @@
+import { Download } from 'lucide-react'
+
 import { Waste } from '@/api/types'
-import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Download } from 'lucide-react'
+import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 
 export interface WasteComparisonProps {
   wastes: Waste[]

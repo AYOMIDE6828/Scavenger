@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { useProfileStats } from '@/hooks/useProfileStats'
+
 import { useWallet } from '@/context/WalletContext'
 import { useNotifications } from '@/hooks/useNotifications'
+import { useProfileStats } from '@/hooks/useProfileStats'
 import {
   evaluateBadges,
   computeLevel,

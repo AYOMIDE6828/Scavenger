@@ -64,8 +64,8 @@ export function useWaste(id: bigint | undefined) {
   })
 }
 
-export { useMetrics } from '@/hooks/useMetrics'
 export { useActiveIncentives } from '@/hooks/useActiveIncentives'
+export { useMetrics } from '@/hooks/useMetrics'
 
 /**
  * Query incentives by waste type.

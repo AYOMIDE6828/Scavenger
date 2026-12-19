@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
 import * as LucideIcons from 'lucide-react'
+import { describe, it, expect } from 'vitest'
 
 interface IconDefinition {
   name: string

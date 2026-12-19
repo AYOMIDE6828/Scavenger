@@ -1,9 +1,10 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe, toHaveNoViolations } from 'jest-axe'
-import { Modal } from './Modal'
 import { useState } from 'react'
+import { describe, it, expect, vi } from 'vitest'
+
+import { Modal } from './Modal'
 
 expect.extend(toHaveNoViolations)
 
@@ -215,7 +216,7 @@ describe('Modal', () => {
 
     it('restores focus to triggerRef when modal closes', async () => {
       const _user = userEvent.setup()
-      let modalOpen = true
+      const modalOpen = true
 
       function TestComponent() {
         const [open, setOpen] = useState(modalOpen)

@@ -1,9 +1,10 @@
 import { Award, Trophy, Star, TrendingUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { LeaderboardRow } from '@/design-system'
+
 import { ContributorRecognition } from '@/components/community/ContributorRecognition'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { LeaderboardRow } from '@/design-system'
+import { useAppTitle } from '@/hooks/useAppTitle'
 
 interface LeaderboardEntry {
   rank: number

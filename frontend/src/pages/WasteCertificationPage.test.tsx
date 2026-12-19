@@ -2,7 +2,9 @@
 // Tests: isCertificateValid, verifyCertificate, filterCertificates, getCertificateHistory
 
 import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
+
 import {
   isCertificateValid,
   verifyCertificate,

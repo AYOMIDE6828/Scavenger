@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+
 import { describe, it, expect } from 'vitest'
+
 import { FRONTEND_ROOT, findMatches, listProductionSourceFiles } from '@/test-utils/source-scan'
 
 describe('no explicit any in production source', () => {

@@ -2,7 +2,9 @@
 // Tests: filterListings, sortListings, makeOffer, respondToOffer, averageRating
 
 import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
+
 import {
   filterListings,
   sortListings,

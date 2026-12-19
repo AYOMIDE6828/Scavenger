@@ -1,8 +1,8 @@
 // Feature: frontend-enhancements, Property: Compliance report generation and filtering
 // Validates: Report template correctness, schedule validation, status tracking
 
-import { describe, it } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it } from 'vitest'
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 

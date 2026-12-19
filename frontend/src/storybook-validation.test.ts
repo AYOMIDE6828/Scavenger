@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest'
 import { readdirSync } from 'fs'
 import { resolve } from 'path'
+
+import { describe, it, expect } from 'vitest'
 
 const STORIES_DIR = resolve(__dirname, './stories')
 const _COMPONENTS_DIR = resolve(__dirname, './components')

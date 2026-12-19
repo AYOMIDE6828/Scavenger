@@ -13,6 +13,7 @@ import {
   requestAccess,
   signTransaction as freighterSignTransaction
 } from '@stellar/freighter-api'
+
 import { networkConfig } from '@/lib/stellar'
 
 export const NETWORK_MISMATCH_MESSAGE =

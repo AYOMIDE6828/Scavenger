@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import type { Notification } from './types'
-import type { NotificationTransport } from './transport'
+
 import { InMemoryNotificationTransport } from './inMemoryTransport'
 import { LocalStorageNotificationTransport } from './localStorageTransport'
+import type { NotificationTransport } from './transport'
+import type { Notification } from './types'
 
 const ADDR = 'GCONTRACT'
 

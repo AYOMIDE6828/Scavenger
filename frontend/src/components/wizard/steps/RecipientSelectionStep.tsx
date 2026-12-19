@@ -1,4 +1,5 @@
-import { Input } from '../../ui/Input'
+import { Input } from '@/components/ui/Input'
+
 import { RecipientSelectionStepProps } from '../types'
 
 const mockRecipients = [

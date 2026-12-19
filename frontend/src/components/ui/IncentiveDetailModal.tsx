@@ -1,8 +1,10 @@
-import { useState } from 'react'
 import { CheckCircle, Loader2 } from 'lucide-react'
+import { useState } from 'react'
+
 import { Incentive } from '@/api/types'
 import { Role } from '@/api/types'
-import { useAuth } from '@/context/AuthContext'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import {
   Dialog,
   DialogContent,
@@ -11,8 +13,7 @@ import {
   DialogDescription,
   DialogFooter
 } from '@/components/ui/Dialog'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
+import { useAuth } from '@/context/AuthContext'
 import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 
 interface IncentiveDetailModalProps {

@@ -1,13 +1,10 @@
+import { Heart, Download, ExternalLink, History } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { useCharityDonations } from '@/hooks/useCharityDonations'
-import { useWallet } from '@/context/WalletContext'
-import { Charity, CharityDonation } from '@/lib/charityStorage'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
+
 import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import {
   Dialog,
   DialogContent,
@@ -15,10 +12,14 @@ import {
   DialogTitle,
   DialogFooter
 } from '@/components/ui/Dialog'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
-import { Heart, Download, ExternalLink, History } from 'lucide-react'
-import { formatTokenAmount, formatDate } from '@/lib/helpers'
+import { useWallet } from '@/context/WalletContext'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { useCharityDonations } from '@/hooks/useCharityDonations'
+import { Charity, CharityDonation } from '@/lib/charityStorage'
 import { CharityTab } from '@/lib/constants'
+import { formatTokenAmount, formatDate } from '@/lib/helpers'
 
 // ── Charity Profile Card ──────────────────────────────────────────────────────
 

@@ -1,9 +1,9 @@
 // Feature: VerificationPage
 // Validates: grade selector, contamination flag, notes, history, queue navigation
 
-import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import React, { useState } from 'react'
+import { describe, it, expect, beforeEach } from 'vitest'
 
 // ── Types (duplicated to avoid importing the page which triggers env checks) ──
 

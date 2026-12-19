@@ -1,12 +1,13 @@
+import { Trophy, Star, Zap, Calendar } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { Badge } from '@/components/ui/Badge'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useGamification } from '@/hooks/useGamification'
-import { Badge as BadgeType, Challenge, LeaderboardEntry, Level } from '@/lib/gamification'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Badge } from '@/components/ui/Badge'
-import { Trophy, Star, Zap, Calendar } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { Badge as BadgeType, Challenge, LeaderboardEntry, Level } from '@/lib/gamification'
 
 // ── Confetti ──────────────────────────────────────────────────────────────────
 

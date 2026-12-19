@@ -1,9 +1,11 @@
-import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
-import { WasteMap } from './WasteMap'
+import { describe, it, expect } from 'vitest'
+import { vi } from 'vitest'
+
 import { WasteType, Role } from '@/api/types'
 import type { WasteMapPoint, ParticipantMapPoint } from '@/hooks/useMapData'
-import { vi } from 'vitest'
+
+import { WasteMap } from './WasteMap'
 
 vi.mock('@/config', () => ({ config: { network: 'TESTNET' } }))
 

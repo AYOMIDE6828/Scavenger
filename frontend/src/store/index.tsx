@@ -26,7 +26,7 @@ import {
   type AuthState,
   type AuthAction
 } from './auth'
-
+import { uiReducer, uiInitialState, type UiState, type UiAction } from './ui'
 import {
   walletReducer,
   walletInitialState,
@@ -35,8 +35,6 @@ import {
   type WalletState,
   type WalletAction
 } from './wallet'
-
-import { uiReducer, uiInitialState, type UiState, type UiAction } from './ui'
 
 /* ────────────────────────────────────────────────────────────────
    Slice context types
@@ -139,6 +137,6 @@ export function useUiStore(): UiSlice {
    Re-export slice types for consumers
    ──────────────────────────────────────────────────────────────── */
 
-export type { AuthState, AuthAction, AuthUser } from './auth'
-export type { WalletState, WalletAction } from './wallet'
-export type { UiState, UiAction, ModalId } from './ui'
+export type { AuthAction, AuthState, AuthUser } from './auth'
+export type { ModalId, UiAction, UiState } from './ui'
+export type { WalletAction, WalletState } from './wallet'

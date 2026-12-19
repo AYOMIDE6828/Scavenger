@@ -1,7 +1,9 @@
-import { useState } from 'react'
-import { Input } from '../../ui/Input'
 import { LocateFixed } from 'lucide-react'
+import { useState } from 'react'
+
+import { Input } from '@/components/ui/Input'
 import { cn } from '@/lib/utils'
+
 import { LocationStepProps } from '../types'
 
 export function LocationStep({ register, errors, formData: _formData }: LocationStepProps) {

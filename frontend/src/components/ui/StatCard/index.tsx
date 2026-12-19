@@ -1,8 +1,9 @@
+import { TrendingUp, TrendingDown } from 'lucide-react'
 import * as React from 'react'
 import { memo } from 'react'
-import { TrendingUp, TrendingDown } from 'lucide-react'
-import { cn } from '@/lib/utils'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { cn } from '@/lib/utils'
 
 type ColorVariant = 'default' | 'primary' | 'success' | 'warning' | 'destructive'
 

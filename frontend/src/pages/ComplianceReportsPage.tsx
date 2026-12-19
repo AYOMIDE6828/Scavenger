@@ -1,9 +1,11 @@
-import { useState } from 'react'
 import { FileText, Clock, History, ClipboardList } from 'lucide-react'
+import { useState } from 'react'
+
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useTranslation } from '@/i18n'
-import { ReportBuilderTab } from './ComplianceReportsPage/ReportBuilderTab'
+
 import { HistoryTab } from './ComplianceReportsPage/HistoryTab'
+import { ReportBuilderTab } from './ComplianceReportsPage/ReportBuilderTab'
 import { SchedulingTab } from './ComplianceReportsPage/SchedulingTab'
 
 type Tab = 'builder' | 'history' | 'scheduling'

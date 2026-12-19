@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+
 import { BarChartComponent } from './BarChartComponent'
+import { DEFAULT_CHART_COLORS } from './chartConfig'
 import { LineChartComponent } from './LineChartComponent'
 import { PieChartComponent } from './PieChartComponent'
-import { DEFAULT_CHART_COLORS } from './chartConfig'
 
 /**
  * Card shells for the chart wrappers. They are the only place pages should

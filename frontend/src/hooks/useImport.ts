@@ -19,6 +19,7 @@
  * callers keep working without modification.
  */
 import { useCallback } from 'react'
+
 import { useAsync, type AsyncState } from './useAsync'
 
 // ── Types ─────────────────────────────────────────────────────────────────

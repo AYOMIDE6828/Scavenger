@@ -1,5 +1,6 @@
-import { type ReactNode } from 'react'
 import { AlertTriangle, CheckCircle2, XCircle, TrendingUp } from 'lucide-react'
+import { type ReactNode } from 'react'
+
 import { cn } from '@/lib/utils'
 
 export type AlertSeverity = 'good' | 'warning' | 'critical'

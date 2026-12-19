@@ -1,4 +1,4 @@
-import { useMemo, useState, useRef, useEffect, useCallback } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import {
   Coins,
   Package,
@@ -14,8 +14,32 @@ import {
   Pencil,
   Upload
 } from 'lucide-react'
+import { useMemo, useState, useRef, useEffect, useCallback } from 'react'
+
+import { WasteType, Waste, ParticipantStats } from '@/api/types'
+import { BarChartCard, PieChartCard } from '@/components/charts/ChartCards'
+import { WasteDetailsModal } from '@/components/modals/WasteDetailsModal'
+import { AddressDisplay } from '@/components/ui/AddressDisplay'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter
+} from '@/components/ui/Dialog'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Input } from '@/components/ui/Input'
+import { StatCardSkeleton } from '@/components/ui/Skeletons'
+import { StatCard } from '@/components/ui/StatCard'
+import { useWallet } from '@/context/WalletContext'
 import { useParticipant } from '@/hooks/useParticipant'
 import { useProfileStats } from '@/hooks/useProfileStats'
+import { useToast } from '@/hooks/useToast'
+import { cacheKeys } from '@/lib/cacheKeys'
+import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 import {
   generateAvatarUrl,
   computeReputationScore,
@@ -26,30 +50,7 @@ import {
   getStoredProfileImage,
   setStoredProfileImage
 } from '@/lib/profile'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { BarChartCard, PieChartCard } from '@/components/charts/ChartCards'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
-import { StatCard } from '@/components/ui/StatCard'
-import { AddressDisplay } from '@/components/ui/AddressDisplay'
-import { StatCardSkeleton } from '@/components/ui/Skeletons'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { WasteDetailsModal } from '@/components/modals/WasteDetailsModal'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter
-} from '@/components/ui/Dialog'
-import { WasteType, Waste, ParticipantStats } from '@/api/types'
-import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 import { cn } from '@/lib/utils'
-import { useQueryClient } from '@tanstack/react-query'
-import { useWallet } from '@/context/WalletContext'
-import { useToast } from '@/hooks/useToast'
-import { cacheKeys } from '@/lib/cacheKeys'
 
 const WASTE_TYPE_LABELS: Record<number, string> = {
   [WasteType.Paper]: 'Paper',

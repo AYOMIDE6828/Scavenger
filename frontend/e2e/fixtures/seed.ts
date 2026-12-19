@@ -9,17 +9,17 @@
  */
 
 export {
-  TEST_WALLET_ADDRESS,
-  TEST_CONTRACT_ID,
+  clearLocalStorageAuth,
   defaultParticipant,
   defaultWaste,
-  seedWalletConnection,
-  seedApiRoutes,
-  seedLocalStorageAuth,
-  clearLocalStorageAuth,
-  waitForAppReady,
   dismissNotifications,
   type MockParticipant,
   type MockWaste,
-  type SeedApiOptions
+  type SeedApiOptions,
+  seedApiRoutes,
+  seedLocalStorageAuth,
+  seedWalletConnection,
+  TEST_CONTRACT_ID,
+  TEST_WALLET_ADDRESS,
+  waitForAppReady
 } from '../test-utils'

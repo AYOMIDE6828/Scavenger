@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync, existsSync } from 'fs'
 import path from 'path'
+
+import { describe, it, expect } from 'vitest'
 
 describe('Error Boundary Page Coverage', () => {
   const pagesDir = path.join(__dirname, './pages')

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useSearch } from '@/hooks/useSearch'
-import { SearchPanel } from '@/components/ui/SearchPanel'
+
+import type { Waste } from '@/api/types'
 import { WasteDetailsModal } from '@/components/modals/WasteDetailsModal'
+import { SearchPanel } from '@/components/ui/SearchPanel'
+import { useSearch } from '@/hooks/useSearch'
 import { filtersToSearchParams, searchParamsToFilters } from '@/lib/searchStorage'
 import type { SearchFilters } from '@/lib/searchStorage'
-import type { Waste } from '@/api/types'
 
 const PAGE_SIZE = 10
 

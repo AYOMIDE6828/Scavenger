@@ -2,8 +2,9 @@
  * Issue #1299: Unit tests for useAnalytics hook.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useAnalytics } from './useAnalytics'
 
 const mockTrack = vi.fn()

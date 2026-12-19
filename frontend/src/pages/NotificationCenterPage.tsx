@@ -1,17 +1,18 @@
-import { useState } from 'react'
 import { Bell, Trash2, CheckCheck, Volume2, VolumeX, Settings } from 'lucide-react'
+import { useState } from 'react'
+
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Switch } from '@/components/ui/Switch'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useNotifications } from '@/hooks/useNotifications'
-import { useWallet } from '@/context/WalletContext'
 import {
   NotificationStore,
   type NotificationType,
   type NotificationPreferences
 } from '@/lib/notifications'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Switch } from '@/components/ui/Switch'
-import { Badge } from '@/components/ui/Badge'
 import { cn } from '@/lib/utils'
 
 const NOTIFICATION_TYPES: { type: NotificationType; label: string; description: string }[] = [

@@ -1,8 +1,10 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { renderHook, act } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useOnlineStatus } from '@/hooks/useOnlineStatus'
+import { renderHook, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
 import { useOfflineMutation } from '@/hooks/useOfflineMutation'
+import { useOnlineStatus } from '@/hooks/useOnlineStatus'
+import { resolveConflict, detectConflict } from '@/lib/conflictResolution'
 import {
   setQueryData,
   getQueryData,
@@ -12,7 +14,6 @@ import {
   updateMutationStatus,
   removeMutationFromQueue
 } from '@/lib/indexedDB'
-import { resolveConflict, detectConflict } from '@/lib/conflictResolution'
 
 // Mock IndexedDB
 const indexedDB = vi.fn()

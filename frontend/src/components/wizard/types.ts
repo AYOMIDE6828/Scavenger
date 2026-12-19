@@ -1,5 +1,6 @@
-import { WasteType } from '@/api/types'
 import { FieldErrors, UseFormRegister, UseFormSetValue } from 'react-hook-form'
+
+import { WasteType } from '@/api/types'
 
 export interface WasteSubmissionFormData {
   wasteType: WasteType

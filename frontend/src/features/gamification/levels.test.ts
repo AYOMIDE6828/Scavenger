@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { computeXP, computeLevel } from './levels'
 import { UserStats } from './types'
 

@@ -1,8 +1,9 @@
 // Tests that Freighter stays behind the wallet service boundary (#1845).
 // Components and hooks must reach the wallet only through features/wallet/service.
-import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+
+import { describe, it, expect } from 'vitest'
 
 const SRC_ROOT = resolve(__dirname, '../..')
 const SERVICE_FILE = resolve(__dirname, 'service.ts')
@@ -46,7 +47,8 @@ describe('wallet service boundary', () => {
 
   it('keeps the initial wallet state shape that the store relies on', () => {
     const serviceSource = readFileSync(SERVICE_FILE, 'utf8')
-    const block = serviceSource.match(/export const initialWalletState[^=]*= \{([\s\S]*?)\}/)?.[1] ?? ''
+    const block =
+      serviceSource.match(/export const initialWalletState[^=]*= \{([\s\S]*?)\}/)?.[1] ?? ''
     const keys = [...block.matchAll(/^\s*(\w+):/gm)].map((m) => m[1]).sort()
     expect(keys).toEqual(['address', 'error', 'isConnected', 'isInstalled', 'isLoading'])
   })

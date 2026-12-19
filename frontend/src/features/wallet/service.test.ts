@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import * as walletService from './service'
 import * as freighterApi from '@stellar/freighter-api'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
+import * as walletService from './service'
 
 vi.mock('@stellar/freighter-api', () => ({
   isConnected: vi.fn(),

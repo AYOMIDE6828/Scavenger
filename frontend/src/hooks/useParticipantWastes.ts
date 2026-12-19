@@ -1,10 +1,12 @@
 import { useMemo } from 'react'
+
 import '@tanstack/react-query'
 import '@/api/client'
 import { Waste } from '@/api/types'
 import { useWallet } from '@/context/WalletContext'
 import { cacheKeys } from '@/lib/cacheKeys'
 import { queryCachePolicy } from '@/lib/queryClient'
+
 import { useContractQuery } from './useContractQuery'
 import { WasteFilters, applyWasteFilters } from './wasteFilters'
 

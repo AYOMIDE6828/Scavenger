@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useImageUpload, MAX_IMAGES, MAX_SIZE_MB } from './useImageUpload'
 
 // Stub compression and IPFS so tests are fast and offline

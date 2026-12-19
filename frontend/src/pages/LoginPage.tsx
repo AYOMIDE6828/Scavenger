@@ -1,6 +1,8 @@
+import { Recycle, Wallet } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Recycle, Wallet } from 'lucide-react'
+
+import { Role } from '@/api/types'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import {
@@ -10,15 +12,14 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/Select'
-import { useWallet } from '@/context/WalletContext'
+import { config } from '@/config'
 import { useAuth } from '@/context/AuthContext'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useRegisterParticipant } from '@/hooks/useRegisterParticipant'
-import { ScavengerClient } from '@/lib/contract'
-import { Role } from '@/api/types'
-import { config } from '@/config'
-import { networkConfig } from '@/lib/stellar'
 import { useTranslation } from '@/i18n/useTranslation'
+import { ScavengerClient } from '@/lib/contract'
+import { networkConfig } from '@/lib/stellar'
 
 const client = new ScavengerClient({
   rpcUrl: networkConfig.rpcUrl,

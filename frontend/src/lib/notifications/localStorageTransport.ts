@@ -1,5 +1,5 @@
-import type { Notification, NotificationType } from './types'
 import { newestFirst, type NotificationTransport } from './transport'
+import type { Notification, NotificationType } from './types'
 
 const LS_KEY = (address: string) => `scavngr_notifications_${address}`
 const POLL_INTERVAL_MS = 3000
