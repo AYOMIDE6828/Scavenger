@@ -83,7 +83,7 @@ export function useNetwork(): NetworkContextValue {
   const context = useContext(NetworkContext)
 
   if (context === undefined) {
-    throw new Error('useNetwork must be used within a NetworkProvider')
+    throw new Error('UseNetwork must be used within a NetworkProvider.')
   }
 
   return context

@@ -12,8 +12,7 @@ const { wallet, getParticipantWastes, getMaterial } = vi.hoisted(() => ({
   getMaterial: vi.fn()
 }))
 
-// eslint-disable-next-line no-restricted-imports -- justified: packages/types is outside frontend/ and has no alias; mirrors the source module path.
-vi.mock('@/api/types', () => import('../../../packages/types/src/index'))
+vi.mock('@/api/types', () => import('@scavngr/types'))
 vi.mock('@/context/WalletContext', () => ({ useWallet: () => wallet }))
 vi.mock('@/context/ContractContext', () => ({ useContract: () => ({ config: {} }) }))
 vi.mock('@/lib/stellar', () => ({ networkConfig: { networkPassphrase: 'test' } }))

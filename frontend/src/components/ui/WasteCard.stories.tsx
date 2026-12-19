@@ -1,7 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react'
-
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { WasteType } from '@/api/types'
-
 import { Button } from './Button'
 import { WasteCard } from './WasteCard'
 

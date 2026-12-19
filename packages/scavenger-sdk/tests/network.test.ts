@@ -60,6 +60,13 @@ describe('isValidStellarAddress', () => {
     expect(isValidStellarAddress('SAAAAAAA...')).toBe(false)
     expect(isValidStellarAddress('')).toBe(false)
   })
+
+  it('rejects addresses using digits outside the base-32 alphabet (0, 1, 8, 9)', () => {
+    // 56 chars, starts with G, but contains '0' which is not in A-Z2-7 (#1941)
+    const withZero = 'G' + 'A'.repeat(54) + '0'
+    expect(withZero).toHaveLength(56)
+    expect(isValidStellarAddress(withZero)).toBe(false)
+  })
 })
 
 describe('getAvailableNetworks', () => {

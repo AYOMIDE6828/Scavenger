@@ -6,8 +6,7 @@ import { deleteFilterPreset, getFilterPresets } from '@/lib/searchStorage'
 
 import { DEFAULT_FILTERS, SearchPanel } from './SearchPanel'
 
-// eslint-disable-next-line no-restricted-imports -- justified: packages/types is outside frontend/ and has no alias; mirrors the source module path.
-vi.mock('@/api/types', () => import('../../../../packages/types/src/index'))
+vi.mock('@/api/types', () => import('@scavngr/types'))
 
 function ControlledPanel() {
   const [filters, setFilters] = useState(DEFAULT_FILTERS)

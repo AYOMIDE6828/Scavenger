@@ -117,7 +117,12 @@ async fn webhook_delivered_on_first_attempt() {
         .await;
 
     // Give the spawned task time to complete.
-    wait_until(|| hit_count.load(Ordering::SeqCst) >= 1, 2000, "server should be hit at least once").await;
+    wait_until(
+        || hit_count.load(Ordering::SeqCst) >= 1,
+        2000,
+        "server should be hit at least once",
+    )
+    .await;
 
     assert_eq!(hit_count.load(Ordering::SeqCst), 1, "should hit server exactly once");
     assert!(manager.dead_letters().is_empty(), "DLQ should be empty on success");
@@ -192,7 +197,12 @@ async fn webhook_moved_to_dlq_after_all_retries_exhausted() {
         .trigger(WebhookEvent::RewardDistributed, serde_json::json!({"reward": 100}))
         .await;
 
-    wait_until(|| hit_count.load(Ordering::SeqCst) >= 2, 2000, "should stop at max 2 attempts").await;
+    wait_until(
+        || hit_count.load(Ordering::SeqCst) >= 2,
+        2000,
+        "should stop at max 2 attempts",
+    )
+    .await;
 
     assert_eq!(
         hit_count.load(Ordering::SeqCst),
@@ -228,7 +238,12 @@ async fn webhook_unreachable_host_goes_to_dlq() {
         )
         .await;
 
-    wait_until(|| !manager.dead_letters().is_empty(), 2000, "unreachable host should land in DLQ").await;
+    wait_until(
+        || !manager.dead_letters().is_empty(),
+        2000,
+        "unreachable host should land in DLQ",
+    )
+    .await;
 
     let dlq = manager.dead_letters();
     assert_eq!(dlq.len(), 1);
@@ -252,7 +267,12 @@ async fn drain_dlq_clears_entries() {
         .trigger(WebhookEvent::IncentiveCreated, serde_json::json!({}))
         .await;
 
-    wait_until(|| !manager.dead_letters().is_empty(), 2000, "DLQ entry should appear after retries exhausted").await;
+    wait_until(
+        || !manager.dead_letters().is_empty(),
+        2000,
+        "DLQ entry should appear after retries exhausted",
+    )
+    .await;
 
     assert_eq!(manager.dead_letters().len(), 1);
 

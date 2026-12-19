@@ -2,29 +2,19 @@ import { TrendingUp } from 'lucide-react'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 
-const data = [
-  { month: 'Jan', rate: 72 },
-  { month: 'Feb', rate: 75 },
-  { month: 'Mar', rate: 78 },
-  { month: 'Apr', rate: 76 },
-  { month: 'May', rate: 82 },
-  { month: 'Jun', rate: 87 }
-]
+import { createLinearScale, LINE_CHART } from './chartConfig'
+import { useRecyclingRate } from './useChartData'
 
-const W = 400
-const H = 120
-const PAD = 20
-const minRate = 60
-const maxRate = 100
+const { width: W, height: H, padding: PAD, rateDomain, gridLines } = LINE_CHART
 
-function toX(i: number) {
-  return PAD + (i / (data.length - 1)) * (W - PAD * 2)
-}
-function toY(rate: number) {
-  return H - PAD - ((rate - minRate) / (maxRate - minRate)) * (H - PAD * 2)
-}
-
+/** Container: owns the SVG chrome; series comes from useRecyclingRate. */
 export function RecyclingRateChart() {
+  const data = useRecyclingRate()
+
+  // X spans the index range across the plot; Y is inverted so higher rates sit higher.
+  const toX = createLinearScale([0, data.length - 1], [PAD, W - PAD])
+  const toY = createLinearScale(rateDomain, [H - PAD, PAD])
+
   const points = data.map((d, i) => `${toX(i)},${toY(d.rate)}`).join(' ')
   const areaPoints = [
     `${toX(0)},${H - PAD}`,
@@ -48,7 +38,7 @@ export function RecyclingRateChart() {
           role="img"
         >
           {/* Grid lines */}
-          {[70, 80, 90].map((y) => (
+          {gridLines.map((y) => (
             <g key={y}>
               <line
                 x1={PAD}

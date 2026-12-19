@@ -11,7 +11,7 @@ const WALLET = 'GSTORE'
 const LS_KEY = `scavngr_notifications_${WALLET}`
 
 function brokenTransport(): NotificationTransport {
-  const fail = () => Promise.reject(new Error('remote down'))
+  const fail = () => Promise.reject(new Error('Remote down.'))
   return {
     findRecentUnread: fail,
     insert: fail,
@@ -20,7 +20,7 @@ function brokenTransport(): NotificationTransport {
     markAllRead: fail,
     remove: fail,
     subscribe: (_a, _l, _o, onError) => {
-      onError?.(new Error('remote down'))
+      onError?.(new Error('Remote down.'))
       return () => {}
     }
   }

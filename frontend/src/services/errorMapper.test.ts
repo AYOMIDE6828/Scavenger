@@ -12,14 +12,14 @@ describe('mapError', () => {
   })
 
   it('maps a TimeoutError to TIMEOUT', () => {
-    const err = Object.assign(new Error('timed out'), { name: 'TimeoutError' })
+    const err = Object.assign(new Error('Timed out.'), { name: 'TimeoutError' })
     const result = mapError(err)
     expect(result.code).toBe('TIMEOUT')
     expect(result.cause).toBe(err)
   })
 
   it('maps an AbortError to NETWORK_ERROR with cancelled message', () => {
-    const err = Object.assign(new Error('aborted'), { name: 'AbortError' })
+    const err = Object.assign(new Error('Aborted.'), { name: 'AbortError' })
     const result = mapError(err)
     expect(result.code).toBe('NETWORK_ERROR')
     expect(result.message).toMatch(/cancelled/i)
@@ -99,7 +99,7 @@ describe('getErrorMessage', () => {
   })
 
   it('returns the message from a plain Error', () => {
-    expect(getErrorMessage(new Error('boom'))).toBe('boom')
+    expect(getErrorMessage(new Error('Boom.'))).toBe('boom')
   })
 
   it('returns a fallback string for null', () => {

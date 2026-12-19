@@ -75,7 +75,7 @@ describe('useMetrics', () => {
   })
 
   it('should handle errors gracefully', async () => {
-    const error = new Error('Failed to fetch metrics')
+    const error = new Error('Failed to fetch metrics.')
     mockGetMetrics.mockRejectedValue(error)
 
     const { result } = renderHook(() => useMetrics(), { wrapper: makeWrapper() })

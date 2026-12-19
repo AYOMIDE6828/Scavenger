@@ -6,8 +6,14 @@ use scavenger_backend::errors::{AppError, AuthError, ContractError, FieldError, 
 #[test]
 fn app_error_maps_domain_and_infrastructure_failures_to_http_statuses() {
     let cases = [
-        (AppError::Auth(AuthError::Unauthorized("missing token".into())), StatusCode::UNAUTHORIZED),
-        (AppError::Auth(AuthError::Forbidden("denied".into())), StatusCode::FORBIDDEN),
+        (
+            AppError::Auth(AuthError::Unauthorized("missing token".into())),
+            StatusCode::UNAUTHORIZED,
+        ),
+        (
+            AppError::Auth(AuthError::Forbidden("denied".into())),
+            StatusCode::FORBIDDEN,
+        ),
         (
             AppError::Validation(ValidationError::Field {
                 field: "email".into(),
@@ -16,14 +22,23 @@ fn app_error_maps_domain_and_infrastructure_failures_to_http_statuses() {
             StatusCode::UNPROCESSABLE_ENTITY,
         ),
         (
-            AppError::NotFound { resource: "waste", id: "w1".into() },
+            AppError::NotFound {
+                resource: "waste",
+                id: "w1".into(),
+            },
             StatusCode::NOT_FOUND,
         ),
         (
-            AppError::Contract(ContractError::InsufficientBalance { required: 10, available: 2 }),
+            AppError::Contract(ContractError::InsufficientBalance {
+                required: 10,
+                available: 2,
+            }),
             StatusCode::PAYMENT_REQUIRED,
         ),
-        (AppError::Internal("database offline".into()), StatusCode::INTERNAL_SERVER_ERROR),
+        (
+            AppError::Internal("database offline".into()),
+            StatusCode::INTERNAL_SERVER_ERROR,
+        ),
     ];
 
     for (error, expected) in cases {
@@ -35,8 +50,14 @@ fn app_error_maps_domain_and_infrastructure_failures_to_http_statuses() {
 #[test]
 fn validation_details_survive_conversion_to_the_http_envelope() {
     let error = AppError::Validation(ValidationError::Multiple(vec![
-        FieldError { field: "email".into(), message: "required".into() },
-        FieldError { field: "name".into(), message: "too short".into() },
+        FieldError {
+            field: "email".into(),
+            message: "required".into(),
+        },
+        FieldError {
+            field: "name".into(),
+            message: "too short".into(),
+        },
     ]));
 
     let body = serde_json::to_value(error.to_response_body()).expect("error envelope serializes");
@@ -47,7 +68,10 @@ fn validation_details_survive_conversion_to_the_http_envelope() {
 
 #[test]
 fn wrapped_app_errors_keep_their_typed_status() {
-    let original = AppError::NotFound { resource: "waste", id: "w1".into() };
+    let original = AppError::NotFound {
+        resource: "waste",
+        id: "w1".into(),
+    };
     let recovered: AppError = anyhow::Error::new(original).into();
     assert_eq!(ResponseError::status_code(&recovered), StatusCode::NOT_FOUND);
 }

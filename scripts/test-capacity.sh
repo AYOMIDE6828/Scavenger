@@ -63,8 +63,10 @@ run_test "Prometheus rules have forecast warning" "grep -q 'CapacityForecastWarn
 echo ""
 echo "5. Report Tests"
 echo "---------------"
-run_test "Capacity report script exists" "[ -f scripts/capacity-report.sh ]"
-run_test "Capacity report script is executable" "[ -x scripts/capacity-report.sh ]"
+# capacity-report.sh was superseded by capacity-forecast.sh, which writes per-metric JSON reports.
+run_test "Forecast script writes per-metric reports" "grep -q 'forecast_value' scripts/capacity-forecast.sh"
+run_test "Forecast script writes a combined summary" "grep -q 'capacity-forecast-summary.json' scripts/capacity-forecast.sh"
+run_test "Superseded capacity-report.sh is removed" "[ ! -e scripts/capacity-report.sh ]"
 
 echo ""
 echo "=== Results ==="

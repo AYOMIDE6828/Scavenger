@@ -1,40 +1,17 @@
 import { PieChart } from 'lucide-react'
-import { memo, useMemo } from 'react'
+import { memo } from 'react'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 
-const WASTE_DATA = [
-  { label: 'Plastic', value: 35, color: '#3b82f6' },
-  { label: 'Metal', value: 25, color: '#22c55e' },
-  { label: 'Glass', value: 20, color: '#a855f7' },
-  { label: 'Paper', value: 12, color: '#f97316' },
-  { label: 'E-Waste', value: 8, color: '#ef4444' }
-]
+import { DONUT_CHART } from './chartConfig'
+import { useWasteTypeDistribution } from './useChartData'
 
+/** Container: owns the card chrome; slice maths comes from useWasteTypeDistribution. */
 function WasteTypeChartComponent() {
-  // Memoize data transformation to prevent recalculation on every render
-  const { total, slices } = useMemo(() => {
-    const total = WASTE_DATA.reduce((sum, d) => sum + d.value, 0)
-    const radius = 60
-    const _cx = 80
-    const _cy = 80
-    const circumference = 2 * Math.PI * radius
-
-    let cumulative = 0
-    const slices = WASTE_DATA.map((d) => {
-      const offset = circumference * (1 - cumulative / total)
-      const dash = (d.value / total) * circumference
-      cumulative += d.value
-      return { ...d, offset, dash }
-    })
-
-    return { total, slices }
-  }, [])
-
-  const radius = 60
-  const cx = 80
-  const cy = 80
+  const { total, slices } = useWasteTypeDistribution()
+  const { size, center, radius, strokeWidth } = DONUT_CHART
   const circumference = 2 * Math.PI * radius
+
   return (
     <Card>
       <CardHeader>
@@ -45,24 +22,29 @@ function WasteTypeChartComponent() {
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-6">
-          <svg width="160" height="160" viewBox="0 0 160 160" aria-label="Waste type donut chart">
+          <svg
+            width={size}
+            height={size}
+            viewBox={`0 0 ${size} ${size}`}
+            aria-label="Waste type donut chart"
+          >
             {slices.map((s) => (
               <circle
                 key={s.label}
-                cx={cx}
-                cy={cy}
+                cx={center}
+                cy={center}
                 r={radius}
                 fill="none"
                 stroke={s.color}
-                strokeWidth="28"
+                strokeWidth={strokeWidth}
                 strokeDasharray={`${s.dash} ${circumference - s.dash}`}
                 strokeDashoffset={s.offset}
-                transform={`rotate(-90 ${cx} ${cy})`}
+                transform={`rotate(-90 ${center} ${center})`}
               />
             ))}
             <text
-              x={cx}
-              y={cy - 6}
+              x={center}
+              y={center - 6}
               textAnchor="middle"
               className="fill-foreground text-sm font-bold"
               fontSize="14"
@@ -70,8 +52,8 @@ function WasteTypeChartComponent() {
               {total}
             </text>
             <text
-              x={cx}
-              y={cy + 12}
+              x={center}
+              y={center + 12}
               textAnchor="middle"
               className="fill-muted-foreground"
               fontSize="10"
@@ -80,7 +62,7 @@ function WasteTypeChartComponent() {
             </text>
           </svg>
           <div className="flex-1 space-y-2">
-            {WASTE_DATA.map((d) => (
+            {slices.map((d) => (
               <div key={d.label} className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2">
                   <div className="h-3 w-3 rounded-full" style={{ backgroundColor: d.color }} />

@@ -37,18 +37,22 @@ async fn benchmark_n_plus_one_against_batched_lookup() {
     let before = Instant::now();
     let mut individual_count = 0_i64;
     for address in &addresses {
-        let row = client.query_one(
-            "SELECT COUNT(*) FROM wastes WHERE recycler_address = $1", &[address]
-        ).await.expect("individual lookup");
+        let row = client
+            .query_one("SELECT COUNT(*) FROM wastes WHERE recycler_address = $1", &[address])
+            .await
+            .expect("individual lookup");
         individual_count += row.get::<_, i64>(0);
     }
     let individual_elapsed = before.elapsed();
 
     let after = Instant::now();
-    let rows = client.query(
-        "SELECT recycler_address, COUNT(*) FROM wastes WHERE recycler_address = ANY($1) GROUP BY recycler_address",
-        &[&addresses],
-    ).await.expect("batched lookup");
+    let rows = client
+        .query(
+            "SELECT recycler_address, COUNT(*) FROM wastes WHERE recycler_address = ANY($1) GROUP BY recycler_address",
+            &[&addresses],
+        )
+        .await
+        .expect("batched lookup");
     let batched_elapsed = after.elapsed();
     let batched_count: i64 = rows.iter().map(|row| row.get::<_, i64>(1)).sum();
 

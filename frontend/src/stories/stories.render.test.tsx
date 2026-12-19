@@ -9,7 +9,11 @@ import { describe, it, expect } from 'vitest'
  */
 
 type AnyStoryModule = {
-  default: { title?: string; component?: React.ComponentType<any>; args?: Record<string, unknown> }
+  default: {
+    title?: string
+    component?: React.ComponentType<Record<string, unknown>>
+    args?: Record<string, unknown>
+  }
   [exportName: string]: unknown
 }
 
@@ -52,7 +56,7 @@ describe('Storybook stories (#1848)', () => {
   it.each(renderCases.map((c) => [c.id, c] as const))(
     '%s renders with its merged args',
     (_id, { meta, story }) => {
-      const Component = meta.component as React.ComponentType<any>
+      const Component = meta.component as React.ComponentType<Record<string, unknown>>
       const args = { ...(meta.args ?? {}), ...(story.args ?? {}) }
       const { container } = render(React.createElement(Component, args))
       expect(container.childNodes.length).toBeGreaterThan(0)

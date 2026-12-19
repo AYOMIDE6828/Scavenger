@@ -1,9 +1,9 @@
 import { render } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { vi } from 'vitest'
 
-import { WasteType, Role } from '@/api/types'
-import type { WasteMapPoint, ParticipantMapPoint } from '@/hooks/useMapData'
+import { Role, WasteType } from '@/api/types'
+import type { ParticipantMapPoint, WasteMapPoint } from '@/hooks/useMapData'
 
 import { WasteMap } from './WasteMap'
 
@@ -105,47 +105,84 @@ const mockParticipantPoints: ParticipantMapPoint[] = [
   }
 ]
 
-describe('MapMarker Snapshot Tests', () => {
+describe('WasteMap marker rendering', () => {
   it('should render waste markers with correct styling for active pending waste', () => {
-    const { container } = render(<WasteMap wastes={[mockWastePoints[0]]} participants={[]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={[mockWastePoints[0] as WasteMapPoint]} participants={[]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(1)
+    expect(getByText('Plastic')).toBeInTheDocument()
+    expect(getByText('5.00 kg')).toBeInTheDocument()
+    expect(getByText('#1')).toBeInTheDocument()
+    expect(getByText('Pending')).toHaveClass('bg-yellow-100', 'text-yellow-700')
   })
 
   it('should render waste markers with correct styling for active confirmed waste', () => {
-    const { container } = render(<WasteMap wastes={[mockWastePoints[1]]} participants={[]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={[mockWastePoints[1] as WasteMapPoint]} participants={[]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(1)
+    expect(getByText('Paper')).toBeInTheDocument()
+    expect(getByText('2.00 kg')).toBeInTheDocument()
+    expect(getByText('Confirmed')).toHaveClass('bg-green-100', 'text-green-700')
   })
 
   it('should render waste markers with correct styling for inactive waste', () => {
-    const { container } = render(<WasteMap wastes={[mockWastePoints[2]]} participants={[]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={[mockWastePoints[2] as WasteMapPoint]} participants={[]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(1)
+    expect(getByText('Glass')).toBeInTheDocument()
+    expect(getByText('Inactive')).toHaveClass('bg-gray-100', 'text-gray-600')
   })
 
   it('should render participant markers for recycler role', () => {
-    const { container } = render(<WasteMap wastes={[]} participants={[mockParticipantPoints[0]]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={[]} participants={[mockParticipantPoints[0] as ParticipantMapPoint]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(1)
+    expect(getByText('Alice Recycler')).toBeInTheDocument()
+    expect(getByText('Recycler')).toBeInTheDocument()
   })
 
   it('should render participant markers for collector role', () => {
-    const { container } = render(<WasteMap wastes={[]} participants={[mockParticipantPoints[1]]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={[]} participants={[mockParticipantPoints[1] as ParticipantMapPoint]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(1)
+    expect(getByText('Bob Collector')).toBeInTheDocument()
+    expect(getByText('Collector')).toBeInTheDocument()
   })
 
   it('should render participant markers for manufacturer role', () => {
-    const { container } = render(<WasteMap wastes={[]} participants={[mockParticipantPoints[2]]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={[]} participants={[mockParticipantPoints[2] as ParticipantMapPoint]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(1)
+    expect(getByText('Charlie Manufacturer')).toBeInTheDocument()
+    expect(getByText('Manufacturer')).toBeInTheDocument()
   })
 
   it('should render marker cluster with multiple waste items', () => {
-    const { container } = render(<WasteMap wastes={mockWastePoints} participants={[]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getByText } = render(
+      <WasteMap wastes={mockWastePoints} participants={[]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(3)
+    expect(getAllByTestId('popup')).toHaveLength(3)
+    expect(getByText('Plastic')).toBeInTheDocument()
+    expect(getByText('Paper')).toBeInTheDocument()
+    expect(getByText('Glass')).toBeInTheDocument()
   })
 
   it('should render mixed waste and participant markers', () => {
-    const { container } = render(
+    const { getAllByTestId, getByText } = render(
       <WasteMap wastes={mockWastePoints} participants={mockParticipantPoints} />
     )
-    expect(container).toMatchSnapshot()
+    expect(getAllByTestId('marker')).toHaveLength(6)
+    expect(getAllByTestId('popup')).toHaveLength(6)
+    expect(getByText('Alice Recycler')).toBeInTheDocument()
+    expect(getByText('Bob Collector')).toBeInTheDocument()
+    expect(getByText('Charlie Manufacturer')).toBeInTheDocument()
   })
 
   it('should render waste markers for all waste types', () => {
@@ -271,12 +308,28 @@ describe('MapMarker Snapshot Tests', () => {
       }
     ]
 
-    const { container } = render(<WasteMap wastes={wasteTypePoints} participants={[]} />)
-    expect(container).toMatchSnapshot()
+    const { getAllByTestId, getAllByText, getByText } = render(
+      <WasteMap wastes={wasteTypePoints} participants={[]} />
+    )
+    expect(getAllByTestId('marker')).toHaveLength(7)
+    for (const label of [
+      'Paper',
+      'PET Plastic',
+      'Plastic',
+      'Metal',
+      'Glass',
+      'Organic',
+      'Electronic'
+    ]) {
+      expect(getByText(label)).toBeInTheDocument()
+    }
+    expect(getAllByText('Pending')).toHaveLength(7)
   })
 
   it('should render empty map correctly', () => {
-    const { container } = render(<WasteMap wastes={[]} participants={[]} />)
-    expect(container).toMatchSnapshot()
+    const { getByTestId, queryAllByTestId } = render(<WasteMap wastes={[]} participants={[]} />)
+    expect(getByTestId('map-container')).toBeInTheDocument()
+    expect(getByTestId('cluster')).toBeInTheDocument()
+    expect(queryAllByTestId('marker')).toHaveLength(0)
   })
 })

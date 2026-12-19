@@ -12,7 +12,7 @@ import { ErrorBoundary } from './ErrorBoundary'
 let shouldThrow = true
 
 function Flaky() {
-  if (shouldThrow) throw new Error('boom from child')
+  if (shouldThrow) throw new Error('Boom from child.')
   return <div>child ok</div>
 }
 

@@ -67,7 +67,7 @@ describe('useResource', () => {
   it('reload() recovers from an error state', async () => {
     const fetcher = vi
       .fn()
-      .mockRejectedValueOnce(new Error('first failure'))
+      .mockRejectedValueOnce(new Error('First failure.'))
       .mockResolvedValueOnce('recovered')
 
     const { result } = renderHook(() => useResource(fetcher))

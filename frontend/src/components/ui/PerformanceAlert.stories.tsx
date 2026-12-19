@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react'
-
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PerformanceAlert, PerformanceSummary } from './PerformanceAlert'
 
 const meta: Meta = {

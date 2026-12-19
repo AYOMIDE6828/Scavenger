@@ -16,7 +16,7 @@ const METHOD_BADGE: Record<HttpMethod, string> = {
 
 export const ExampleRequests: React.FC<Props> = ({ onLoad }) => {
   const categories = [...new Set(EXAMPLE_REQUESTS.map((e) => e.category))]
-  const [activeCategory, setActiveCategory] = useState<string>(categories[0])
+  const [activeCategory, setActiveCategory] = useState<string>(categories[0] ?? '')
 
   const visible = EXAMPLE_REQUESTS.filter((e) => e.category === activeCategory)
 

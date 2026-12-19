@@ -94,7 +94,7 @@ describe('useActiveIncentives', () => {
   })
 
   it('should handle errors gracefully', async () => {
-    const error = new Error('Failed to fetch incentives')
+    const error = new Error('Failed to fetch incentives.')
     mockGetActiveIncentives.mockRejectedValue(error)
 
     const { result } = renderHook(() => useActiveIncentives(), { wrapper: makeWrapper() })

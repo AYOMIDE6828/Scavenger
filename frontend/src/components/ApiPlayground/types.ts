@@ -1,18 +1,63 @@
-// Shared API playground types live in packages/ so they can be reused across
-// the frontend and any other consumers. Re-exported here for backwards
-// compatibility with existing imports from this module.
-export type {
-  ApiRequest,
-  ApiResponse,
-  AuthConfig,
-  ExampleRequest,
-  Header,
-  HistoryEntry,
-  HttpMethod,
-  QueryParam
-} from '@greenledger/packages/api-playground-types'
+// API playground types. These were previously re-exported from
+// '@greenledger/packages/api-playground-types', a package that does not exist
+// in this workspace (the import could never resolve), so they are defined here.
 
-import type { ExampleRequest } from '@greenledger/packages/api-playground-types'
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+
+export interface Header {
+  key: string
+  value: string
+  enabled: boolean
+}
+
+export interface QueryParam {
+  key: string
+  value: string
+  enabled: boolean
+}
+
+export interface AuthConfig {
+  type: 'none' | 'bearer' | 'api_key' | 'stellar'
+  token?: string
+  apiKey?: string
+  stellarPublicKey?: string
+}
+
+export interface ApiRequest {
+  id: string
+  name: string
+  method: HttpMethod
+  url: string
+  headers: Header[]
+  queryParams: QueryParam[]
+  body: string
+  auth: AuthConfig
+}
+
+export interface ApiResponse {
+  status: number
+  statusText: string
+  durationMs: number
+  timestamp: string
+  headers: Record<string, string>
+  body: unknown
+}
+
+export interface HistoryEntry {
+  id: string
+  request: ApiRequest
+  response: ApiResponse | null
+  error?: string
+  timestamp: string
+}
+
+export interface ExampleRequest {
+  id: string
+  category: string
+  name: string
+  description: string
+  request: Omit<ApiRequest, 'id' | 'name'>
+}
 
 export const EXAMPLE_REQUESTS: ExampleRequest[] = [
   {

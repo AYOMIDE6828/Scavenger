@@ -290,7 +290,7 @@ describe('SyncManager', () => {
       mockUpdateMutationStatus.mockResolvedValue(undefined)
       mockDeleteMutation.mockResolvedValue(undefined)
 
-      const callback1 = vi.fn().mockRejectedValue(new Error('Failed'))
+      const callback1 = vi.fn().mockRejectedValue(new Error('Failed.'))
       const callback2 = vi.fn().mockResolvedValue({})
 
       syncManager.registerMutationHandler('submit:material', callback1)
@@ -320,7 +320,7 @@ describe('SyncManager', () => {
       mockGetPendingMutations.mockResolvedValue(mutations)
       mockUpdateMutationStatus.mockResolvedValue(undefined)
 
-      const error = new Error('Conflict: material already exists')
+      const error = new Error('Conflict: material already exists.')
       const callback = vi.fn().mockRejectedValue(error)
       syncManager.registerMutationHandler('submit:material', callback)
 

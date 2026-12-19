@@ -1,16 +1,17 @@
+import '@/config'
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { RouterProvider } from 'react-router-dom'
 
 import { queryCachePolicy } from '@/lib/queryCachePolicy'
 import { router } from '@/router'
-import '@/config'
 
-const _LazyAppShell = lazy(() =>
-  import('@/components/AppShell').then((m) => ({ default: m.AppShell }))
-)
+// The app shell (nav + layout) is rendered by router.tsx from
+// `@/components/layout/AppShell`, the single layout/nav implementation (#1943).
+// App only provides data and routing providers, so it has no shell import.
 
-function AppFallback() {
+export function AppFallback() {
   return (
     <div role="status" aria-live="polite" aria-busy="true">
       Loading…

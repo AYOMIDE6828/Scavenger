@@ -1,11 +1,9 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-
 import { Role } from '@/api/types'
 import { useAuth } from '@/context/AuthContext'
-
-import { useAppTitle } from '@hooks/useAppTitle'
+import { useAppTitle } from '@/hooks/useAppTitle'
 
 const ROLE_ROUTES: Record<string, string> = {
   [Role.Recycler]: '/dashboard/recycler',

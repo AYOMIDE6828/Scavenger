@@ -23,10 +23,8 @@
  *   contract  : npm test --coverage          (jest --coverage in tests/contract)
  *
  * Thresholds (fail the script with exit code 1 if any package is below):
- *   lines      : 70 %
- *   functions  : 70 %
- *   branches   : 65 %
- *   statements : 70 %
+ *   default    : lines 70 %, functions 70 %, branches 65 %, statements 70 %
+ *   frontend   : 85 % for every metric (issue #1920)
  */
 
 import * as fs from 'fs'
@@ -70,11 +68,31 @@ interface PackageCoverage {
 
 const ROOT = path.resolve(__dirname, '..')
 
-const THRESHOLDS = {
+interface Thresholds {
+  lines: number
+  functions: number
+  branches: number
+  statements: number
+}
+
+/** Thresholds for every package unless it has an override below. */
+const DEFAULT_THRESHOLDS: Thresholds = {
   lines: 70,
   functions: 70,
   branches: 65,
   statements: 70
+}
+
+/**
+ * Per-package overrides. The frontend is held to the 85% target (issue #1920),
+ * which matches the vitest thresholds in frontend/vitest.config.ts.
+ */
+const PACKAGE_THRESHOLDS: Record<string, Thresholds> = {
+  frontend: { lines: 85, functions: 85, branches: 85, statements: 85 }
+}
+
+function thresholdsFor(name: string): Thresholds {
+  return PACKAGE_THRESHOLDS[name] ?? DEFAULT_THRESHOLDS
 }
 
 /** Packages to report.  path is relative to repo root; summaryFile is inside it. */
@@ -140,6 +158,7 @@ function buildReport(): { packages: PackageCoverage[]; anyFailed: boolean } {
     }
 
     const total = summary.total
+    const t = thresholdsFor(pkg.name)
     const entry: PackageCoverage = {
       name: pkg.name,
       lines: total.lines.pct,
@@ -147,10 +166,10 @@ function buildReport(): { packages: PackageCoverage[]; anyFailed: boolean } {
       branches: total.branches.pct,
       statements: total.statements.pct,
       pass:
-        total.lines.pct >= THRESHOLDS.lines &&
-        total.functions.pct >= THRESHOLDS.functions &&
-        total.branches.pct >= THRESHOLDS.branches &&
-        total.statements.pct >= THRESHOLDS.statements
+        total.lines.pct >= t.lines &&
+        total.functions.pct >= t.functions &&
+        total.branches.pct >= t.branches &&
+        total.statements.pct >= t.statements
     }
     packages.push(entry)
   }
@@ -163,10 +182,10 @@ function printTable(packages: PackageCoverage[]): void {
   const header = ['Package', 'Lines', 'Functions', 'Branches', 'Statements', 'Pass']
   const rows = packages.map((p) => [
     p.name,
-    `${statusIcon(p.lines, THRESHOLDS.lines)}      ${pct(p.lines)}`,
-    `${statusIcon(p.functions, THRESHOLDS.functions)}  ${pct(p.functions)}`,
-    `${statusIcon(p.branches, THRESHOLDS.branches)}   ${pct(p.branches)}`,
-    `${statusIcon(p.statements, THRESHOLDS.statements)} ${pct(p.statements)}`,
+    `${statusIcon(p.lines, thresholdsFor(p.name).lines)}      ${pct(p.lines)}`,
+    `${statusIcon(p.functions, thresholdsFor(p.name).functions)}  ${pct(p.functions)}`,
+    `${statusIcon(p.branches, thresholdsFor(p.name).branches)}   ${pct(p.branches)}`,
+    `${statusIcon(p.statements, thresholdsFor(p.name).statements)} ${pct(p.statements)}`,
     p.pass ? '✅ PASS' : '❌ FAIL'
   ])
 
@@ -188,10 +207,11 @@ function printTable(packages: PackageCoverage[]): void {
   console.log('='.repeat(separator.length + 4))
 
   console.log('\nThresholds:')
-  console.log(`  Lines      ≥ ${THRESHOLDS.lines}%`)
-  console.log(`  Functions  ≥ ${THRESHOLDS.functions}%`)
-  console.log(`  Branches   ≥ ${THRESHOLDS.branches}%`)
-  console.log(`  Statements ≥ ${THRESHOLDS.statements}%`)
+  console.log(`  Lines      ≥ ${DEFAULT_THRESHOLDS.lines}%`)
+  console.log(`  Functions  ≥ ${DEFAULT_THRESHOLDS.functions}%`)
+  console.log(`  Branches   ≥ ${DEFAULT_THRESHOLDS.branches}%`)
+  console.log(`  Statements ≥ ${DEFAULT_THRESHOLDS.statements}%`)
+  console.log(`  frontend   ≥ ${PACKAGE_THRESHOLDS.frontend.lines}% (all metrics)`)
 }
 
 function buildMarkdownTable(packages: PackageCoverage[]): string {
@@ -205,17 +225,17 @@ function buildMarkdownTable(packages: PackageCoverage[]): string {
   for (const p of packages) {
     lines.push(
       `| ${p.name} ` +
-        `| ${statusIcon(p.lines, THRESHOLDS.lines)} ${pct(p.lines)} ` +
-        `| ${statusIcon(p.functions, THRESHOLDS.functions)} ${pct(p.functions)} ` +
-        `| ${statusIcon(p.branches, THRESHOLDS.branches)} ${pct(p.branches)} ` +
-        `| ${statusIcon(p.statements, THRESHOLDS.statements)} ${pct(p.statements)} ` +
+        `| ${statusIcon(p.lines, thresholdsFor(p.name).lines)} ${pct(p.lines)} ` +
+        `| ${statusIcon(p.functions, thresholdsFor(p.name).functions)} ${pct(p.functions)} ` +
+        `| ${statusIcon(p.branches, thresholdsFor(p.name).branches)} ${pct(p.branches)} ` +
+        `| ${statusIcon(p.statements, thresholdsFor(p.name).statements)} ${pct(p.statements)} ` +
         `| ${p.pass ? '✅ PASS' : '❌ FAIL'} |`
     )
   }
 
   lines.push('')
   lines.push(
-    `> Thresholds: lines ≥ ${THRESHOLDS.lines}%, functions ≥ ${THRESHOLDS.functions}%, branches ≥ ${THRESHOLDS.branches}%, statements ≥ ${THRESHOLDS.statements}%`
+    `> Thresholds: lines ≥ ${DEFAULT_THRESHOLDS.lines}%, functions ≥ ${DEFAULT_THRESHOLDS.functions}%, branches ≥ ${DEFAULT_THRESHOLDS.branches}%, statements ≥ ${DEFAULT_THRESHOLDS.statements}%; frontend ≥ ${PACKAGE_THRESHOLDS.frontend.lines}% (all metrics)`
   )
   lines.push(`> Generated: ${new Date().toISOString()}`)
 
@@ -231,7 +251,11 @@ function writeCombinedReport(packages: PackageCoverage[]): void {
   fs.writeFileSync(
     jsonPath,
     JSON.stringify(
-      { generatedAt: new Date().toISOString(), thresholds: THRESHOLDS, packages },
+      {
+        generatedAt: new Date().toISOString(),
+        thresholds: { default: DEFAULT_THRESHOLDS, overrides: PACKAGE_THRESHOLDS },
+        packages
+      },
       null,
       2
     ),

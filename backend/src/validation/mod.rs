@@ -65,7 +65,7 @@ pub fn validate_required(value: &str, field: &str) -> Option<ValidationError> {
 }
 
 pub fn validate_min_length(value: &str, field: &str, min: usize) -> Option<ValidationError> {
-    if value.len() < min {
+    if value.chars().count() < min {
         Some(ValidationError {
             field: field.to_string(),
             message: format!("{} must be at least {} characters", field, min),
@@ -103,14 +103,27 @@ pub fn validate_pagination(page: u32, limit: u32) -> Vec<ValidationError> {
     errors
 }
 
+/// Structural email check: exactly one `@`, a non-empty local part, no
+/// whitespace, and a domain containing a `.` that is neither first nor last.
 pub fn validate_email(email: &str) -> Option<ValidationError> {
-    if !email.contains('@') || !email.contains('.') {
+    let valid = match email.split_once('@') {
+        Some((local, domain)) => {
+            !local.is_empty()
+                && !domain.contains('@')
+                && !email.chars().any(char::is_whitespace)
+                && domain.contains('.')
+                && !domain.starts_with('.')
+                && !domain.ends_with('.')
+        }
+        None => false,
+    };
+    if valid {
+        None
+    } else {
         Some(ValidationError {
             field: "email".to_string(),
             message: "invalid email format".to_string(),
         })
-    } else {
-        None
     }
 }
 
@@ -139,7 +152,7 @@ pub fn validate_doc_type(doc_type: &str) -> Option<ValidationError> {
             message: "doc_type is required".to_string(),
         });
     }
-    if trimmed.len() > crate::services::verification::MAX_DOC_TYPE_LEN {
+    if trimmed.chars().count() > crate::services::verification::MAX_DOC_TYPE_LEN {
         return Some(ValidationError {
             field: "doc_type".to_string(),
             message: format!(
@@ -227,7 +240,7 @@ pub fn validate_waste_weight(weight: u64) -> Option<ValidationError> {
 /// Validates a display name: 1–100 chars, letters/digits/spaces/hyphens only.
 pub fn validate_name(name: &str) -> Option<ValidationError> {
     let trimmed = name.trim();
-    if trimmed.is_empty() || trimmed.len() > 100 {
+    if trimmed.is_empty() || trimmed.chars().count() > 100 {
         return Some(ValidationError {
             field: "name".to_string(),
             message: "name must be between 1 and 100 characters".to_string(),
@@ -242,22 +255,38 @@ pub fn validate_name(name: &str) -> Option<ValidationError> {
     None
 }
 
-/// Trims whitespace and removes control characters.
+/// Removes control characters, then trims surrounding whitespace.
+///
+/// The order matters: trimming first would leave whitespace exposed when a
+/// control character sits at the edge (e.g. `"\x00 a"` -> `" a"`), making the
+/// function non-idempotent.
 pub fn sanitize_string(s: &str) -> String {
-    s.trim().chars().filter(|c| !c.is_control()).collect()
+    let stripped: String = s.chars().filter(|c| !c.is_control()).collect();
+    stripped.trim().to_string()
 }
 
 /// A single field-level rule applied to a JSON payload, in the spirit of a
 /// zod schema. Each rule inspects the raw `serde_json::Value` for a field and
 /// returns an optional error message.
-pub type FieldRule = fn(&Value) -> Option<String>;
+/// A boxed closure so rules can capture their configuration (field name,
+/// limits). Plain `fn` pointers cannot capture, which made the constructors below
+/// fail to compile.
+pub type FieldRule = Box<dyn Fn(&Value) -> Option<String> + Send + Sync>;
 
 /// A minimal, zod-style schema describing the expected shape of a JSON
 /// payload. Rules are evaluated in order and all failures are collected so the
 /// caller can report every problem at once.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct Schema {
     rules: Vec<(&'static str, FieldRule)>,
+}
+
+impl std::fmt::Debug for Schema {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // Rules are closures and cannot be printed; show the field names instead.
+        let fields: Vec<&str> = self.rules.iter().map(|(field, _)| *field).collect();
+        f.debug_struct("Schema").field("fields", &fields).finish()
+    }
 }
 
 impl Schema {
@@ -313,57 +342,57 @@ pub fn get_str<'a>(payload: &'a Value, field: &str) -> Option<&'a str> {
 
 /// Rule: field must be present and a non-empty (after trimming) string.
 pub fn required_string(field: &'static str) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if !v.trim().is_empty() => None,
         Some(_) => Some(format!("{} is required", field)),
         None => Some(format!("{} is required", field)),
-    }
+    })
 }
 
 /// Rule: field, when present, must be a string of at least `min` characters.
 pub fn min_length(field: &'static str, min: usize) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if v.len() < min => Some(format!("{} must be at least {} characters", field, min)),
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be a string no longer than `max` chars.
 pub fn max_length(field: &'static str, max: usize) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if v.len() > max => Some(format!("{} must be at most {} characters", field, max)),
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be a valid email address.
 pub fn email(field: &'static str) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if validate_email(v).is_some() => Some("invalid email format".to_string()),
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be a valid Stellar address.
 pub fn stellar_address(field: &'static str) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if validate_stellar_address(v).is_some() => {
             Some("stellar address must be 56 characters starting with 'G' using base32 alphabet [A-Z2-7]".to_string())
         }
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be an integer within `[min, max]`.
 pub fn integer_range(field: &'static str, min: i64, max: i64) -> FieldRule {
-    move |payload| match payload.get(field) {
+    Box::new(move |payload| match payload.get(field) {
         None | Some(Value::Null) => None,
         Some(v) => match v.as_i64() {
             Some(n) if n >= min && n <= max => None,
             Some(_) => Some(format!("{} must be between {} and {}", field, min, max)),
             None => Some(format!("{} must be an integer", field)),
         },
-    }
+    })
 }
 
 #[cfg(test)]
@@ -413,7 +442,7 @@ mod tests {
     #[test]
     fn test_validate_stellar_address() {
         // Valid: 56 chars, starts with G, remaining 55 chars all in [A-Z2-7]
-        let valid = "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN";
+        let valid = "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H";
         assert!(
             validate_stellar_address(valid).is_none(),
             "canonical address should pass"
@@ -543,3 +572,6 @@ mod tests {
         assert!(schema.validate(&serde_json::json!({ "name": "abc" })).is_empty());
     }
 }
+
+#[cfg(test)]
+mod error_path_tests;

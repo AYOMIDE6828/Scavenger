@@ -6,10 +6,6 @@
     "scripts": {
         "test": "vitest run",
         "test:watch": "vitest",
-        "test:contract": "vitest run --include '**/*.contract.test.ts'",
-        "test:backend": "vitest run --include '**/*.backend.test.ts'",
-        "test:frontend": "vitest run --include '**/*.frontend.test.ts'",
-        "test:e2e": "vitest run --include '**/*.e2e.test.ts'",
         "test:all": "vitest run",
         "lint": "eslint . --ext ts",
         "format": "prettier --write .",

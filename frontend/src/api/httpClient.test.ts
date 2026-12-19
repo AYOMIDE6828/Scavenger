@@ -241,7 +241,7 @@ describe('normalizeApiError()', () => {
   })
 
   it('wraps plain Error instances with their message', () => {
-    const normalized = normalizeApiError(new Error('boom'))
+    const normalized = normalizeApiError(new Error('Boom.'))
     expect(normalized).toBeInstanceOf(ApiError)
     expect(normalized.status).toBe(0)
     expect(normalized.message).toBe('boom')

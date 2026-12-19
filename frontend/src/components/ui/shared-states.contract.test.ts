@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
-const src = new URL('../../', import.meta.url)
+const src = new URL('@/', import.meta.url)
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, src)), 'utf8')
 
 describe('shared loading and empty-state adoption', () => {

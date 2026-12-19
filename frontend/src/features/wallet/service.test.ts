@@ -261,7 +261,7 @@ describe('getNetworkMismatchMessage', () => {
   })
 
   it('does not block when Freighter cannot report its network', async () => {
-    vi.mocked(freighterApi.getNetworkDetails).mockRejectedValue(new Error('locked'))
+    vi.mocked(freighterApi.getNetworkDetails).mockRejectedValue(new Error('Locked.'))
     expect(await walletService.getNetworkMismatchMessage(APP_PASSPHRASE)).toBeUndefined()
   })
 })

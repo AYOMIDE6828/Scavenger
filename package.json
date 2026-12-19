@@ -4,6 +4,7 @@
     "packageManager": "pnpm@12.11.2",
     "scripts": {
         "test:integration": "pnpm --filter scavenger-integration-tests test",
+        "test:perf-budgets": "node --test performance/check-budgets.test.mjs && node performance/check-budgets.mjs performance/fixtures/hot-endpoints-sample.json",
         "format": "./frontend/node_modules/.bin/prettier --write .",
         "format:check": "./frontend/node_modules/.bin/prettier --check .",
         "prepare": "husky",
@@ -12,7 +13,8 @@
     "devDependencies": {
         "husky": "^9.1.7",
         "lint-staged": "^17.7.0",
-        "ts-prune": "^0.10.3"
+        "pg": "^8.13.3",
+        "vitest": "^4.1.12"
     },
     "lint-staged": {
         "*": "./frontend/node_modules/.bin/prettier --write --ignore-unknown",

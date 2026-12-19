@@ -23,7 +23,7 @@ describe.each([
       expect(await result.current.run(4)).toBeUndefined()
     })
     expect(result.current).toMatchObject({ status: 'error', data: 6, isLoading: false })
-    expect(result.current.error).toEqual(new Error('offline'))
+    expect(result.current.error).toEqual(new Error('Offline.'))
 
     act(() => result.current.reset())
     expect(result.current).toMatchObject({ status: 'idle', data: null, error: null })
@@ -45,7 +45,7 @@ describe('useResource compatibility', () => {
     await waitFor(() => expect(result.current.data).toBe('new'))
 
     await act(async () => {
-      rejectOld(new Error('expired'))
+      rejectOld(new Error('Expired.'))
       await oldRequest.catch(() => undefined)
     })
     expect(result.current).toMatchObject({

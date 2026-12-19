@@ -79,7 +79,7 @@ describe('useSupplyChainStats with TanStack Query (#1846)', () => {
   })
 
   it('reports a failed fetch through the query error state', async () => {
-    getSupplyChainStats.mockRejectedValue(new Error('rpc unavailable'))
+    getSupplyChainStats.mockRejectedValue(new Error('Rpc unavailable.'))
     const qc = newClient()
 
     const { result } = renderHook(() => useSupplyChainStats(), { wrapper: makeWrapper(qc) })
