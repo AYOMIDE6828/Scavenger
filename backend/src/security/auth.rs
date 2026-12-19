@@ -245,7 +245,10 @@ mod tests {
 
         assert_eq!(verify_token(&claims, now - Duration::nanoseconds(1)), Ok(&claims));
         assert_eq!(verify_token(&claims, now), Err(VerifyError::Expired));
-        assert_eq!(verify_token(&claims, now + Duration::nanoseconds(1)), Err(VerifyError::Expired));
+        assert_eq!(
+            verify_token(&claims, now + Duration::nanoseconds(1)),
+            Err(VerifyError::Expired)
+        );
         assert_eq!(claims, original);
     }
 
@@ -258,7 +261,10 @@ mod tests {
             expires_at: now,
         };
 
-        assert_eq!(verify_and_check_scope(&claims, "waste:write", now), Err(VerifyError::Expired));
+        assert_eq!(
+            verify_and_check_scope(&claims, "waste:write", now),
+            Err(VerifyError::Expired)
+        );
     }
 
     #[test]
@@ -267,7 +273,9 @@ mod tests {
         for denied in ["waste", "waste:write", "WASTE:READ", "waste:read ", ""] {
             assert_eq!(
                 check_scope(&claims, denied),
-                Err(VerifyError::InsufficientScope { required: denied.into() })
+                Err(VerifyError::InsufficientScope {
+                    required: denied.into()
+                })
             );
         }
     }

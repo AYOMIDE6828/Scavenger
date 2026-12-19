@@ -16,12 +16,12 @@ describe('shared loading and empty-state adoption', () => {
     expect(source).toContain(canonicalImport)
   })
 
-  it.each([
-    'pages/ProfilePage.tsx',
-    'pages/IncentivesMarketplacePage.tsx'
-  ])('%s uses shared loading skeletons', (path) => {
-    const source = read(path)
-    expect(source).toContain("@/components/ui/Skeletons")
-    expect(source).not.toMatch(/function (?:ProfileHeaderSkeleton|IncentiveSkeletonCard)\s*\(/)
-  })
+  it.each(['pages/ProfilePage.tsx', 'pages/IncentivesMarketplacePage.tsx'])(
+    '%s uses shared loading skeletons',
+    (path) => {
+      const source = read(path)
+      expect(source).toContain('@/components/ui/Skeletons')
+      expect(source).not.toMatch(/function (?:ProfileHeaderSkeleton|IncentiveSkeletonCard)\s*\(/)
+    }
+  )
 })

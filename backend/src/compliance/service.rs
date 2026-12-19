@@ -101,7 +101,10 @@ mod tests {
     #[tokio::test]
     async fn small_amount_is_approved_with_timestamped_id() {
         let svc = ComplianceService::new();
-        let result = svc.check_compliance(request(500, "alice")).await.expect("valid request");
+        let result = svc
+            .check_compliance(request(500, "alice"))
+            .await
+            .expect("valid request");
         assert_eq!(result.status, ComplianceStatus::Approved);
         assert!(result.id.starts_with("comp_"));
         assert!(result.timestamp > 0);
@@ -110,7 +113,10 @@ mod tests {
     #[tokio::test]
     async fn large_amount_is_held_for_review() {
         let svc = ComplianceService::new();
-        let result = svc.check_compliance(request(50_000, "bob")).await.expect("valid request");
+        let result = svc
+            .check_compliance(request(50_000, "bob"))
+            .await
+            .expect("valid request");
         assert_eq!(result.status, ComplianceStatus::Pending);
     }
 

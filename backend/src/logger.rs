@@ -36,8 +36,14 @@ impl Logger {
 mod tests {
     use super::*;
     use std::sync::{Arc, Mutex};
-    use tracing::{field::{Field, Visit}, Event, Level, Subscriber};
-    use tracing_subscriber::{layer::{Context, SubscriberExt}, Layer};
+    use tracing::{
+        field::{Field, Visit},
+        Event, Level, Subscriber,
+    };
+    use tracing_subscriber::{
+        layer::{Context, SubscriberExt},
+        Layer,
+    };
 
     #[derive(Default)]
     struct Fields(Vec<(String, String)>);
@@ -79,9 +85,9 @@ mod tests {
             (&events[1], Level::ERROR, "request_failed", "rejected"),
         ] {
             assert_eq!(recorded.0, level);
-            assert_eq!(recorded.1.0.len(), 3);
+            assert_eq!(recorded.1 .0.len(), 3);
             for (name, value) in [("logger", "api"), ("event", event), ("message", message)] {
-                assert!(recorded.1.0.iter().any(|field| field == &(name.into(), value.into())));
+                assert!(recorded.1 .0.iter().any(|field| field == &(name.into(), value.into())));
             }
         }
     }

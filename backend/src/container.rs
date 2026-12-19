@@ -756,7 +756,8 @@ mod container_tests {
             .approve_participant("alice".into(), "reviewer".into())
             .await
             .unwrap();
-        right.verification
+        right
+            .verification
             .reject_participant("bob".into(), "missing ID".into(), "reviewer".into())
             .await
             .unwrap();

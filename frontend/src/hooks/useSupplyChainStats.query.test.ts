@@ -68,10 +68,9 @@ describe('useSupplyChainStats with TanStack Query (#1846)', () => {
     getSupplyChainStats.mockResolvedValue(STATS)
     const qc = newClient()
 
-    const { result } = renderHook(
-      () => ({ a: useSupplyChainStats(), b: useSupplyChainStats() }),
-      { wrapper: makeWrapper(qc) }
-    )
+    const { result } = renderHook(() => ({ a: useSupplyChainStats(), b: useSupplyChainStats() }), {
+      wrapper: makeWrapper(qc)
+    })
 
     await waitFor(() => expect(result.current.a.isLoading).toBe(false))
     expect(result.current.b.totalWastes).toBe(12n)
