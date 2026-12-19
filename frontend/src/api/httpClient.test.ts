@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { http, HttpResponse } from 'msw'
 import { ApiClient, ApiError, createApiClient, normalizeApiError } from './httpClient'
 import { server } from '@/test-utils/msw/server'
@@ -171,25 +171,26 @@ describe('ApiClient', () => {
       await expect(client.get('/api/wastes')).rejects.toBeInstanceOf(ApiError)
     })
 
-    it('throws ApiError with status 0 on network failure', async () => {
-      vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Failed to fetch.')))
+    it('throws ApiError on network failure', async () => {
+      server.use(http.get('*/api/wastes', () => HttpResponse.error()))
       const client = createApiClient({ baseUrl: 'https://api.example.com' })
       await expect(client.get('/api/wastes')).rejects.toThrow(ApiError)
     })
 
-    it('throws ApiError with timeout message when AbortError is raised', async () => {
-      const abortError = new Error('Aborted.')
-      abortError.name = 'AbortError'
-      vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abortError))
+    it('throws ApiError with timeout message when the request times out', async () => {
+      server.use(
+        http.get('*/api/wastes', async () => {
+          await new Promise((resolve) => setTimeout(resolve, 500))
+          return HttpResponse.json({})
+        })
+      )
 
       const client = createApiClient({
         baseUrl: 'https://api.example.com',
-        timeoutMs: 100
+        timeoutMs: 50
       })
 
       await expect(client.get('/api/wastes')).rejects.toThrow(/timed out/)
-
-      vi.unstubAllGlobals()
     })
   })
 
