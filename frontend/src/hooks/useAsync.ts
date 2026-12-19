@@ -57,7 +57,7 @@ export function useAsync<T, Args extends unknown[] = []>(
   fn: (...args: Args) => Promise<T>
 ): UseAsyncReturn<T, Args> {
   if (import.meta.env.DEV) {
-    // eslint-disable-next-line no-console
+    // eslint-disable-next-line no-console -- intentional dev-only warning, stripped from production builds by the DEV guard
     console.warn(
       '[useAsync] Deprecated for server state. Use TanStack Query ' +
         '(hooks/queries) for API reads; reserve useAsync for imperative, ' +

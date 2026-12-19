@@ -105,7 +105,7 @@ function resolveBaseUrl(explicit?: string): string {
 
   // Vite exposes import.meta.env; guard for non-Vite environments.
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- import.meta.env has no typed shape for non-Vite runtimes; the optional chain below guards it
     const meta = import.meta as any
     const envUrl = meta?.env?.VITE_API_BASE_URL ?? meta?.env?.VITE_API_URL
     if (typeof envUrl === 'string' && envUrl.length > 0) {
@@ -117,7 +117,7 @@ function resolveBaseUrl(explicit?: string): string {
 
   // Fallback to process.env for Node/Jest environments.
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- globalThis.process is absent in browsers and untyped here; the optional chain guards it
     const proc = (globalThis as any)?.process
     const envUrl = proc?.env?.REACT_APP_API_BASE_URL ?? proc?.env?.API_BASE_URL
     if (typeof envUrl === 'string' && envUrl.length > 0) {

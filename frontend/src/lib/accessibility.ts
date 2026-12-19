@@ -153,7 +153,7 @@ export function useFocusTrap(
       onEscape: () => onEscapeRef.current?.()
     })
     return cleanup
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- onEscape is read through onEscapeRef, so changing it must not re-install the focus trap
   }, [active, ref, initialFocus, restoreFocus])
 }
 
