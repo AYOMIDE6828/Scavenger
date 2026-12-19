@@ -1,4 +1,4 @@
-import { AnalyticsService } from './analytics-service'
+import { AnalyticsService } from './analyticsService'
 
 export { AnalyticsService }
-export type { AnalyticsEvent, FunnelStep } from './analytics-service'
+export type { AnalyticsEvent, FunnelStep } from './analyticsService'

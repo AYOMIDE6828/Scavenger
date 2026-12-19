@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import type { Waste } from '@/api/types'
 import { WasteDetailsModal } from '@/components/modals/WasteDetailsModal'
 import { SearchPanel } from '@/components/ui/SearchPanel'
 import { useSearch } from '@/hooks/useSearch'
-import { filtersToSearchParams, searchParamsToFilters } from '@/lib/searchStorage'
 import type { SearchFilters } from '@/lib/searchStorage'
+import { filtersToSearchParams, searchParamsToFilters } from '@/lib/searchStorage'
 
 const PAGE_SIZE = 10
 
@@ -31,7 +31,7 @@ export function SearchResultsPage() {
     // Reset pagination when filters change
     setWastePage(1)
     setParticipantPage(1)
-  }, [filters, query]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filters, query]) // eslint-disable-line react-hooks/exhaustive-deps -- setSearchParams is not memoized by react-router; listing it would re-run this effect on every URL change and loop. Page setters are stable.
 
   const results = useSearch(query, filters)
 

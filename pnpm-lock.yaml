@@ -435,8 +435,8 @@ importers:
         specifier: ^4.6.0
         version: 4.6.2(eslint@8.57.1(supports-color@8.1.1))
       eslint-plugin-simple-import-sort:
-        specifier: ^11.0.0
-        version: 11.0.0(eslint@8.57.1(supports-color@8.1.1))
+        specifier: ^12.1.1
+        version: 12.1.1(eslint@8.57.1(supports-color@8.1.1))
       glob:
         specifier: ^11.1.0
         version: 11.1.0
@@ -7451,9 +7451,8 @@ packages:
     peerDependencies:
       eslint: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7
 
-  eslint-plugin-simple-import-sort@11.0.0:
-    resolution: {integrity: sha512-3zxeF/0piwHA7/JlbpOmMJ1/1tc1dSRiir4DwpEnP747alKwZbj5xX+ZxroShMBU6LNDkpquo7FsXHCBc0HgCA==}
-    deprecated: Partially broken release, please use 12.0.0 or later.
+  eslint-plugin-simple-import-sort@12.1.1:
+    resolution: {integrity: sha512-6nuzu4xwQtE3332Uz0to+TxDQYRLTKRESSc2hefVT48Zc8JthmN23Gx9lnYhu0FtkRSL1oxny3kJ2aveVhmOVA==}
     peerDependencies:
       eslint: '>=5.0.0'
 
@@ -21676,7 +21675,7 @@ snapshots:
       string.prototype.matchall: 4.1.0
       string.prototype.repeat: 1.0.0
 
-  eslint-plugin-simple-import-sort@11.0.0(eslint@8.57.1(supports-color@8.1.1)):
+  eslint-plugin-simple-import-sort@12.1.1(eslint@8.57.1(supports-color@8.1.1)):
     dependencies:
       eslint: 8.57.1(supports-color@8.1.1)
 

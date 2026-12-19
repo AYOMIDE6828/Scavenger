@@ -1,89 +1,105 @@
 /**
- * #1159: Application configuration — the single source of truth for all
- * environment variable reads in the indexer process.
+ * #1159 / #1786 / #1940: Application configuration — the single source of truth
+ * for all environment variable reads in the indexer process.
  *
  * Rules:
  *  - Every `process.env.*` access must live in this file.
  *  - Other modules import from `'./config'` (or `'../config'`) and use the
  *    exported `config` object.
+ *  - Every variable is declared exactly once in `schema` below. The `.env`
+ *    examples and `config/environments.md` must mirror this table.
  *  - `validateConfig()` is called at startup and throws fast if required vars
- *    are missing.
+ *    are missing; it warns about values that fell back to their defaults.
  *
  * ## Environment variables
  *
  * ### Required
- * | Variable         | Description                                  |
- * |------------------|----------------------------------------------|
- * | `DATABASE_URL`   | PostgreSQL connection string                 |
- * | `STELLAR_RPC_URL`| Soroban / Stellar RPC endpoint               |
- * | `CONTRACT_ID`    | Deployed Soroban contract address            |
+ * | Variable          | Description                                  |
+ * |-------------------|----------------------------------------------|
+ * | `DATABASE_URL`    | PostgreSQL connection string                 |
+ * | `CONTRACT_ID`     | Deployed Soroban contract address            |
  *
  * ### Optional
- * | Variable                  | Default  | Description                        |
- * |---------------------------|----------|------------------------------------|
- * | `STELLAR_NETWORK`         | testnet  | Stellar network identifier         |
- * | `LOG_LEVEL`               | info     | Logging verbosity                  |
- * | `LOG_FORMAT`              | json     | `json` or `pretty`                 |
- * | `API_PORT`                | 3001     | HTTP API server port               |
- * | `API_HOST`                | 0.0.0.0  | HTTP API server bind address       |
- * | `START_LEDGER`            | 0        | Ledger sequence to start from      |
- * | `POLL_INTERVAL_MS`        | 5000     | Stellar poll interval (ms)         |
- * | `DB_MAX_CONNECTIONS`      | 20       | Connection pool max size           |
- * | `DB_MIN_CONNECTIONS`      | 2        | Connection pool min size           |
- * | `DB_IDLE_TIMEOUT`         | 30000    | Idle connection timeout (ms)       |
- * | `DB_IDLE_TIMEOUT_MS`      | 30000    | Alias for DB_IDLE_TIMEOUT          |
- * | `DB_CONNECTION_TIMEOUT_MS`| 5000     | Acquire connection timeout (ms)    |
- * | `DB_STATEMENT_TIMEOUT_MS` | 30000    | Query statement timeout (ms)       |
- * | `SLOW_QUERY_THRESHOLD`    | 100      | Log queries slower than N ms       |
- * | `BATCH_SIZE`              | 100      | Event processing batch size        |
+ * | Variable                   | Type                  | Default                             | Description                        |
+ * |----------------------------|-----------------------|-------------------------------------|------------------------------------|
+ * | `STELLAR_NETWORK`          | string                | `testnet`                           | Stellar network identifier         |
+ * | `STELLAR_RPC_URL`          | string                | `https://soroban-testnet.stellar.org` | Soroban / Stellar RPC endpoint   |
+ * | `LOG_LEVEL`                | `debug\|info\|warn\|error` | `info`                         | Logging verbosity                  |
+ * | `LOG_FORMAT`               | `json\|pretty`        | `json`                              | Log output format                  |
+ * | `API_PORT`                 | integer 1–65535       | `3001`                              | HTTP API server port               |
+ * | `API_HOST`                 | string                | `0.0.0.0`                           | HTTP API server bind address       |
+ * | `START_LEDGER`             | integer ≥ 0           | `0`                                 | Ledger sequence to start from      |
+ * | `POLL_INTERVAL_MS`         | integer ≥ 1           | `5000`                              | Stellar poll interval (ms)         |
+ * | `DB_MAX_CONNECTIONS`       | integer ≥ 1           | `20`                                | Connection pool max size           |
+ * | `DB_MIN_CONNECTIONS`       | integer ≥ 0           | `2`                                 | Connection pool min size           |
+ * | `DB_IDLE_TIMEOUT_MS`       | integer ≥ 0           | `30000`                             | Idle connection timeout (ms)       |
+ * | `DB_IDLE_TIMEOUT`          | integer ≥ 0           | `30000`                             | Alias for DB_IDLE_TIMEOUT_MS (lower priority) |
+ * | `DB_CONNECTION_TIMEOUT_MS` | integer ≥ 0           | `5000`                              | Acquire connection timeout (ms)    |
+ * | `DB_STATEMENT_TIMEOUT_MS`  | integer ≥ 0           | `30000`                             | Query statement timeout (ms)       |
+ * | `SLOW_QUERY_THRESHOLD`     | integer ≥ 0           | `100`                               | Log queries slower than N ms       |
+ * | `BATCH_SIZE`               | integer ≥ 1           | `100`                               | Event processing batch size        |
+ *
+ * Invalid values never throw and never produce `NaN`: they fall back to the
+ * default and are reported by `validateConfig()` as a startup warning.
  */
 
-/**
- * Parse an integer env value. A missing or non-numeric value falls back, so
- * `NaN` never reaches the pool settings (#1705).
- */
-function intFromEnv(raw: string | undefined, fallback: number): number {
-  const parsed = parseInt(raw ?? '', 10)
-  return Number.isFinite(parsed) ? parsed : fallback
-}
+import { int, oneOf, parseSchema, str } from './envSchema'
+import type { EnvIssue, EnvSource } from './envSchema'
 
-export const config = {
+export const DEFAULT_DATABASE_URL = 'postgresql://localhost/scavenger'
+export const DEFAULT_RPC_URL = 'https://soroban-testnet.stellar.org'
+
+/** The single typed schema: one entry per environment variable. */
+export const schema = {
   database: {
-    url: process.env.DATABASE_URL || 'postgresql://localhost/scavenger',
-    maxConnections: intFromEnv(process.env.DB_MAX_CONNECTIONS, 20),
-    // DB_MIN_CONNECTIONS was previously only in db/client.ts — centralised here (#1159)
-    minConnections: intFromEnv(process.env.DB_MIN_CONNECTIONS, 2),
-    // Support both naming conventions; DB_IDLE_TIMEOUT_MS takes precedence
-    idleTimeoutMs: intFromEnv(process.env.DB_IDLE_TIMEOUT_MS || process.env.DB_IDLE_TIMEOUT, 30000),
-    connectionTimeoutMs: intFromEnv(process.env.DB_CONNECTION_TIMEOUT_MS, 5000),
-    statementTimeoutMs: intFromEnv(process.env.DB_STATEMENT_TIMEOUT_MS, 30000)
+    url: str('DATABASE_URL', DEFAULT_DATABASE_URL),
+    maxConnections: int('DB_MAX_CONNECTIONS', 20, { min: 1 }),
+    minConnections: int('DB_MIN_CONNECTIONS', 2, { min: 0 }),
+    // DB_IDLE_TIMEOUT_MS takes precedence over the DB_IDLE_TIMEOUT alias
+    idleTimeoutMs: int(['DB_IDLE_TIMEOUT_MS', 'DB_IDLE_TIMEOUT'], 30000, { min: 0 }),
+    connectionTimeoutMs: int('DB_CONNECTION_TIMEOUT_MS', 5000, { min: 0 }),
+    statementTimeoutMs: int('DB_STATEMENT_TIMEOUT_MS', 30000, { min: 0 })
   },
   stellar: {
-    network: process.env.STELLAR_NETWORK || 'testnet',
-    rpcUrl: process.env.STELLAR_RPC_URL || 'https://soroban-testnet.stellar.org',
-    contractId: process.env.CONTRACT_ID || ''
+    network: str('STELLAR_NETWORK', 'testnet'),
+    rpcUrl: str('STELLAR_RPC_URL', DEFAULT_RPC_URL),
+    contractId: str('CONTRACT_ID', '')
   },
   logging: {
-    level: process.env.LOG_LEVEL || 'info',
-    format: process.env.LOG_FORMAT || 'json'
+    level: oneOf('LOG_LEVEL', ['debug', 'info', 'warn', 'error'] as const, 'info'),
+    format: oneOf('LOG_FORMAT', ['json', 'pretty'] as const, 'json')
   },
   performance: {
-    slowQueryThreshold: parseInt(process.env.SLOW_QUERY_THRESHOLD || '100', 10),
-    batchSize: parseInt(process.env.BATCH_SIZE || '100', 10)
+    slowQueryThreshold: int('SLOW_QUERY_THRESHOLD', 100, { min: 0 }),
+    batchSize: int('BATCH_SIZE', 100, { min: 1 })
   },
   server: {
-    apiPort: Number(process.env.API_PORT ?? 3001),
-    apiHost: process.env.API_HOST ?? '0.0.0.0'
+    apiPort: int('API_PORT', 3001, { min: 1, max: 65535 }),
+    apiHost: str('API_HOST', '0.0.0.0')
   },
   indexer: {
-    startLedger: Number(process.env.START_LEDGER ?? 0),
-    pollIntervalMs: Number(process.env.POLL_INTERVAL_MS ?? 5000)
+    startLedger: int('START_LEDGER', 0, { min: 0 }),
+    pollIntervalMs: int('POLL_INTERVAL_MS', 5000, { min: 1 })
   }
 } as const
 
+/** Parse an environment snapshot against the schema without touching process.env. */
+export function loadConfig(env: EnvSource) {
+  return parseSchema(schema, env)
+}
+
+const loaded = loadConfig(process.env)
+
+/** Typed, validated configuration for the whole indexer process. */
+export const config = loaded.value
+
+/** Values that were invalid and fell back to their defaults at load time. */
+const startupIssues: EnvIssue[] = loaded.issues
+
 /**
  * Validates that all required environment variables are present.
- * Throws an `Error` at startup if any required variable is missing.
+ * Throws an `Error` at startup if any required variable is missing, and
+ * warns about every value that was replaced by its default.
  */
 export function validateConfig(): void {
   if (!config.stellar.contractId) {
@@ -92,19 +108,13 @@ export function validateConfig(): void {
         'Set it to the deployed Soroban contract address.'
     )
   }
-  if (!config.stellar.rpcUrl || config.stellar.rpcUrl === 'https://soroban-testnet.stellar.org') {
-    // rpcUrl has a default, but warn if CONTRACT_ID is set and rpcUrl is still the default
-    // (probably a misconfiguration — user may have forgotten STELLAR_RPC_URL)
-    if (config.stellar.contractId && !process.env.STELLAR_RPC_URL) {
-      // Non-fatal: allow testnet default, but log a warning. Actual hard fail is CONTRACT_ID.
-    }
+  if (!process.env.DATABASE_URL) {
+    throw new Error(
+      'DATABASE_URL environment variable is required. ' +
+        'Set it to a PostgreSQL connection string.'
+    )
   }
-  if (!config.database.url || config.database.url === 'postgresql://localhost/scavenger') {
-    if (!process.env.DATABASE_URL) {
-      throw new Error(
-        'DATABASE_URL environment variable is required. ' +
-          'Set it to a PostgreSQL connection string.'
-      )
-    }
+  for (const issue of startupIssues) {
+    console.warn(`[config] ${issue.variable}: ${issue.message}`)
   }
 }

@@ -119,13 +119,13 @@ export function formatErrorResponse(error: AppError): ErrorResponse {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- framework-agnostic Express middleware signature
 export function errorHandler(err: Error, req: unknown, res: any, _next: unknown): void {
   if (err instanceof AppError) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- res is typed any (framework-agnostic Express signature)
     res.status(err.statusCode).json(formatErrorResponse(err))
     return
   }
 
   console.error('Unhandled error:', err)
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- res is typed any (framework-agnostic Express signature)
   res.status(500).json({
     error: 'InternalServerError',
     message: 'An unexpected error occurred. Please try again later.',

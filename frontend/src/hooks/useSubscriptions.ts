@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { NotificationStore } from '@/lib/notifications'
 import {
-  SubscriptionStorage,
   Subscription,
+  SubscriptionFrequency,
   SubscriptionHistoryEntry,
-  SubscriptionFrequency
+  SubscriptionStorage
 } from '@/lib/subscriptionStorage'
 
 export interface CreateSubscriptionInput {
@@ -36,7 +36,7 @@ export function useSubscriptions(collectorAddress: string | null | undefined) {
     storageRef.current = new SubscriptionStorage(collectorAddress)
     notifRef.current = new NotificationStore(collectorAddress)
     refresh()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- storage and notification stores are rebuilt only when the collector address changes; refresh is intentionally not a dependency
   }, [collectorAddress])
 
   // Check for upcoming pickups and fire notifications
