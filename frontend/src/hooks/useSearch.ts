@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import type { Participant, Waste } from '@/api/types'
 import { cacheKeys } from '@/lib/cacheKeys'
-import { queryCachePolicy } from '@/lib/queryClient'
+import { queryCachePolicy } from '@/lib/queryCachePolicy'
 import type { SearchFilters, SearchResult } from '@/lib/searchStorage'
 
 // Simple debounce hook — delays the value by `delay` ms
