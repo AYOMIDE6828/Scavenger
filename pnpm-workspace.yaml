@@ -17,3 +17,9 @@ allowBuilds:
   msw: true
   protobufjs: true
   unrs-resolver: true
+  # Transitive install scripts that are not needed in CI. Listed explicitly as
+  # false so `pnpm install --frozen-lockfile` does not fail with
+  # ERR_PNPM_IGNORED_BUILDS. Their scripts were already skipped.
+  core-js-pure: false
+  cpu-features: false
+  ssh2: false
