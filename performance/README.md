@@ -25,6 +25,29 @@ We use [k6](https://k6.io/) for load, stress, and endurance testing.
 4. **Hot Endpoints Load Test** (`k6-hot-endpoints-load-test.js`): Comprehensive load testing for high-traffic endpoints (issue #950).
 5. **Waste Submission Regression** (`scenarios/waste-submission-regression.js`): Regression test for the core waste-submission flow with p50/p95/p99 latency thresholds and 20% regression policy (issue #1134).
 
+## Performance Budgets (issue #1918)
+
+`budgets.json` defines per-endpoint budgets (`avg_ms`, `p95_ms`, `p99_ms`,
+`error_rate_pct`) for the seven hot endpoints. Each budget is the critical
+threshold from `hot-endpoints-thresholds.json`.
+
+`check-budgets.mjs` compares a results file against those budgets. It has no
+dependencies and needs no running server, so the same input always gives the
+same verdict:
+
+```bash
+# Run the budget unit tests and check the committed sample results
+pnpm run test:perf-budgets
+
+# Check any results file in the format shown in check-budgets.mjs
+node performance/check-budgets.mjs path/to/results.json
+```
+
+The exit code is `0` when every budget is met, `1` when a budget is exceeded or
+a measurement is missing, and `2` for invalid input. A missing endpoint counts
+as a violation, so an endpoint that is skipped cannot pass the gate. The
+`performance-budgets` CI job runs the same checks on every push and pull request.
+
 ## Running Tests
 
 Requires a running environment (see the

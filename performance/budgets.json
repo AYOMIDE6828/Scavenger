@@ -1,0 +1,77 @@
+{
+    "version": "1.0.0",
+    "description": "Per-endpoint performance budgets enforced by performance/check-budgets.mjs. Each budget is the hard (critical) limit from hot-endpoints-thresholds.json; a measured value above its budget is a regression.",
+    "source": "performance/hot-endpoints-thresholds.json",
+    "endpoints": {
+        "list_wastes": {
+            "endpoint": "GET /api/v1/contracts/wastes",
+            "priority": "critical",
+            "budgets": {
+                "avg_ms": 400,
+                "p95_ms": 500,
+                "p99_ms": 800,
+                "error_rate_pct": 5
+            }
+        },
+        "list_participants": {
+            "endpoint": "GET /api/v1/contracts/participants",
+            "priority": "critical",
+            "budgets": {
+                "avg_ms": 400,
+                "p95_ms": 500,
+                "p99_ms": 800,
+                "error_rate_pct": 5
+            }
+        },
+        "get_contract_stats": {
+            "endpoint": "GET /api/v1/contracts/stats",
+            "priority": "high",
+            "budgets": {
+                "avg_ms": 500,
+                "p95_ms": 600,
+                "p99_ms": 1200,
+                "error_rate_pct": 5
+            }
+        },
+        "search": {
+            "endpoint": "GET /api/v1/search",
+            "priority": "high",
+            "budgets": {
+                "avg_ms": 600,
+                "p95_ms": 800,
+                "p99_ms": 1500,
+                "error_rate_pct": 10
+            }
+        },
+        "audit_logs": {
+            "endpoint": "GET /api/v1/audit/logs",
+            "priority": "high",
+            "budgets": {
+                "avg_ms": 500,
+                "p95_ms": 700,
+                "p99_ms": 1200,
+                "error_rate_pct": 5
+            }
+        },
+        "sign_transaction": {
+            "endpoint": "POST /api/v1/signing/sign",
+            "priority": "high",
+            "budgets": {
+                "avg_ms": 700,
+                "p95_ms": 900,
+                "p99_ms": 1800,
+                "error_rate_pct": 10
+            }
+        },
+        "cache_metrics": {
+            "endpoint": "GET /api/v1/cache/metrics",
+            "priority": "medium",
+            "budgets": {
+                "avg_ms": 150,
+                "p95_ms": 200,
+                "p99_ms": 400,
+                "error_rate_pct": 2
+            }
+        }
+    }
+}
