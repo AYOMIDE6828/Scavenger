@@ -250,12 +250,15 @@ pub fn sanitize_string(s: &str) -> String {
 /// A single field-level rule applied to a JSON payload, in the spirit of a
 /// zod schema. Each rule inspects the raw `serde_json::Value` for a field and
 /// returns an optional error message.
-pub type FieldRule = fn(&Value) -> Option<String>;
+/// A boxed closure so rules can capture their configuration (field name,
+/// limits). Plain `fn` pointers cannot capture, which made the constructors below
+/// fail to compile.
+pub type FieldRule = Box<dyn Fn(&Value) -> Option<String> + Send + Sync>;
 
 /// A minimal, zod-style schema describing the expected shape of a JSON
 /// payload. Rules are evaluated in order and all failures are collected so the
 /// caller can report every problem at once.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct Schema {
     rules: Vec<(&'static str, FieldRule)>,
 }
@@ -313,57 +316,57 @@ pub fn get_str<'a>(payload: &'a Value, field: &str) -> Option<&'a str> {
 
 /// Rule: field must be present and a non-empty (after trimming) string.
 pub fn required_string(field: &'static str) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if !v.trim().is_empty() => None,
         Some(_) => Some(format!("{} is required", field)),
         None => Some(format!("{} is required", field)),
-    }
+    })
 }
 
 /// Rule: field, when present, must be a string of at least `min` characters.
 pub fn min_length(field: &'static str, min: usize) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if v.len() < min => Some(format!("{} must be at least {} characters", field, min)),
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be a string no longer than `max` chars.
 pub fn max_length(field: &'static str, max: usize) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if v.len() > max => Some(format!("{} must be at most {} characters", field, max)),
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be a valid email address.
 pub fn email(field: &'static str) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if validate_email(v).is_some() => Some("invalid email format".to_string()),
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be a valid Stellar address.
 pub fn stellar_address(field: &'static str) -> FieldRule {
-    move |payload| match get_str(payload, field) {
+    Box::new(move |payload| match get_str(payload, field) {
         Some(v) if validate_stellar_address(v).is_some() => {
             Some("stellar address must be 56 characters starting with 'G' using base32 alphabet [A-Z2-7]".to_string())
         }
         _ => None,
-    }
+    })
 }
 
 /// Rule: field, when present, must be an integer within `[min, max]`.
 pub fn integer_range(field: &'static str, min: i64, max: i64) -> FieldRule {
-    move |payload| match payload.get(field) {
+    Box::new(move |payload| match payload.get(field) {
         None | Some(Value::Null) => None,
         Some(v) => match v.as_i64() {
             Some(n) if n >= min && n <= max => None,
             Some(_) => Some(format!("{} must be between {} and {}", field, min, max)),
             None => Some(format!("{} must be an integer", field)),
         },
-    }
+    })
 }
 
 #[cfg(test)]
@@ -413,7 +416,7 @@ mod tests {
     #[test]
     fn test_validate_stellar_address() {
         // Valid: 56 chars, starts with G, remaining 55 chars all in [A-Z2-7]
-        let valid = "GAAZI4TCR3TY5OJHCTJC2A4QSY6CJWJH5IAJTGKIN2ER7LBNVKOCCWN";
+        let valid = "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H";
         assert!(
             validate_stellar_address(valid).is_none(),
             "canonical address should pass"
@@ -543,3 +546,6 @@ mod tests {
         assert!(schema.validate(&serde_json::json!({ "name": "abc" })).is_empty());
     }
 }
+
+#[cfg(test)]
+mod error_path_tests;
