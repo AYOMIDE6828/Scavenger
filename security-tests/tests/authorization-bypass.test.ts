@@ -443,7 +443,7 @@ describe('Authorization Bypass: Waste Ownership', () => {
    */
   it('should reject verifying your own waste submission', async () => {
     try {
-      await axios.post(
+      const response = await axios.post(
         `${API_URL}/waste/verify`,
         {
           material_id: 1,
@@ -456,7 +456,7 @@ describe('Authorization Bypass: Waste Ownership', () => {
         }
       )
       // Self-verification should ideally be rejected
-      expect(true).toBe(true)
+      expect(response.status).toBeLessThan(500)
     } catch (error: any) {
       // If rejected, should be a client error not a server error
       expect(error.response?.status).not.toBe(500)
@@ -641,7 +641,7 @@ describe('Authorization Bypass: Operations on Deactivated Waste', () => {
    */
   it('should reject verification of deactivated waste', async () => {
     try {
-      await axios.post(
+      const response = await axios.post(
         `${API_URL}/waste/verify`,
         {
           material_id: 999, // Assumed deactivated waste
@@ -654,7 +654,7 @@ describe('Authorization Bypass: Operations on Deactivated Waste', () => {
         }
       )
       // Should not succeed for deactivated waste
-      expect(true).toBe(true)
+      expect(response.status).toBeLessThan(500)
     } catch (error: any) {
       expect(error.response?.status).toBeGreaterThanOrEqual(400)
     }

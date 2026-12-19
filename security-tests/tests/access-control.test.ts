@@ -324,7 +324,7 @@ describe('Access Control: Contract Paused State', () => {
         }
       )
       if (response.status === 200 || response.status === 201) {
-        expect(true).toBe(true)
+        expect.fail('Mutation was accepted while the contract was paused')
       }
     } catch (error: any) {
       expect([403, 503]).toContain(error.response?.status)
@@ -345,7 +345,7 @@ describe('Access Control: Contract Paused State', () => {
         }
       )
       if (response.status === 200 || response.status === 201) {
-        expect(true).toBe(true)
+        expect.fail('Mutation was accepted while the contract was paused')
       }
     } catch (error: any) {
       expect([403, 503]).toContain(error.response?.status)
@@ -366,7 +366,7 @@ describe('Access Control: Contract Paused State', () => {
         }
       )
       if (response.status === 200 || response.status === 201) {
-        expect(true).toBe(true)
+        expect.fail('Mutation was accepted while the contract was paused')
       }
     } catch (error: any) {
       expect([403, 503]).toContain(error.response?.status)
