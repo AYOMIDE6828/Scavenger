@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { MemoryRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ROUTES } from '@/lib/constants'
 import { PROTECTED_ROUTES, router } from '@/router'
 
@@ -9,7 +10,7 @@ vi.mock('@/components/RouteErrorBoundary', () => ({ RouteErrorBoundary: () => nu
 vi.mock('@/components/ui/Skeletons', () => ({ PageSkeleton: () => <div role="status">Loading</div> }))
 vi.mock('@/pages/LandingPage', () => ({ LandingPage: () => null }))
 vi.mock('@/pages/LoginPage', () => ({ LoginPage: () => null }))
-vi.mock('@/pages/NotFoundPage', () => ({ NotFoundPage: () => null }))
+vi.mock('@/pages/NotFoundPage', () => ({ NotFoundPage: () => <main><h1>404</h1></main> }))
 
 const analytics = vi.hoisted(() => {
   let release!: () => void
@@ -54,5 +55,78 @@ describe('router code splitting', () => {
     const guardRoute = router.routes.find((route) => route.children !== undefined)
     expect(guardRoute?.element).toBeDefined()
     expect(isLazyElement(guardRoute?.element)).toBe(false)
+  })
+})
+
+// ── Auth guard behaviour ──────────────────────────────────────────────────────
+
+function ProtectedLayoutStub({
+  isAuthenticated,
+  children
+}: {
+  isAuthenticated: boolean
+  children: React.ReactNode
+}) {
+  return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />
+}
+
+describe('auth guard redirects', () => {
+  it('renders protected content when authenticated', () => {
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <Routes>
+          <Route
+            path="/dashboard"
+            element={<ProtectedLayoutStub isAuthenticated={true}><div>Dashboard</div></ProtectedLayoutStub>}
+          />
+          <Route path="/login" element={<div>Login</div>} />
+        </Routes>
+      </MemoryRouter>
+    )
+    expect(screen.getByText('Dashboard')).toBeInTheDocument()
+    expect(screen.queryByText('Login')).not.toBeInTheDocument()
+  })
+
+  it('redirects unauthenticated users to /login', () => {
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <Routes>
+          <Route
+            path="/dashboard"
+            element={<ProtectedLayoutStub isAuthenticated={false}><div>Dashboard</div></ProtectedLayoutStub>}
+          />
+          <Route path="/login" element={<div>Login</div>} />
+        </Routes>
+      </MemoryRouter>
+    )
+    expect(screen.getByText('Login')).toBeInTheDocument()
+    expect(screen.queryByText('Dashboard')).not.toBeInTheDocument()
+  })
+})
+
+// ── 404 route ─────────────────────────────────────────────────────────────────
+
+describe('404 route', () => {
+  it('is registered at ROUTES.NOT_FOUND (/404)', () => {
+    const notFoundRoute = router.routes.find((r) => r.path === ROUTES.NOT_FOUND)
+    expect(notFoundRoute).toBeDefined()
+    expect(notFoundRoute?.element).toBeDefined()
+  })
+
+  it('renders the NotFoundPage element for /404', () => {
+    const notFoundRoute = router.routes.find((r) => r.path === ROUTES.NOT_FOUND)
+    render(
+      <MemoryRouter initialEntries={['/404']}>
+        <Routes>
+          <Route path="/404" element={notFoundRoute!.element} />
+        </Routes>
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading')).toHaveTextContent('404')
+  })
+
+  it('is an eager (non-lazy) route', () => {
+    const notFoundRoute = router.routes.find((r) => r.path === ROUTES.NOT_FOUND)
+    expect(isLazyElement(notFoundRoute?.element)).toBe(false)
   })
 })

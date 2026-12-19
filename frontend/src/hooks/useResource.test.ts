@@ -106,10 +106,12 @@ describe('useResource', () => {
     })
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1))
 
-    // Rerender with same id
+    // Rerender with same id — confirm call count stays at 1
     rerender({ id: 5 })
-    // Allow any extra renders to settle
-    await new Promise((r) => setTimeout(r, 10))
+    // Flush microtasks without a fixed-time sleep
+    await act(async () => {
+      await Promise.resolve()
+    })
 
     expect(fetcher).toHaveBeenCalledTimes(1)
   })

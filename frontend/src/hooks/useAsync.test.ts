@@ -188,7 +188,10 @@ describe('useAsync', () => {
 
     // Resolve call 1 late — must not overwrite state
     act(() => resolveFirst('first'))
-    await new Promise((r) => setTimeout(r, 0)) // tick
+    // Flush microtasks without a fixed-time sleep
+    await act(async () => {
+      await Promise.resolve()
+    })
     expect(result.current.data).toBe('second')
   })
 

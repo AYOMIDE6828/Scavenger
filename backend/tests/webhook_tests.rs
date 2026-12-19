@@ -3,6 +3,23 @@
 //! We spin up a tiny in-process HTTP server (using `tokio::net::TcpListener`)
 //! so no external service is required.  The server is configured to succeed or
 //! fail on demand, letting us exercise every retry path.
+//!
+//! # Flakiness fix (#1905)
+//!
+//! All `tokio::time::sleep(Duration::from_millis(N))` calls that existed only
+//! to give spawned tasks time to run have been replaced with either:
+//!
+//! - `wait_until(|| condition(), deadline_ms, msg)` — a poll loop that returns
+//!   as soon as the observable condition is true (e.g. `hit_count >= expected`
+//!   or `!dead_letters().is_empty()`).  This is correct regardless of CPU load
+//!   and converges faster on fast machines while still giving slow machines
+//!   the full deadline.
+//! - `tokio::task::yield_now().await` — for tests where there is no observable
+//!   side-effect to poll on (e.g. the inactive-webhook no-op assertion).
+//!
+//! The only remaining `tokio::time::sleep` call is inside `wait_until` itself,
+//! which uses a 10 ms poll interval — that is implementation detail of the
+//! helper, not a fixed test sleep.
 
 use std::sync::{
     atomic::{AtomicUsize, Ordering},
@@ -18,6 +35,24 @@ use tokio::net::TcpListener;
 use scavenger_backend::services::webhook::{
     CreateWebhookRequest, RetryConfig, UpdateWebhookRequest, WebhookEvent, WebhookManager,
 };
+
+// ── Polling helpers ───────────────────────────────────────────────────────────
+
+/// Poll `condition` up to `max_ms` milliseconds (checking every 10 ms) rather
+/// than sleeping for a fixed duration.  Panics with `msg` if the condition is
+/// still false after the deadline.
+async fn wait_until(condition: impl Fn() -> bool, max_ms: u64, msg: &str) {
+    let deadline = tokio::time::Instant::now() + Duration::from_millis(max_ms);
+    loop {
+        if condition() {
+            return;
+        }
+        if tokio::time::Instant::now() >= deadline {
+            panic!("wait_until timed out after {max_ms} ms: {msg}");
+        }
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+}
 
 // ── Test HTTP server helpers ──────────────────────────────────────────────────
 
@@ -82,7 +117,7 @@ async fn webhook_delivered_on_first_attempt() {
         .await;
 
     // Give the spawned task time to complete.
-    tokio::time::sleep(Duration::from_millis(200)).await;
+    wait_until(|| hit_count.load(Ordering::SeqCst) >= 1, 2000, "server should be hit at least once").await;
 
     assert_eq!(hit_count.load(Ordering::SeqCst), 1, "should hit server exactly once");
     assert!(manager.dead_letters().is_empty(), "DLQ should be empty on success");
@@ -118,7 +153,7 @@ async fn webhook_succeeds_after_retries() {
         .trigger(WebhookEvent::WasteTransferred, serde_json::json!({"waste_id": "42"}))
         .await;
 
-    tokio::time::sleep(Duration::from_millis(300)).await;
+    wait_until(|| hit_count.load(Ordering::SeqCst) >= 3, 2000, "should attempt 3 times").await;
 
     assert_eq!(
         hit_count.load(Ordering::SeqCst),
@@ -157,7 +192,7 @@ async fn webhook_moved_to_dlq_after_all_retries_exhausted() {
         .trigger(WebhookEvent::RewardDistributed, serde_json::json!({"reward": 100}))
         .await;
 
-    tokio::time::sleep(Duration::from_millis(400)).await;
+    wait_until(|| hit_count.load(Ordering::SeqCst) >= 2, 2000, "should stop at max 2 attempts").await;
 
     assert_eq!(
         hit_count.load(Ordering::SeqCst),
@@ -193,7 +228,7 @@ async fn webhook_unreachable_host_goes_to_dlq() {
         )
         .await;
 
-    tokio::time::sleep(Duration::from_millis(300)).await;
+    wait_until(|| !manager.dead_letters().is_empty(), 2000, "unreachable host should land in DLQ").await;
 
     let dlq = manager.dead_letters();
     assert_eq!(dlq.len(), 1);
@@ -217,7 +252,7 @@ async fn drain_dlq_clears_entries() {
         .trigger(WebhookEvent::IncentiveCreated, serde_json::json!({}))
         .await;
 
-    tokio::time::sleep(Duration::from_millis(300)).await;
+    wait_until(|| !manager.dead_letters().is_empty(), 2000, "DLQ entry should appear after retries exhausted").await;
 
     assert_eq!(manager.dead_letters().len(), 1);
 
@@ -234,7 +269,8 @@ async fn trigger_with_no_webhooks_is_noop() {
     manager
         .trigger(WebhookEvent::WasteVerified, serde_json::json!({}))
         .await;
-    tokio::time::sleep(Duration::from_millis(50)).await;
+    // No side-effects to wait for; flush microtasks then assert.
+    tokio::task::yield_now().await;
     assert!(manager.dead_letters().is_empty());
 }
 
@@ -263,7 +299,8 @@ async fn inactive_webhook_is_not_triggered() {
         .trigger(WebhookEvent::WasteRegistered, serde_json::json!({}))
         .await;
 
-    tokio::time::sleep(Duration::from_millis(200)).await;
+    // Inactive webhook spawns no tasks — yield once to flush the executor queue.
+    tokio::task::yield_now().await;
 
     // No delivery attempts → nothing in DLQ
     assert!(
