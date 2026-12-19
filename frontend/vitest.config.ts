@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
+import { playwright } from '@vitest/browser-playwright'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 
@@ -73,7 +74,9 @@ export default defineConfig({
         // '@/' prefix must be declared here for unit tests to resolve source imports.
         resolve: {
           alias: {
-            '@': path.resolve(__dirname, './src')
+            '@': path.resolve(__dirname, './src'),
+            // @scavngr/types is consumed from source in tests (packages/types is not pre-built in CI).
+            '@scavngr/types': path.resolve(__dirname, '../packages/types/src/index.ts')
           }
         }
       },
@@ -96,7 +99,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
+      '@': path.resolve(__dirname, './src'),
+      '@scavngr/types': path.resolve(__dirname, '../packages/types/src/index.ts')
     }
   }
 })

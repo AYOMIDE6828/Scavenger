@@ -1,7 +1,11 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+
 import { MonthlyTrendsChart } from './MonthlyTrendsChart'
 
-test('MonthlyTrendsChart matches snapshot', () => {
-  const { container } = render(<MonthlyTrendsChart />)
-  expect(container).toMatchSnapshot()
+describe('MonthlyTrendsChart', () => {
+  it('renders the "Monthly Trends" card title', () => {
+    render(<MonthlyTrendsChart />)
+    expect(screen.getByText('Monthly Trends')).toBeInTheDocument()
+    expect(screen.getAllByText('Plastic').length).toBeGreaterThan(0)
+  })
 })

@@ -15,9 +15,9 @@
 use soroban_sdk::{symbol_short, testutils::Address as _, Address, Env, String};
 
 use crate::storage_keys::CONTRACT_VERSION;
+use crate::test_fixtures::setup_admin_contract;
 use crate::upgrade::{ProxyState, UpgradeHistory, UpgradeProposal, UpgradeStatus};
 use crate::versioning::{check_version_transition, ApiVersion};
-use crate::test_fixtures::setup_admin_contract;
 use crate::{ParticipantRole, ScavengerContract, ScavengerContractClient, WasteType};
 
 // ── Setup helper ──────────────────────────────────────────────────────────────

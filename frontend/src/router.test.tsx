@@ -7,10 +7,18 @@ import { PROTECTED_ROUTES, router } from '@/router'
 vi.mock('@/context/AuthContext', () => ({ useAuth: () => ({ isAuthenticated: true }) }))
 vi.mock('@/components/layout/AppShell', () => ({ AppShell: () => null }))
 vi.mock('@/components/RouteErrorBoundary', () => ({ RouteErrorBoundary: () => null }))
-vi.mock('@/components/ui/Skeletons', () => ({ PageSkeleton: () => <div role="status">Loading</div> }))
+vi.mock('@/components/ui/Skeletons', () => ({
+  PageSkeleton: () => <div role="status">Loading</div>
+}))
 vi.mock('@/pages/LandingPage', () => ({ LandingPage: () => null }))
 vi.mock('@/pages/LoginPage', () => ({ LoginPage: () => null }))
-vi.mock('@/pages/NotFoundPage', () => ({ NotFoundPage: () => <main><h1>404</h1></main> }))
+vi.mock('@/pages/NotFoundPage', () => ({
+  NotFoundPage: () => (
+    <main>
+      <h1>404</h1>
+    </main>
+  )
+}))
 
 const analytics = vi.hoisted(() => {
   let release!: () => void
@@ -77,7 +85,11 @@ describe('auth guard redirects', () => {
         <Routes>
           <Route
             path="/dashboard"
-            element={<ProtectedLayoutStub isAuthenticated={true}><div>Dashboard</div></ProtectedLayoutStub>}
+            element={
+              <ProtectedLayoutStub isAuthenticated={true}>
+                <div>Dashboard</div>
+              </ProtectedLayoutStub>
+            }
           />
           <Route path="/login" element={<div>Login</div>} />
         </Routes>
@@ -93,7 +105,11 @@ describe('auth guard redirects', () => {
         <Routes>
           <Route
             path="/dashboard"
-            element={<ProtectedLayoutStub isAuthenticated={false}><div>Dashboard</div></ProtectedLayoutStub>}
+            element={
+              <ProtectedLayoutStub isAuthenticated={false}>
+                <div>Dashboard</div>
+              </ProtectedLayoutStub>
+            }
           />
           <Route path="/login" element={<div>Login</div>} />
         </Routes>

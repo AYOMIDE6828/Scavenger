@@ -2,8 +2,9 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { REPO_ROOT } from '../support/repo'
 
-const root = resolve(__dirname, '../..')
+const root = REPO_ROOT
 const archive = join(root, 'docs', 'archive')
 const reports = [
   'PR_MESSAGE_1540-1543.md',

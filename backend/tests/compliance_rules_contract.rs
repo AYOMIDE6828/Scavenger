@@ -1,7 +1,7 @@
 //! Regression cases for the compliance rules split (#1869).
 
-use scavenger_backend::compliance::{ComplianceService, ComplianceStatus};
 use scavenger_backend::compliance::service::CheckRequest;
+use scavenger_backend::compliance::{ComplianceService, ComplianceStatus};
 
 #[tokio::test]
 async fn amount_rules_keep_their_existing_boundaries() {

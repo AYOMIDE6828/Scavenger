@@ -115,8 +115,8 @@ describe('Reentrancy: Verify and Transfer Race Condition', () => {
           const wasteState = await axios.get(`${API_URL}/waste/${wasteId}`)
           expect(wasteState.data).toBeDefined()
         } catch {
-          // If we can't read state, at least one should have been rejected
-          expect(true).toBe(true)
+          // State could not be read, so consistency cannot be checked here.
+          // Not asserting anything: a read failure is not a double-spend.
         }
       }
     }
@@ -224,10 +224,8 @@ describe('Reentrancy: Batch Operation Atomicity', () => {
     )
 
     // If both succeed, waste 22 must appear in only one result
-    if (successResults.length === 2) {
-      // The system should have detected the conflict
-      expect(true).toBe(true) // Would need to check waste 22 ownership
-    }
+    // Both transfers of waste 22 succeeding means the double-spend was not prevented.
+    expect(successResults.length).toBeLessThan(2)
   })
 })
 

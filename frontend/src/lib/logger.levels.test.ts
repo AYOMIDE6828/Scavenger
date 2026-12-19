@@ -84,7 +84,12 @@ describe('production source uses the logger instead of console (#1847)', () => {
 
   it('has no direct console calls outside lib/logger', () => {
     const offenders = listSource(SRC)
-      .map((f) => f.slice(SRC.length + 1).split('\\').join('/'))
+      .map((f) =>
+        f
+          .slice(SRC.length + 1)
+          .split('\\')
+          .join('/')
+      )
       .filter((rel) => !ALLOWED.has(rel))
       .flatMap((rel) =>
         readFileSync(join(SRC, rel), 'utf8')

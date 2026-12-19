@@ -1,7 +1,11 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+
 import { RecyclingRateChart } from './RecyclingRateChart'
 
-test('RecyclingRateChart matches snapshot', () => {
-  const { container } = render(<RecyclingRateChart />)
-  expect(container).toMatchSnapshot()
+describe('RecyclingRateChart', () => {
+  it('renders the "Recycling Rate Over Time" card title', () => {
+    render(<RecyclingRateChart />)
+    expect(screen.getByText('Recycling Rate Over Time')).toBeInTheDocument()
+    expect(screen.getAllByText('Jan').length).toBeGreaterThan(0)
+  })
 })

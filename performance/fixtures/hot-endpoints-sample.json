@@ -1,0 +1,17 @@
+{
+    "description": "Sample per-endpoint measurements used for offline, reproducible budget checks. Values are illustrative and comfortably inside every budget.",
+    "endpoints": {
+        "list_wastes": { "avg_ms": 180, "p95_ms": 290, "p99_ms": 510, "error_rate_pct": 0.2 },
+        "list_participants": { "avg_ms": 175, "p95_ms": 280, "p99_ms": 490, "error_rate_pct": 0.1 },
+        "get_contract_stats": {
+            "avg_ms": 230,
+            "p95_ms": 380,
+            "p99_ms": 700,
+            "error_rate_pct": 0.3
+        },
+        "search": { "avg_ms": 260, "p95_ms": 430, "p99_ms": 760, "error_rate_pct": 0.5 },
+        "audit_logs": { "avg_ms": 300, "p95_ms": 480, "p99_ms": 900, "error_rate_pct": 0.4 },
+        "sign_transaction": { "avg_ms": 420, "p95_ms": 760, "p99_ms": 1500, "error_rate_pct": 0.8 },
+        "cache_metrics": { "avg_ms": 60, "p95_ms": 110, "p99_ms": 190, "error_rate_pct": 0 }
+    }
+}

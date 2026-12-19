@@ -20,6 +20,10 @@
 
 set -euo pipefail
 
+# Line-coverage floor for the Rust and frontend packages (issue #1920). Enforced
+# in both full and --ci mode, so a local run fails below the threshold too.
+LINE_THRESHOLD=85
+
 if [[ "${1:-}" == "--help" ]] || [[ "${1:-}" == "-h" ]]; then
   cat <<EOF
 Usage: $(basename "$0") [--ci] [--help]
@@ -30,10 +34,10 @@ Options:
   --ci     Summary-only mode; exits 1 if any package is below its threshold
   --help   Show this help message
 
-Thresholds (CI mode):
+Thresholds (both modes, enforced locally and in CI):
   stellar-contract  ≥ 85% lines
   backend           ≥ 85% lines
-  frontend          ≥ 70% lines
+  frontend          ≥ 85% lines
   indexer           ≥ 70% lines
 
 Output (full mode):
@@ -91,7 +95,7 @@ CONTRACT_COVERAGE_DIR="${CONTRACT_DIR}/coverage"
 
 echo "==> [1/4] Running coverage for stellar-contract..."
 
-if ! rustup component list --installed | grep -q "llvm-tools-preview"; then
+if ! grep -q "llvm-tools-preview" <<< "$(rustup component list --installed)"; then
   echo "    Installing llvm-tools-preview..."
   rustup component add llvm-tools-preview
 fi
@@ -108,7 +112,7 @@ if [ "$CI_MODE" = true ]; then
     --all-features \
     --workspace \
     --summary-only \
-    --fail-under-lines 85 2>&1)"
+    --fail-under-lines "${LINE_THRESHOLD}" 2>&1)"
   CONTRACT_LINE_PCT="$(rust_line_pct "$CONTRACT_SUMMARY")"
 else
   mkdir -p "${CONTRACT_COVERAGE_DIR}"
@@ -120,7 +124,8 @@ else
   CONTRACT_SUMMARY="$(cargo llvm-cov \
     --all-features \
     --workspace \
-    --summary-only 2>&1)"
+    --summary-only \
+    --fail-under-lines "${LINE_THRESHOLD}" 2>&1)"
   CONTRACT_LINE_PCT="$(rust_line_pct "$CONTRACT_SUMMARY")"
   echo "    HTML report: ${CONTRACT_COVERAGE_DIR}/index.html"
 fi
@@ -140,7 +145,7 @@ if [ "$CI_MODE" = true ]; then
   BACKEND_SUMMARY="$(cargo llvm-cov \
     --package scavenger-backend \
     --summary-only \
-    --fail-under-lines 85 \
+    --fail-under-lines "${LINE_THRESHOLD}" \
     -- --test-threads=1 2>&1)"
   BACKEND_LINE_PCT="$(rust_line_pct "$BACKEND_SUMMARY")"
 else
@@ -153,6 +158,7 @@ else
   BACKEND_SUMMARY="$(cargo llvm-cov \
     --package scavenger-backend \
     --summary-only \
+    --fail-under-lines "${LINE_THRESHOLD}" \
     -- --test-threads=1 2>&1)"
   BACKEND_LINE_PCT="$(rust_line_pct "$BACKEND_SUMMARY")"
   echo "    HTML report: ${BACKEND_COVERAGE_DIR}/index.html"
@@ -184,6 +190,13 @@ FRONTEND_BR_PCT="$(json_pct "$FRONTEND_SUMMARY_FILE" "branches")"
 FRONTEND_ST_PCT="$(json_pct "$FRONTEND_SUMMARY_FILE" "statements")"
 
 echo "    frontend line coverage: ${FRONTEND_LINE_PCT}%"
+
+if awk -v v="${FRONTEND_LINE_PCT}" -v t="${LINE_THRESHOLD}" 'BEGIN { exit !(v + 0 >= t) }'; then
+  :
+else
+  echo "    frontend line coverage ${FRONTEND_LINE_PCT}% is below the ${LINE_THRESHOLD}% threshold." >&2
+  exit 1
+fi
 
 # ── 4. indexer coverage ────────────────────────────────────────────────────────
 
@@ -234,7 +247,7 @@ cat > "${SUMMARY_FILE}" << EOF
 |---------|----------------|
 | stellar-contract | ≥ 85% |
 | backend | ≥ 85% |
-| frontend | ≥ 70% |
+| frontend | ≥ 85% |
 | indexer | ≥ 70% |
 
 ## LCOV Report Locations

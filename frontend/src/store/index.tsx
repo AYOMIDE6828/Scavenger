@@ -15,28 +15,27 @@
  *   const { state, dispatch } = useUiStore()
  */
 
-import React, { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react'
+import React, { createContext, type ReactNode, useContext, useEffect, useReducer } from 'react'
 
 import {
-  authReducer,
+  type AuthAction,
   authInitialState,
+  authReducer,
+  type AuthState,
+  clearPersistedAuth,
   loadPersistedAuth,
   persistAuth,
-  clearPersistedAuth,
-  type AuthState,
-  type AuthAction
+  purgeLegacyAuthTokens
 } from './auth'
-
+import { type UiAction, uiInitialState, uiReducer, type UiState } from './ui'
 import {
-  walletReducer,
-  walletInitialState,
-  persistWalletAddress,
   clearPersistedWallet,
-  type WalletState,
-  type WalletAction
+  persistWalletAddress,
+  type WalletAction,
+  walletInitialState,
+  walletReducer,
+  type WalletState
 } from './wallet'
-
-import { uiReducer, uiInitialState, type UiState, type UiAction } from './ui'
 
 /* ────────────────────────────────────────────────────────────────
    Slice context types
@@ -74,8 +73,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [walletState, walletDispatch] = useReducer(walletReducer, walletInitialState)
   const [uiState, uiDispatch] = useReducer(uiReducer, uiInitialState)
 
-  // Hydrate auth from localStorage on mount
+  // Hydrate auth from localStorage on mount. Drop any token older builds left
+  // in web storage first (#1944); only the sanitized profile is restored.
   useEffect(() => {
+    purgeLegacyAuthTokens()
     const stored = loadPersistedAuth()
     if (stored) {
       authDispatch({ type: 'AUTH_LOGIN', payload: stored })
@@ -139,6 +140,6 @@ export function useUiStore(): UiSlice {
    Re-export slice types for consumers
    ──────────────────────────────────────────────────────────────── */
 
-export type { AuthState, AuthAction, AuthUser } from './auth'
-export type { WalletState, WalletAction } from './wallet'
-export type { UiState, UiAction, ModalId } from './ui'
+export type { AuthAction, AuthState, AuthUser } from './auth'
+export type { ModalId, UiAction, UiState } from './ui'
+export type { WalletAction, WalletState } from './wallet'

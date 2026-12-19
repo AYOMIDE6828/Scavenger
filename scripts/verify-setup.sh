@@ -42,7 +42,7 @@ fi
 
 # Check WASM target
 echo "Checking WASM target..."
-if rustup target list | grep -q "wasm32-unknown-unknown (installed)"; then
+if grep -q "wasm32-unknown-unknown (installed)" <<< "$(rustup target list)"; then
     echo "✅ WASM target installed"
 else
     echo "⚠️  WASM target not installed. Installing..."
@@ -82,7 +82,7 @@ done
 # Try to build
 echo ""
 echo "Attempting to build project..."
-if cargo build 2>&1 | grep -q "Finished"; then
+if grep -q "Finished" <<< "$(cargo build 2>&1)"; then
     echo "✅ Project builds successfully"
 else
     echo "⚠️  Build encountered issues (check output above)"
@@ -91,7 +91,7 @@ fi
 # Try to run tests
 echo ""
 echo "Running tests..."
-if cargo test 2>&1 | grep -q "test result: ok"; then
+if grep -q "test result: ok" <<< "$(cargo test 2>&1)"; then
     echo "✅ All tests passed"
 else
     echo "⚠️  Some tests failed (check output above)"

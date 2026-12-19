@@ -147,9 +147,7 @@ test.describe('Submit waste', () => {
         await weightInput.fill('2000')
       }
 
-      const submitBtn = page
-        .locator('button[type="submit"], [data-testid="submit-waste"]')
-        .first()
+      const submitBtn = page.locator('button[type="submit"], [data-testid="submit-waste"]').first()
       if (await submitBtn.isEnabled({ timeout: 1000 }).catch(() => false)) {
         await submitBtn.click()
         await page.waitForTimeout(500)
@@ -259,9 +257,7 @@ test.describe('Claim reward', () => {
     await waitForAppReady(page)
     await dismissNotifications(page)
 
-    const claimBtn = page
-      .getByRole('button', { name: /distribute|redeem|claim/i })
-      .first()
+    const claimBtn = page.getByRole('button', { name: /distribute|redeem|claim/i }).first()
 
     if (await claimBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
       await claimBtn.click()
