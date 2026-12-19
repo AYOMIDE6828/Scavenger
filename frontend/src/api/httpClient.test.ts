@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest'
 import { http, HttpResponse } from 'msw'
-import { ApiClient, ApiError, createApiClient, normalizeApiError } from './httpClient'
+import { describe, it, expect } from 'vitest'
+
 import { server } from '@/test-utils/msw/server'
+
+import { ApiClient, ApiError, createApiClient, normalizeApiError } from './httpClient'
 
 describe('ApiClient', () => {
   describe('get()', () => {
@@ -239,7 +241,7 @@ describe('normalizeApiError()', () => {
   })
 
   it('wraps plain Error instances with their message', () => {
-    const normalized = normalizeApiError(new Error('boom'))
+    const normalized = normalizeApiError(new Error('Boom.'))
     expect(normalized).toBeInstanceOf(ApiError)
     expect(normalized.status).toBe(0)
     expect(normalized.message).toBe('boom')

@@ -1,7 +1,7 @@
 import { WasteType } from '@/api/types'
-import { wasteTypeLabel } from '@/lib/helpers'
-import type { MapFilters } from '@/hooks/useMapData'
 import { Switch } from '@/components/ui/Switch'
+import type { MapFilters } from '@/hooks/useMapData'
+import { wasteTypeLabel } from '@/lib/helpers'
 
 interface Props {
   filters: MapFilters

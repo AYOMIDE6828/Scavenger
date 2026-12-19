@@ -1,5 +1,6 @@
-import { useMemo } from 'react'
 import { BarChart2, MousePointer, TrendingUp, Users } from 'lucide-react'
+import { useMemo } from 'react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { analytics } from '@/lib/analyticsService'
 

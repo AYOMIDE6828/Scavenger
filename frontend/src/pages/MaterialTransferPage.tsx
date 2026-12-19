@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { Waste } from '@/api/types'
+import type { Waste, WasteTransfer } from '@/api/types'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { useWallet } from '@/context/WalletContext'
@@ -28,7 +29,6 @@ import { buildTransferNote } from '@/features/transfers/service'
 import { addTransferRecord } from '@/features/transfers/transferHistory'
 import type { TransferFormData, TransferStep } from '@/features/transfers/types'
 import { useAppTitle } from '@/hooks/useAppTitle'
-import type { Waste, WasteTransfer } from '@/api/types'
 import { cacheKeys } from '@/lib/cacheKeys'
 
 // ── Types ─────────────────────────────────────────────────────────────────────

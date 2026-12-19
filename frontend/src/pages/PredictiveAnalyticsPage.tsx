@@ -1,12 +1,13 @@
-import { useState } from 'react'
 import { TrendingUp, TrendingDown, Minus, Download } from 'lucide-react'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { useWastes } from '@/hooks/useWastes'
-import { usePredictiveAnalytics, Prediction } from '@/hooks/usePredictiveAnalytics'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { useState } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { usePredictiveAnalytics, Prediction } from '@/hooks/usePredictiveAnalytics'
+import { useWastes } from '@/hooks/useWastes'
 import { wasteTypeLabel } from '@/lib/helpers'
 
 function TrendIcon({ trend }: { trend: Prediction['trend'] }) {

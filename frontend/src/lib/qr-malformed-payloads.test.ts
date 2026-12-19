@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { decodeQR, validateQRPayload, sanitizeQRData } from './qr'
 
 /**
@@ -221,7 +222,7 @@ describe('QR Malformed Payload Handling', () => {
     it('should handle payloads that throw on toString()', () => {
       const throwingObj = {
         toString: () => {
-          throw new Error('toString failed')
+          throw new Error('ToString failed.')
         }
       }
       expect(() => {

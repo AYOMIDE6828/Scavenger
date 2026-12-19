@@ -13,6 +13,7 @@
  */
 
 import { config } from '@/config'
+
 import {
   ApiClient as ServicesApiClient,
   createApiClient as createServicesApiClient,
@@ -28,7 +29,7 @@ import { ApiError, normalizeApiError } from '../services/errorMapper'
    Types (re-exported for backwards compatibility)
    ──────────────────────────────────────────────────────────────── */
 
-export type { ApiClientOptions, RequestOptions, ApiResult, HttpMethod }
+export type { ApiClientOptions, ApiResult, HttpMethod, RequestOptions }
 export { ApiError, normalizeApiError }
 
 /**

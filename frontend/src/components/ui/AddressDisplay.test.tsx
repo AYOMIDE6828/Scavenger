@@ -1,7 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe, toHaveNoViolations } from 'jest-axe'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { AddressDisplay } from './AddressDisplay'
 
 expect.extend(toHaveNoViolations)

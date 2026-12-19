@@ -5,8 +5,9 @@
  * and expose a reload() for manual refresh.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useResource } from './useResource'
 
 describe('useResource', () => {
@@ -66,7 +67,7 @@ describe('useResource', () => {
   it('reload() recovers from an error state', async () => {
     const fetcher = vi
       .fn()
-      .mockRejectedValueOnce(new Error('first failure'))
+      .mockRejectedValueOnce(new Error('First failure.'))
       .mockResolvedValueOnce('recovered')
 
     const { result } = renderHook(() => useResource(fetcher))

@@ -1,7 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockScavengerClient'
 import { useParticipantStats } from './useParticipantStats'
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
@@ -25,9 +28,6 @@ vi.mock('@/lib/cacheKeys', () => ({
     participantStats: (address: string) => ['participantStats', address]
   }
 }))
-
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
 
 const mockGetStats = vi.fn()
 

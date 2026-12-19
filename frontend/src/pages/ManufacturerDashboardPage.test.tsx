@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { ManufacturerDashboardPage } from './ManufacturerDashboardPage'
 
 vi.mock('@/hooks/useAppTitle', () => ({ useAppTitle: vi.fn() }))

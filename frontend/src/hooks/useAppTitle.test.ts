@@ -2,8 +2,9 @@
  * Issue #1299: Unit tests for useAppTitle hook.
  */
 
-import { describe, it, expect, vi, afterEach } from 'vitest'
 import { renderHook } from '@testing-library/react'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+
 import { useAppTitle } from './useAppTitle'
 
 describe('useAppTitle', () => {

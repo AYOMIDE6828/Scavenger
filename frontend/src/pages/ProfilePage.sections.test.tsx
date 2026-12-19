@@ -1,5 +1,8 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+
+import { WasteType } from '@/api/types'
+import type { Waste } from '@/api/types'
 import {
   validateProfileImage,
   getStoredProfileName,
@@ -7,8 +10,6 @@ import {
   PROFILE_NAME_KEY
 } from '@/lib/profile'
 import { WasteTimeline } from '@/pages/ProfilePage'
-import { WasteType } from '@/api/types'
-import type { Waste } from '@/api/types'
 
 // The details modal needs wallet/contract providers that are irrelevant to the timeline list
 vi.mock('@/components/modals/WasteDetailsModal', () => ({ WasteDetailsModal: () => null }))

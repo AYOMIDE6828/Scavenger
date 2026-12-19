@@ -1,5 +1,7 @@
 import { Download, ShieldCheck } from 'lucide-react'
 
+import type { Material, WasteType, WasteTransfer } from '@/api/types'
+import { WasteType as WasteTypeEnum } from '@/api/types'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
 import { BulkVerificationPanel } from '@/features/verification/components/BulkVerificationPanel'
@@ -8,10 +10,8 @@ import { DetailPanel } from '@/features/verification/components/DetailPanel'
 import { FilterBar } from '@/features/verification/components/FilterBar'
 import { ResultsList } from '@/features/verification/components/ResultsList'
 import { useAppTitle } from '@/hooks/useAppTitle'
-import { cn } from '@/lib/utils'
-import type { Material, WasteType, WasteTransfer } from '@/api/types'
-import { WasteType as WasteTypeEnum } from '@/api/types'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { cn } from '@/lib/utils'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

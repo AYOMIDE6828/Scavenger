@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react'
 import { ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react'
+import React, { useState, useMemo } from 'react'
+
 import { cn } from '@/lib/utils'
 
 export interface Column<T> {

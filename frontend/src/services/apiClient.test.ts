@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+
 import { ApiError, createApiClient } from './apiClient'
 
 const baseUrl = 'https://api.example.com'

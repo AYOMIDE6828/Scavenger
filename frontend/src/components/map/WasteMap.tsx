@@ -1,14 +1,15 @@
+import L from 'leaflet'
 import { useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
-import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import MarkerClusterGroup from 'react-leaflet-markercluster'
-import type { WasteMapPoint, ParticipantMapPoint } from '@/hooks/useMapData'
+
 import { WasteType, Role } from '@/api/types'
-import { wasteTypeLabel, formatDate, roleLabel } from '@/lib/helpers'
 import { AddressDisplay } from '@/components/ui/AddressDisplay'
+import type { WasteMapPoint, ParticipantMapPoint } from '@/hooks/useMapData'
+import { wasteTypeLabel, formatDate, roleLabel } from '@/lib/helpers'
 
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl
 L.Icon.Default.mergeOptions({

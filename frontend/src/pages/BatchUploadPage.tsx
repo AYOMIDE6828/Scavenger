@@ -1,5 +1,3 @@
-import { useState, useRef, useCallback } from 'react'
-import { useTranslation } from 'react-i18next'
 import {
   Upload,
   Download,
@@ -9,13 +7,16 @@ import {
   FileText,
   Loader2
 } from 'lucide-react'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { cn } from '@/lib/utils'
+import { useState, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import { WasteType } from '@/api/types'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { SubmissionStatus } from '@/constants/statuses'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { cn } from '@/lib/utils'
 
 // CSV column order: waste_type, weight, latitude, longitude
 const CSV_TEMPLATE = `waste_type,weight,latitude,longitude

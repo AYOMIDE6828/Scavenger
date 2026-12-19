@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
 import { Recycle, Truck, Factory } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+
 import { Button } from '@/components/ui/Button'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { useStats } from '@/hooks/useStats'
 import { useAppTitle } from '@/hooks/useAppTitle'
+import { useStats } from '@/hooks/useStats'
 
 const STEPS = [
   {

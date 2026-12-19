@@ -1,4 +1,5 @@
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts'
+
 import {
   DEFAULT_CHART_COLORS,
   DEFAULT_RESPONSIVE_PROPS,

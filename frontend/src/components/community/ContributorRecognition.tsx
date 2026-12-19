@@ -1,8 +1,9 @@
-import { useState, useMemo } from 'react'
 import { Star, Award, Trophy, Shield } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { useState, useMemo } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import {
   type Contributor,
   TIER_COLORS,

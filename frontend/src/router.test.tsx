@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { describe, expect, it, vi } from 'vitest'
+
 import { ROUTES } from '@/lib/constants'
 import { PROTECTED_ROUTES, router } from '@/router'
 

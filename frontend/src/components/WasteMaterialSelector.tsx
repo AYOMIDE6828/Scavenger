@@ -1,6 +1,3 @@
-import { useState, useMemo, useRef, useId, type KeyboardEvent } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Controller, type Control, type FieldErrors } from 'react-hook-form'
 import {
   Newspaper,
   Recycle,
@@ -12,12 +9,16 @@ import {
   Search,
   ChevronDown
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { handleListKeyboard } from '@/lib/accessibility'
+import { useState, useMemo, useRef, useId, type KeyboardEvent } from 'react'
+import { Controller, type Control, type FieldErrors } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+
 import { WasteType } from '@/api/types'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { handleListKeyboard } from '@/lib/accessibility'
 import { WASTE_TYPES } from '@/lib/constants'
 import type { WasteFormValues } from '@/lib/schemas/waste'
+import { cn } from '@/lib/utils'
 
 const WASTE_TYPE_ICONS = {
   [WasteType.Paper]: Newspaper,

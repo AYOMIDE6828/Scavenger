@@ -1,9 +1,10 @@
+import { X, Upload, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
 import { useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
-import { X, Upload, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
-import { cn } from '@/lib/utils'
+
 import { ImageFile, MAX_IMAGES, MAX_SIZE_MB } from '@/hooks/useImageUpload'
 import { ipfsGatewayUrl } from '@/lib/ipfs'
+import { cn } from '@/lib/utils'
 
 interface Props {
   images: ImageFile[]

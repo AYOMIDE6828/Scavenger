@@ -5,7 +5,7 @@
  */
 export {
   PDFExporter,
-  type WasteExportData as WasteData,
-  type PDFExportOptions
+  type PDFExportOptions,
+  type WasteExportData as WasteData
 } from './exportImport'
 export { PDFExporter as default } from './exportImport'

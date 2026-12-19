@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { WasteSubmissionFormData, TransferFormData } from './types'
+
 import { WasteType } from '@/api/types'
+
+import { WasteSubmissionFormData, TransferFormData } from './types'
 
 describe('Wizard Types', () => {
   describe('WasteSubmissionFormData', () => {

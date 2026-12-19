@@ -4,5 +4,5 @@
  * Import from here for all contract interactions:
  *   import { ScavengerClient } from '@/lib/contract'
  */
-export { ScavengerClient } from '@/api/client'
 export type { ClientOptions } from '@/api/client'
+export { ScavengerClient } from '@/api/client'

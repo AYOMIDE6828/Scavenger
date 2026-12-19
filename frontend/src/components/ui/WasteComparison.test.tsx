@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { WasteComparison, buildRows, cellClass, numericValues } from './WasteComparison'
+import { describe, it, expect } from 'vitest'
+
 import { Waste } from '@/api/types'
+
+import { WasteComparison, buildRows, cellClass, numericValues } from './WasteComparison'
 
 const mockWastes: Waste[] = [
   {

@@ -1,9 +1,11 @@
-import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
+
+import { describe, it, expect } from 'vitest'
+
 import { authReducer, authInitialState } from './auth'
-import { walletReducer, walletInitialState } from './wallet'
 import { uiReducer, uiInitialState } from './ui'
+import { walletReducer, walletInitialState } from './wallet'
 
 const storeIndexSource = readFileSync(resolve(__dirname, './index.tsx'), 'utf-8')
 

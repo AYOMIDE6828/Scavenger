@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react'
 import {
   Shield,
   AlertTriangle,
@@ -8,8 +7,10 @@ import {
   ChevronUp,
   Info
 } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/Card'
+import { useMemo, useState } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
+import { Card, CardContent } from '@/components/ui/Card'
 import {
   SLA_TARGETS,
   generateSampleMeasurements,

@@ -1,21 +1,11 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Search, Eye, ArrowRightLeft, CheckCircle, Recycle } from 'lucide-react'
-import { useWasteList } from '@/hooks/useWasteList'
+import { useState, useEffect, useMemo, useCallback } from 'react'
+
 import { Material, WasteType } from '@/api/types'
+import { AddressDisplay } from '@/components/ui/AddressDisplay'
+import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Checkbox } from '@/components/ui/Checkbox'
-import { Input } from '@/components/ui/Input'
-import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { AddressDisplay } from '@/components/ui/AddressDisplay'
-import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/Select'
 import {
   Dialog,
   DialogContent,
@@ -24,6 +14,17 @@ import {
   DialogDescription,
   DialogFooter
 } from '@/components/ui/Dialog'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Input } from '@/components/ui/Input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/Select'
+import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
+import { useWasteList } from '@/hooks/useWasteList'
 
 const PAGE_SIZE = 10
 

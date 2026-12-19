@@ -1,5 +1,6 @@
-import { useState, useCallback } from 'react'
 import imageCompression from 'browser-image-compression'
+import { useState, useCallback } from 'react'
+
 import { uploadToIPFS } from '@/lib/ipfs'
 
 export const MAX_IMAGES = 5

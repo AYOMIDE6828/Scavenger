@@ -8,6 +8,7 @@ import {
   Legend,
   ResponsiveContainer
 } from 'recharts'
+
 import {
   DEFAULT_CHART_MARGIN,
   DEFAULT_GRID_PROPS,

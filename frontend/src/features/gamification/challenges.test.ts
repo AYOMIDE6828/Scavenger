@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { generateChallenges } from './challenges'
 import { UserStats } from './types'
 

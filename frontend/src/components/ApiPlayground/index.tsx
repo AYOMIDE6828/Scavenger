@@ -1,11 +1,13 @@
 import React, { useState, useCallback } from 'react'
 import { v4 as uuidv4 } from 'uuid'
-import { ApiRequest, ApiResponse, ExampleRequest, HistoryEntry } from './types'
-import { RequestBuilder } from './RequestBuilder'
-import { ResponseViewer } from './ResponseViewer'
-import { RequestHistory } from './RequestHistory'
-import { ExampleRequests } from './ExampleRequests'
+
 import { createApiClient, ApiError } from '@/api/httpClient'
+
+import { ExampleRequests } from './ExampleRequests'
+import { RequestBuilder } from './RequestBuilder'
+import { RequestHistory } from './RequestHistory'
+import { ResponseViewer } from './ResponseViewer'
+import { ApiRequest, ApiResponse, ExampleRequest, HistoryEntry } from './types'
 
 const DEFAULT_REQUEST: ApiRequest = {
   id: uuidv4(),

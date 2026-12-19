@@ -14,6 +14,7 @@
  *   consistent with the query definitions.
  */
 import type { QueryClient } from '@tanstack/react-query'
+
 import { cacheKeys } from './cacheKeys'
 
 export const invalidationPlan = {

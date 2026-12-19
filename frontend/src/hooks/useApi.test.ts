@@ -1,10 +1,10 @@
 // Feature: Backend/API Integration (#432)
 // Tests: useApi client construction, useContractQuery/Mutation wiring
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
 
@@ -27,6 +27,7 @@ vi.mock('@/lib/stellar', () => ({
 // ScavengerClient speaks Soroban RPC (not REST) so MSW cannot intercept its
 // requests.  Instead we use a shared mock factory defined in test-utils so
 // every test file that needs a ScavengerClient mock gets the same shape.
+import { ScavengerClient } from '@/api/client'
 import { createMockClient } from '@/test-utils/mockScavengerClient'
 
 const mockGetParticipant = vi.fn()
@@ -40,7 +41,6 @@ vi.mock('@/api/client', () => ({
     )
 }))
 
-import { ScavengerClient } from '@/api/client'
 import { useApi } from './useApi'
 import { useContractQuery, useContractMutation } from './useContractQuery'
 

@@ -3,12 +3,13 @@
  * Manage offline functionality and storage
  */
 
-import { useOnlineStatus } from '../hooks/useOnlineStatus'
+import { Trash2, RefreshCw, Database, Wifi } from 'lucide-react'
+
 import { useAsync } from '../hooks/useAsync'
+import { useOnlineStatus } from '../hooks/useOnlineStatus'
 import { useResource } from '../hooks/useResource'
 import { getDatabaseSize, clearAllData, getPendingMutations } from '../lib/offline/storage'
 import { syncManager } from '../lib/offline/syncManager'
-import { Trash2, RefreshCw, Database, Wifi } from 'lucide-react'
 
 export function OfflineSettings() {
   const isOnline = useOnlineStatus()

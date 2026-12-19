@@ -1,7 +1,9 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { WasteVerificationDashboardPage } from './WasteVerificationDashboardPage'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+
 import { WasteType } from '@/api/types'
+
+import { WasteVerificationDashboardPage } from './WasteVerificationDashboardPage'
 
 vi.mock('@/context/ContractContext', () => ({
   useContract: vi.fn(() => ({

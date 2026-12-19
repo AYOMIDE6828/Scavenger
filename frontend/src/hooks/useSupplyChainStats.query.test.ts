@@ -1,7 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useSupplyChainStats } from './useSupplyChainStats'
 
 /**
@@ -78,7 +79,7 @@ describe('useSupplyChainStats with TanStack Query (#1846)', () => {
   })
 
   it('reports a failed fetch through the query error state', async () => {
-    getSupplyChainStats.mockRejectedValue(new Error('rpc unavailable'))
+    getSupplyChainStats.mockRejectedValue(new Error('Rpc unavailable.'))
     const qc = newClient()
 
     const { result } = renderHook(() => useSupplyChainStats(), { wrapper: makeWrapper(qc) })

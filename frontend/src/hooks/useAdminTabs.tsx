@@ -1,4 +1,3 @@
-import { useState, type ReactNode } from 'react'
 import {
   Users,
   Package,
@@ -9,6 +8,7 @@ import {
   AlertTriangle,
   Heart
 } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 
 export type AdminTab =
   'overview' | 'users' | 'disputes' | 'wastes' | 'incentives' | 'health' | 'config' | 'audit'

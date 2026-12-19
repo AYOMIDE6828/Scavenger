@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react'
-import { useWallet } from '@/context/WalletContext'
-import { useContract } from '@/context/ContractContext'
+
 import { ScavengerClient } from '@/api/client'
 import { Material, Incentive, WasteType } from '@/api/types'
+import { useContract } from '@/context/ContractContext'
+import { useWallet } from '@/context/WalletContext'
 import { getNetworkPassphrase } from '@/lib/stellar'
 
 export interface RewardDistribution {

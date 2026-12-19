@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
+
 import { AuditLogTab } from './AuditLogTab'
-import { UsersTab } from './UsersTab'
 import { MOCK_USERS } from './mockData'
+import { UsersTab } from './UsersTab'
 
 it('shares actions with the audit tab in reverse order after the users tab unmounts', async () => {
   const user = userEvent.setup()

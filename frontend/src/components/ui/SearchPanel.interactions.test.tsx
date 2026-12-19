@@ -1,10 +1,12 @@
-import { useState } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+
 import { deleteFilterPreset, getFilterPresets } from '@/lib/searchStorage'
+
 import { DEFAULT_FILTERS, SearchPanel } from './SearchPanel'
 
-vi.mock('@/api/types', () => import('../../../../packages/types/src/index'))
+vi.mock('@/api/types', () => import('@scavngr/types'))
 
 function ControlledPanel() {
   const [filters, setFilters] = useState(DEFAULT_FILTERS)

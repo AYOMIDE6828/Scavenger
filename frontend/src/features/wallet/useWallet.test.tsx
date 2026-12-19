@@ -1,10 +1,12 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { StoreProvider } from '@/store'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { WalletProvider } from '@/context/WalletContext'
-import { useWallet } from './useWallet'
+import { StoreProvider } from '@/store'
+
 import * as service from './service'
+import { useWallet } from './useWallet'
 
 vi.mock('./service', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./service')>()

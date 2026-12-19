@@ -1,4 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
+import { WasteType, Role } from '@/api/types'
+import type { Waste, Participant, ParticipantStats } from '@/api/types'
+
 import {
   exportWasteToCSV,
   exportWasteToJSON,
@@ -9,8 +13,6 @@ import {
   PDFExporter,
   type AnalyticsMonthlyRow
 } from './exportImport'
-import { WasteType, Role } from '@/api/types'
-import type { Waste, Participant, ParticipantStats } from '@/api/types'
 
 // ── Fixtures ──────────────────────────────────────────────────────────────────
 

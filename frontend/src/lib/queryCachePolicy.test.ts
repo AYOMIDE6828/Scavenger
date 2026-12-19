@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { queryCachePolicy, DEFAULT_GC_TIME, DEFAULT_STALE_TIME } from './queryCachePolicy'
 
 describe('queryCachePolicy', () => {

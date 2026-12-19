@@ -53,6 +53,7 @@
  *   passphrase, ensuring the client is rebuilt if network settings change.
  */
 import { useMemo } from 'react'
+
 import { ScavengerClient } from '@/api/client'
 import { useContract } from '@/context/ContractContext'
 import { networkConfig } from '@/lib/stellar'

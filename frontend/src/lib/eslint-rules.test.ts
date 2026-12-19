@@ -17,7 +17,9 @@ const { RuleTester } = requireCjs('eslint') as {
   RuleTester: new (config: object) => RuleTesterInstance
 }
 
+// eslint-disable-next-line no-restricted-imports -- justified: CJS rule files live outside frontend/ and have no alias.
 const errorMessageFormat = requireCjs('../../../eslint-rules/error-message-format.js')
+// eslint-disable-next-line no-restricted-imports -- justified: CJS rule files live outside frontend/ and have no alias.
 const noOnlyTests = requireCjs('../../../eslint-rules/no-only-tests.js')
 
 const tester = new RuleTester({

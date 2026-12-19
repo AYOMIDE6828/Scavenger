@@ -1,11 +1,12 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, fireEvent } from '@testing-library/react'
 import React from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { SearchResultsPage } from '@/pages/SearchResultsPage'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import type { Waste } from '@/api/types'
 import { WasteType, Role } from '@/api/types'
+import { SearchResultsPage } from '@/pages/SearchResultsPage'
 
 // ─── Mocks ────────────────────────────────────────────────────────────────────
 

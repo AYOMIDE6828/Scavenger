@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
+
 import { ScavengerClient } from '@/api/client'
 import { ParticipantStats, Role, Waste } from '@/api/types'
-import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
+import { useWallet } from '@/context/WalletContext'
 import { useParticipant } from '@/hooks/useParticipant'
-import { networkConfig } from '@/lib/stellar'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { networkConfig } from '@/lib/stellar'
 
 export interface RewardsData {
   stats: ParticipantStats | null

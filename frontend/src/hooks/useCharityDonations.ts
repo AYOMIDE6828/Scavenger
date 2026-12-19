@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
+
 import { useDonateToCharity } from '@/hooks/useDonateToCharity'
+import { useRewards } from '@/hooks/useRewards'
 import {
   CharityStorage,
   CharityDonation,
@@ -7,7 +9,6 @@ import {
   Charity,
   generateDonationReceipt
 } from '@/lib/charityStorage'
-import { useRewards } from '@/hooks/useRewards'
 
 export interface DonateInput {
   charity: Charity

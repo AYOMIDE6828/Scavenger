@@ -1,4 +1,5 @@
 import React from 'react'
+
 import { AuthConfig } from './types'
 
 interface Props {

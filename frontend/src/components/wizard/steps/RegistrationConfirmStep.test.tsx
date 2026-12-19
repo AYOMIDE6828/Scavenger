@@ -1,8 +1,9 @@
 // Test suite for Registration Confirmation Step (#1221)
 // Validates final review and confirmation in wizard flow
 
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+
 import { Role } from '@/api/types'
 
 interface ConfirmationData {

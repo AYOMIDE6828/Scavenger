@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+
 import { useParticipantWastes } from '@/hooks/useParticipantWastes'
 import {
   calculateImpact,

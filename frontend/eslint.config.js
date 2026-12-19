@@ -54,7 +54,18 @@ const sharedRules = {
   'import/default': 'error',
   'import/namespace': 'error',
   'import/export': 'error',
-  'simple-import-sort/imports': 'error',
+  // Import ordering (#1936). Replaces simple-import-sort/imports, which made the
+  // same ordering decisions and would conflict with this rule on autofix.
+  'import/order': [
+    'error',
+    {
+      groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index']],
+      pathGroups: [{ pattern: '@/**', group: 'internal', position: 'before' }],
+      pathGroupsExcludedImportTypes: ['builtin'],
+      'newlines-between': 'ignore',
+      alphabetize: { order: 'asc', caseInsensitive: true }
+    }
+  ],
   'simple-import-sort/exports': 'error',
   'no-console': ['error', { allow: ['warn', 'error'] }],
   'no-debugger': 'error',
@@ -144,6 +155,10 @@ export default [
               ],
               message:
                 'Import feature modules through their index.ts only (see docs/adr/0009-feature-folder-layout.md).'
+            },
+            {
+              group: ['../../**'],
+              message: 'Use the `@/` path alias instead of deep relative imports (#1936).'
             }
           ]
         }

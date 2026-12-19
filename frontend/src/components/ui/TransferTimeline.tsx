@@ -1,7 +1,9 @@
 import { ArrowRight, Clock, CheckCircle2 } from 'lucide-react'
-import { cn } from '@/lib/utils'
+
 import { WasteTransfer } from '@/api/types'
 import { formatAddress, formatDate } from '@/lib/helpers'
+import { cn } from '@/lib/utils'
+
 import { EmptyState } from './EmptyState'
 
 export interface TransferTimelineProps {

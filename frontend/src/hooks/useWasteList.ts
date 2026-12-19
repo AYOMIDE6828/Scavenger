@@ -1,11 +1,12 @@
-import { useCallback, useMemo } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useWallet } from '@/context/WalletContext'
+import { useCallback, useMemo } from 'react'
+
 import { Material } from '@/api/types'
-import { useToast } from '@/hooks/useToast'
-import { cacheKeys } from '@/lib/queryClient'
-import { queryCachePolicy } from '@/lib/queryCachePolicy'
+import { useWallet } from '@/context/WalletContext'
 import { useScavengerClient } from '@/hooks/useScavengerClient'
+import { useToast } from '@/hooks/useToast'
+import { queryCachePolicy } from '@/lib/queryCachePolicy'
+import { cacheKeys } from '@/lib/queryClient'
 
 /**
  * Contract for `useWasteList`:

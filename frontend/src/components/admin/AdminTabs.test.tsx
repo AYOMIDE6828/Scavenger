@@ -1,13 +1,14 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { OverviewTab } from './OverviewTab'
-import { UsersTab } from './UsersTab'
-import { DisputesTab } from './DisputesTab'
-import { ConfigTab } from './ConfigTab'
-import { AuditLogTab } from './AuditLogTab'
-import { SystemHealthTab } from './SystemHealthTab'
-import { MOCK_USERS, MOCK_DISPUTES } from './mockData'
+import { describe, it, expect, vi } from 'vitest'
+
 import { addAuditEntry } from './auditLog'
+import { AuditLogTab } from './AuditLogTab'
+import { ConfigTab } from './ConfigTab'
+import { DisputesTab } from './DisputesTab'
+import { MOCK_USERS, MOCK_DISPUTES } from './mockData'
+import { OverviewTab } from './OverviewTab'
+import { SystemHealthTab } from './SystemHealthTab'
+import { UsersTab } from './UsersTab'
 
 vi.mock('@/hooks/useAdminDashboard', () => ({
   useAdminMetrics: () => ({

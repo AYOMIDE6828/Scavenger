@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+
 import { formatDate, formatCurrency, formatNumber, formatTokenAmount } from './format'
 import * as locale from './locale'
 

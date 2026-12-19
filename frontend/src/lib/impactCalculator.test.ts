@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import { calculateImpact, calculateEquivalents, buildShareText } from '@/lib/impactCalculator'
 

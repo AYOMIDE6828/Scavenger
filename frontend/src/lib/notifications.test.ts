@@ -2,8 +2,17 @@
 // Feature: frontend-enhancements, Property 21: Notification batching within window
 // Validates: Requirements 14.1, 15.5
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+
+import {
+  getBadgeLabel,
+  getBadgeCount,
+  getPanelNotifications,
+  getRelativeTimestamp,
+  getTypeIconName
+} from '@/components/ui/NotificationPanel'
+
 import { NotificationStore, type Notification, type NotificationType } from './notifications'
 
 // Firebase is not configured in tests, so NotificationStore uses its localStorage transport.
@@ -238,14 +247,6 @@ describe('Property 21: Notification batching within window', () => {
 // Feature: frontend-enhancements, Property 17: badge count = min(unread count, 99), displays "99+" for > 99
 // Validates: Requirements 13.2, 14.4
 // ---------------------------------------------------------------------------
-
-import {
-  getBadgeLabel,
-  getBadgeCount,
-  getPanelNotifications,
-  getRelativeTimestamp,
-  getTypeIconName
-} from '@/components/ui/NotificationPanel'
 
 describe('Property 17: Notification badge count accuracy', () => {
   it('badge count equals min(unread count, 99) and label is "99+" when count > 99', () => {

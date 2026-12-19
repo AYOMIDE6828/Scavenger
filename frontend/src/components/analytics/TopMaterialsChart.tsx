@@ -1,4 +1,5 @@
 import { Medal } from 'lucide-react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { TOP_MATERIALS, maxValue, percentOfMax, type MaterialVolume } from '@/lib/analytics'
 

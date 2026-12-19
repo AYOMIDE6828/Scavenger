@@ -4,9 +4,10 @@
  * Uses jest-axe to catch serious WCAG violations on the page's rendered markup
  * in the initial (wallet-disconnected) state.
  */
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
+import { describe, it, expect, vi } from 'vitest'
+
 import { LoginPage } from './LoginPage'
 
 expect.extend(toHaveNoViolations)

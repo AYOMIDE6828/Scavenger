@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { ApiRequest, Header, HttpMethod, QueryParam } from './types'
+
 import { AuthConfigPanel } from './AuthConfig'
+import { ApiRequest, Header, HttpMethod, QueryParam } from './types'
 
 interface Props {
   request: ApiRequest

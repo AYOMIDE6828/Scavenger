@@ -1,8 +1,8 @@
 // Feature: frontend-enhancements, Property 5: Waste timeline is chronologically ordered
 // Validates: Requirements 3.1
 
-import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect } from 'vitest'
 import { WasteType } from '@/api/types'
 import type { Waste } from '@/api/types'
 

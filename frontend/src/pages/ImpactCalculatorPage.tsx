@@ -1,9 +1,3 @@
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { useImpactCalculator } from '@/hooks/useImpactCalculator'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
 import {
   Leaf,
   Zap,
@@ -16,6 +10,13 @@ import {
   Share2,
   Check
 } from 'lucide-react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { useImpactCalculator } from '@/hooks/useImpactCalculator'
 
 // ── Impact metric card ────────────────────────────────────────────────────────
 

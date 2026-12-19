@@ -4,12 +4,12 @@
  */
 
 export * from './serviceWorker'
-export * from './storage'
-export * from './syncManager'
-export { initDB } from './storage'
 export {
+  checkServiceWorkerSupport,
   registerServiceWorker,
-  unregisterServiceWorker,
-  checkServiceWorkerSupport
+  unregisterServiceWorker
 } from './serviceWorker'
+export * from './storage'
+export { initDB } from './storage'
+export * from './syncManager'
 export { syncManager, type SyncResult } from './syncManager'

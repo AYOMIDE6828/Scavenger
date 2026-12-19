@@ -1,8 +1,10 @@
 // Feature: AdminDashboardPage
 // Validates: tab navigation, config validation, incentive filtering, audit log, waste lookup
 
-import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import React, { useState } from 'react'
+import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import type { Incentive } from '@/api/types'
 import { wasteTypeLabel } from '@/lib/helpers'
@@ -99,8 +101,6 @@ describe('AdminDashboardPage — config validation', () => {
 })
 
 // ── Tab navigation (component) ────────────────────────────────────────────────
-
-import React, { useState } from 'react'
 
 type Tab = 'overview' | 'wastes' | 'incentives' | 'config' | 'audit'
 const TABS: Tab[] = ['overview', 'wastes', 'incentives', 'config', 'audit']

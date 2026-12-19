@@ -1,6 +1,8 @@
-import { describe, it, expect } from 'vitest'
 import { WasteType as SharedWasteType } from '@scavngr/types'
+import { describe, it, expect } from 'vitest'
+
 import { WasteType as ApiWasteType } from '@/api/types'
+
 import { wasteTypeSchema, stellarAddressSchema } from './shared'
 
 const numericValues = (enumObj: Record<string, string | number>) =>

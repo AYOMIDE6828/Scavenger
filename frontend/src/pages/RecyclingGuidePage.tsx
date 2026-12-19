@@ -1,4 +1,3 @@
-import { useState, useMemo } from 'react'
 import {
   Search,
   BookOpen,
@@ -8,11 +7,13 @@ import {
   ChevronUp,
   Printer
 } from 'lucide-react'
-import { Input } from '@/components/ui/Input'
+import { useState, useMemo } from 'react'
+
+import { WasteType } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
 import { useAppTitle } from '@/hooks/useAppTitle'
-import { WasteType } from '@/api/types'
 import { wasteTypeLabel } from '@/lib/helpers'
 
 // ── Types ─────────────────────────────────────────────────────────────────────

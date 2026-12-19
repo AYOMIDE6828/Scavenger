@@ -1,9 +1,10 @@
+import { Bell, CheckCircle, Coins, Info, X, Settings } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, CheckCircle, Coins, Info, X, Settings } from 'lucide-react'
+
 import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/utils'
 import type { Notification, NotificationType } from '@/lib/notifications'
+import { cn } from '@/lib/utils'
 
 // ---------------------------------------------------------------------------
 // Helpers (pure — also used by property tests)

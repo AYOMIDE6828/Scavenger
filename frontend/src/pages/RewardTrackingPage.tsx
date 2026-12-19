@@ -1,15 +1,16 @@
-import { useState, useMemo } from 'react'
 import { TrendingUp, Award, Calendar, Download, Filter, Zap, Target } from 'lucide-react'
-import { useRewards } from '@/hooks/useRewards'
-import { useWallet } from '@/context/WalletContext'
-import { formatDate, wasteTypeLabel } from '@/lib/helpers'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { StatCard } from '@/components/ui/StatCard'
+import { useState, useMemo } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
+import { StatCard } from '@/components/ui/StatCard'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
+import { useRewards } from '@/hooks/useRewards'
+import { formatDate, wasteTypeLabel } from '@/lib/helpers'
 
 export function RewardTrackingPage() {
   useAppTitle('Reward Tracking')

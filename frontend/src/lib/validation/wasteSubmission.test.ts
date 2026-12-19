@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest'
 import { WasteType } from '@scavngr/types'
+import { describe, it, expect } from 'vitest'
+
 import {
   wasteSubmissionSchema,
   wasteTypeFieldSchema,

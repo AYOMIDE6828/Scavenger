@@ -2,6 +2,7 @@
  * Tests for the deterministic test-data factories (#1906).
  */
 import { describe, it, expect } from 'vitest'
+
 import {
   buildUser,
   buildAdminUser,

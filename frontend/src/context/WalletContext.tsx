@@ -8,5 +8,5 @@
  * import from '@/features/wallet'.
  */
 export { WalletProvider } from '@/features/wallet/components/WalletProvider'
-export { useWallet } from '@/features/wallet/hooks/useWallet'
 export type { WalletContextType } from '@/features/wallet/hooks/useWallet'
+export { useWallet } from '@/features/wallet/hooks/useWallet'

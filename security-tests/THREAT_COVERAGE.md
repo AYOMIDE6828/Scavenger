@@ -18,17 +18,17 @@ fail with connection errors rather than asserting on behaviour.
 
 ## Coverage map
 
-| Threat category | Test file | Describe blocks |
-| --- | --- | --- |
-| Broken access control (RBAC, paused state, deactivated and deregistered actors, role escalation) | `access-control.test.ts` | RBAC Matrix (Recycler, Collector, Manufacturer), Valid/Invalid Transfer Paths, Admin-Only, Contract Paused, Deactivated Incentive/Waste, Deregistered Participant, Role Escalation |
-| Authorization bypass | `authorization-bypass.test.ts` | Non-Admin on Admin endpoints, Role Confusion, Deregistered Participant, Waste Ownership, Private Data, Role Escalation, Deactivated Waste, Token Manipulation |
-| Broken authentication | `broken-authentication.test.ts` | Missing auth, invalid tokens, expired tokens, wallet-based bypass, session security |
-| IDOR / object-level authorization | `idor.test.ts` | Waste, participant and incentive ownership; endpoint enumeration |
-| Injection (SQL/ORM, XSS, command, path traversal, header) and input validation | `injection-input-validation.test.ts` | SQL/ORM, XSS, command injection, malformed JSON and type confusion, oversized and boundary inputs, path traversal, header injection |
-| CSRF, rate limiting, API security, general input validation | `security.test.ts` | CSRF Protection, Authentication/Authorization, Rate Limiting, API Security, Input Validation |
-| Integer overflow and boundary arithmetic | `integer-overflow.test.ts` | Weight, reward points, budget, waste ID wraparound, coordinate extremes, batch weight summing |
-| Reentrancy and race conditions | `reentrancy.test.ts` | Concurrent transfers, verify/transfer race, batch atomicity, incentive distribution, concurrent registrations |
-| Timestamp manipulation | `timestamp-manipulation.test.ts` | Future-dated submissions, backdated transfers, expiration bypass, reward timing, transaction replay |
+| Threat category                                                                                  | Test file                            | Describe blocks                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Broken access control (RBAC, paused state, deactivated and deregistered actors, role escalation) | `access-control.test.ts`             | RBAC Matrix (Recycler, Collector, Manufacturer), Valid/Invalid Transfer Paths, Admin-Only, Contract Paused, Deactivated Incentive/Waste, Deregistered Participant, Role Escalation |
+| Authorization bypass                                                                             | `authorization-bypass.test.ts`       | Non-Admin on Admin endpoints, Role Confusion, Deregistered Participant, Waste Ownership, Private Data, Role Escalation, Deactivated Waste, Token Manipulation                      |
+| Broken authentication                                                                            | `broken-authentication.test.ts`      | Missing auth, invalid tokens, expired tokens, wallet-based bypass, session security                                                                                                |
+| IDOR / object-level authorization                                                                | `idor.test.ts`                       | Waste, participant and incentive ownership; endpoint enumeration                                                                                                                   |
+| Injection (SQL/ORM, XSS, command, path traversal, header) and input validation                   | `injection-input-validation.test.ts` | SQL/ORM, XSS, command injection, malformed JSON and type confusion, oversized and boundary inputs, path traversal, header injection                                                |
+| CSRF, rate limiting, API security, general input validation                                      | `security.test.ts`                   | CSRF Protection, Authentication/Authorization, Rate Limiting, API Security, Input Validation                                                                                       |
+| Integer overflow and boundary arithmetic                                                         | `integer-overflow.test.ts`           | Weight, reward points, budget, waste ID wraparound, coordinate extremes, batch weight summing                                                                                      |
+| Reentrancy and race conditions                                                                   | `reentrancy.test.ts`                 | Concurrent transfers, verify/transfer race, batch atomicity, incentive distribution, concurrent registrations                                                                      |
+| Timestamp manipulation                                                                           | `timestamp-manipulation.test.ts`     | Future-dated submissions, backdated transfers, expiration bypass, reward timing, transaction replay                                                                                |
 
 ## Deliberate de-duplication
 

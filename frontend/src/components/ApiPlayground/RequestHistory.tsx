@@ -1,4 +1,5 @@
 import React from 'react'
+
 import { HistoryEntry, HttpMethod } from './types'
 
 interface Props {

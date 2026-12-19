@@ -1,4 +1,5 @@
 import { memo } from 'react'
+
 import { TierBadge } from './TierBadge'
 
 interface LeaderboardRowProps {

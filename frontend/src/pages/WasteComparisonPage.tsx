@@ -1,20 +1,21 @@
-import { useState, useEffect } from 'react'
 import { GitCompare, X, History, Trash2 } from 'lucide-react'
+import { useState, useEffect } from 'react'
+
+import { Waste } from '@/api/types'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { WasteComparison } from '@/components/ui/WasteComparison'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useWastes } from '@/hooks/useWastes'
-import { Waste } from '@/api/types'
-import { WasteComparison } from '@/components/ui/WasteComparison'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
-import { wasteTypeLabel } from '@/lib/helpers'
 import {
   getComparisonHistory,
   saveComparison,
   deleteComparison,
   type ComparisonSnapshot
 } from '@/lib/comparisonHistory'
+import { wasteTypeLabel } from '@/lib/helpers'
 
 const MAX_COMPARE = 4
 

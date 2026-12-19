@@ -1,8 +1,9 @@
 // Tests for locale key consistency (#1843).
 // Flags keys missing from a locale and keys used in source but absent from en.json.
-import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+
+import { describe, it, expect } from 'vitest'
 
 const LOCALES = ['en', 'es', 'fr', 'ar', 'zh'] as const
 

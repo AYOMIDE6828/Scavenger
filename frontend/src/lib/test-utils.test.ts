@@ -19,7 +19,7 @@ import {
   TestDataFactory,
   type MockParticipant,
   type MockWaste
-} from '../../e2e/test-utils'
+} from '@e2e/test-utils'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -195,44 +195,44 @@ describe('TestDataFactory.generateIncentiveData', () => {
 
 describe('Backwards-compat shim: fixtures/seed.ts', () => {
   it('re-exports TEST_WALLET_ADDRESS from test-utils', async () => {
-    const seed = await import('../../e2e/fixtures/seed')
+    const seed = await import('@e2e/fixtures/seed')
     expect(seed.TEST_WALLET_ADDRESS).toBe(TEST_WALLET_ADDRESS)
   })
 
   it('re-exports TEST_CONTRACT_ID from test-utils', async () => {
-    const seed = await import('../../e2e/fixtures/seed')
+    const seed = await import('@e2e/fixtures/seed')
     expect(seed.TEST_CONTRACT_ID).toBe(TEST_CONTRACT_ID)
   })
 
   it('re-exports seedWalletConnection as a function', async () => {
-    const seed = await import('../../e2e/fixtures/seed')
+    const seed = await import('@e2e/fixtures/seed')
     expect(typeof seed.seedWalletConnection).toBe('function')
   })
 
   it('re-exports seedApiRoutes as a function', async () => {
-    const seed = await import('../../e2e/fixtures/seed')
+    const seed = await import('@e2e/fixtures/seed')
     expect(typeof seed.seedApiRoutes).toBe('function')
   })
 })
 
 describe('Backwards-compat shim: helpers/test-helpers.ts', () => {
   it('re-exports TestHelpers class', async () => {
-    const helpers = await import('../../e2e/helpers/test-helpers')
+    const helpers = await import('@e2e/helpers/test-helpers')
     expect(typeof helpers.TestHelpers).toBe('function')
   })
 
   it('re-exports TestDataFactory', async () => {
-    const helpers = await import('../../e2e/helpers/test-helpers')
+    const helpers = await import('@e2e/helpers/test-helpers')
     expect(typeof helpers.TestDataFactory).toBe('object')
   })
 
   it('re-exports PerformanceHelpers class', async () => {
-    const helpers = await import('../../e2e/helpers/test-helpers')
+    const helpers = await import('@e2e/helpers/test-helpers')
     expect(typeof helpers.PerformanceHelpers).toBe('function')
   })
 
   it('re-exports VisualRegressionHelpers class', async () => {
-    const helpers = await import('../../e2e/helpers/test-helpers')
+    const helpers = await import('@e2e/helpers/test-helpers')
     expect(typeof helpers.VisualRegressionHelpers).toBe('function')
   })
 })

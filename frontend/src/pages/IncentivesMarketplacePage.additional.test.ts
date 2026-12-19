@@ -1,8 +1,8 @@
 // Feature: frontend-enhancements, Property: Incentive marketplace page functionality
 // Validates: localStorage handling, comparison selection, incentive display
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 

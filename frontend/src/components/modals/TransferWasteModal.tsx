@@ -1,4 +1,10 @@
+import { ArrowRightLeft, AlertCircle } from 'lucide-react'
 import { useState } from 'react'
+
+import { ScavengerClient } from '@/api/client'
+import { Waste, Role } from '@/api/types'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import {
   Dialog,
   DialogContent,
@@ -7,20 +13,15 @@ import {
   DialogDescription,
   DialogFooter
 } from '@/components/ui/Dialog'
-import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
-import { Badge } from '@/components/ui/Badge'
 import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
-import { Waste, Role } from '@/api/types'
-import { wasteTypeLabel, formatAddress } from '@/lib/helpers'
+import { useContract } from '@/context/ContractContext'
 import { useWallet } from '@/context/WalletContext'
 import { useParticipant } from '@/hooks/useParticipant'
-import { useContract } from '@/context/ContractContext'
+import { wasteTypeLabel, formatAddress } from '@/lib/helpers'
 import { networkConfig } from '@/lib/stellar'
-import { ScavengerClient } from '@/api/client'
 import { cn } from '@/lib/utils'
 import { isValidStellarAddress } from '@/lib/validation/stellarAddress'
-import { ArrowRightLeft, AlertCircle } from 'lucide-react'
 
 // ── Transfer rule validation ──────────────────────────────────────────────────
 // Valid routes (from contract): Recycler→Collector, Recycler→Manufacturer, Collector→Manufacturer

@@ -1,4 +1,5 @@
 import { memo } from 'react'
+
 import { Badge } from '@/components/ui/Badge'
 
 export type Tier = 'free' | 'basic' | 'pro' | 'enterprise'

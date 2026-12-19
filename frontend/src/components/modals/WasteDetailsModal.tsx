@@ -1,3 +1,9 @@
+import { CheckCircle2, Clock, XCircle, ArrowRightLeft, BadgeCheck } from 'lucide-react'
+
+import { Waste, Role } from '@/api/types'
+import { AddressDisplay } from '@/components/ui/AddressDisplay'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
 import {
   Dialog,
   DialogContent,
@@ -5,17 +11,12 @@ import {
   DialogTitle,
   DialogDescription
 } from '@/components/ui/Dialog'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { AddressDisplay } from '@/components/ui/AddressDisplay'
 import { TransferTimeline } from '@/components/ui/TransferTimeline'
-import { Waste, Role } from '@/api/types'
-import { wasteTypeLabel, formatDate } from '@/lib/helpers'
-import { useTransferHistory } from '@/hooks/useTransferHistory'
-import { useParticipant } from '@/hooks/useParticipant'
 import { useWallet } from '@/context/WalletContext'
+import { useParticipant } from '@/hooks/useParticipant'
+import { useTransferHistory } from '@/hooks/useTransferHistory'
+import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 import { cn } from '@/lib/utils'
-import { CheckCircle2, Clock, XCircle, ArrowRightLeft, BadgeCheck } from 'lucide-react'
 
 // ── Status helpers ────────────────────────────────────────────────────────────
 

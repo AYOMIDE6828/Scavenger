@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf'
+
 import { triggerDownload } from './exportImport'
 
 export interface Charity {

@@ -1,8 +1,9 @@
 // Feature: frontend-enhancements, Property 12: Search results URL round-trip
 // Validates: Requirements 9.5
 
-import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import { filtersToSearchParams, searchParamsToFilters } from '@/lib/searchStorage'
 import type { SearchFilters } from '@/lib/searchStorage'

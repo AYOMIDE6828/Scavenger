@@ -1,11 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+
 import { ScavengerClient } from '@/api/client'
 import { WasteType } from '@/api/types'
 import { useContract } from '@/context/ContractContext'
-import { networkConfig } from '@/lib/stellar'
 import { useToast } from '@/hooks/useToast'
-import { invalidateKeys, invalidationPlan } from '@/lib/cacheInvalidation'
 import { useTransactionStatus } from '@/hooks/useTransactionStatus'
+import { invalidateKeys, invalidationPlan } from '@/lib/cacheInvalidation'
+import { networkConfig } from '@/lib/stellar'
 
 export interface RecycleWasteParams {
   recycler: string

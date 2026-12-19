@@ -1,8 +1,10 @@
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { WasteMapFilters } from './WasteMapFilters'
+import { describe, it, expect, vi } from 'vitest'
+
 import { WasteType } from '@/api/types'
 import type { MapFilters } from '@/hooks/useMapData'
+
+import { WasteMapFilters } from './WasteMapFilters'
 
 describe('WasteMapFilters', () => {
   const defaultFilters: MapFilters = { showParticipants: true }

@@ -1,13 +1,14 @@
-import { useMemo } from 'react'
 import { Download, TrendingUp, BarChart3, PieChart as PieChartIcon } from 'lucide-react'
-import { useParticipantWastes } from '@/hooks/useParticipantWastes'
-import { useSupplyChainStats } from '@/hooks/useSupplyChainStats'
-import { useWallet } from '@/context/WalletContext'
-import { wasteTypeLabel } from '@/lib/helpers'
+import { useMemo } from 'react'
+
+import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { StatCard } from '@/components/ui/StatCard'
-import { Button } from '@/components/ui/Button'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
+import { useParticipantWastes } from '@/hooks/useParticipantWastes'
+import { useSupplyChainStats } from '@/hooks/useSupplyChainStats'
+import { wasteTypeLabel } from '@/lib/helpers'
 
 export function WasteStatisticsPage() {
   useAppTitle('Waste Statistics')

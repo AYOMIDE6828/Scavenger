@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+
 import { initWebVitals, sendMetricsToAnalytics } from '@/lib/webVitals'
 
 /**

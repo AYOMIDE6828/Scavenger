@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import * as walletService from './service'
 import * as freighterApi from '@stellar/freighter-api'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+
+import * as walletService from './service'
 
 vi.mock('@stellar/freighter-api', () => ({
   isConnected: vi.fn(),
@@ -260,7 +261,7 @@ describe('getNetworkMismatchMessage', () => {
   })
 
   it('does not block when Freighter cannot report its network', async () => {
-    vi.mocked(freighterApi.getNetworkDetails).mockRejectedValue(new Error('locked'))
+    vi.mocked(freighterApi.getNetworkDetails).mockRejectedValue(new Error('Locked.'))
     expect(await walletService.getNetworkMismatchMessage(APP_PASSPHRASE)).toBeUndefined()
   })
 })

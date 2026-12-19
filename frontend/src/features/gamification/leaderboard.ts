@@ -1,5 +1,5 @@
-import { UserStats, LeaderboardEntry } from './types'
 import { computeXP, computeLevel } from './levels'
+import { UserStats, LeaderboardEntry } from './types'
 
 export function buildLeaderboard(
   entries: { address: string; stats: UserStats }[],

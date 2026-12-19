@@ -1,9 +1,11 @@
-import { describe, it, expect } from 'vitest'
-import { Profiler, useState, type ProfilerOnRenderCallback } from 'react'
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { QuickStatsCard } from './QuickStatsCard'
+import { Profiler, useState, type ProfilerOnRenderCallback } from 'react'
+import { describe, it, expect } from 'vitest'
+
 import { TOP_MATERIALS } from '@/lib/analytics'
+
+import { QuickStatsCard } from './QuickStatsCard'
 
 // Issue #1840: record render counts for analytics components so memo/useMemo
 // changes can be measured before and after. Baseline (no memoization):

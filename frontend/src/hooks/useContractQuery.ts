@@ -29,11 +29,13 @@ import {
   type UseMutationOptions,
   type QueryKey
 } from '@tanstack/react-query'
-import { useApi } from './useApi'
+
 import { ScavengerClient } from '@/api/client'
 import { ContractError } from '@/api/types'
-import { cacheKeys } from '@/lib/queryKeys'
 import { queryCachePolicy } from '@/lib/queryClient'
+import { cacheKeys } from '@/lib/queryKeys'
+
+import { useApi } from './useApi'
 
 // ── Query ─────────────────────────────────────────────────────────────────────
 

@@ -1,7 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockScavengerClient'
 import { useActiveIncentives } from './useActiveIncentives'
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
@@ -25,9 +28,6 @@ vi.mock('@/lib/cacheKeys', () => ({
     activeIncentives: () => ['activeIncentives']
   }
 }))
-
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
 
 const mockGetActiveIncentives = vi.fn()
 
@@ -94,7 +94,7 @@ describe('useActiveIncentives', () => {
   })
 
   it('should handle errors gracefully', async () => {
-    const error = new Error('Failed to fetch incentives')
+    const error = new Error('Failed to fetch incentives.')
     mockGetActiveIncentives.mockRejectedValue(error)
 
     const { result } = renderHook(() => useActiveIncentives(), { wrapper: makeWrapper() })

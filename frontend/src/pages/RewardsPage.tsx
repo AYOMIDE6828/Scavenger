@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Coins,
   Recycle,
@@ -9,17 +8,12 @@ import {
   Send,
   TrendingUp
 } from 'lucide-react'
-import { useRewards } from '@/hooks/useRewards'
-import { useWallet } from '@/context/WalletContext'
-import { useDonateToCharity } from '@/hooks/useDonateToCharity'
+import { useState } from 'react'
+
 import { Role, WasteType } from '@/api/types'
-import { wasteTypeLabel, formatDate } from '@/lib/helpers'
-import { StatCard } from '@/components/ui/StatCard'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
 import {
   Dialog,
   DialogContent,
@@ -27,7 +21,14 @@ import {
   DialogTitle,
   DialogFooter
 } from '@/components/ui/Dialog'
+import { Input } from '@/components/ui/Input'
+import { StatCard } from '@/components/ui/StatCard'
+import { TransactionConfirmDialog } from '@/components/ui/TransactionConfirmDialog'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
+import { useDonateToCharity } from '@/hooks/useDonateToCharity'
+import { useRewards } from '@/hooks/useRewards'
+import { wasteTypeLabel, formatDate } from '@/lib/helpers'
 
 // ── Reward tiers ──────────────────────────────────────────────────────────────
 

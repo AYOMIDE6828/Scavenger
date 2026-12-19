@@ -1,9 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react'
 import {
   ThemeProvider as NextThemesProvider,
   useTheme as useNextTheme,
   type ThemeProviderProps
 } from 'next-themes'
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react'
 
 export type ThemeName = 'light' | 'dark' | 'high-contrast' | 'system'
 export type ResolvedTheme = 'light' | 'dark' | 'high-contrast'
@@ -144,7 +144,7 @@ export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext)
 
   if (!context) {
-    throw new Error('useTheme must be used within ThemeProvider.')
+    throw new Error('UseTheme must be used within ThemeProvider.')
   }
 
   return context

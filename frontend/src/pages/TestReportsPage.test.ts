@@ -1,8 +1,8 @@
 // Feature: frontend-enhancements, Property: Test report data integrity
 // Validates: Test report page filtering, calculation, and state management
 
-import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
+import { describe, it, expect } from 'vitest'
 
 // ─── Arbitraries ─────────────────────────────────────────────────────────────
 

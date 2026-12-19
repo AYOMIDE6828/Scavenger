@@ -1,5 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
+import { createMockClient } from '@/test-utils/mockScavengerClient'
 import { useManufacturerDashboard } from './useManufacturerDashboard'
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
@@ -22,9 +25,6 @@ vi.mock('@/context/ContractContext', () => ({
 vi.mock('@/lib/stellar', () => ({
   getNetworkPassphrase: () => 'Test SDF Network ; September 2015'
 }))
-
-// ── Centralised ScavengerClient mock (#1546) ──────────────────────────────────
-import { createMockClient } from '@/test-utils/mockScavengerClient'
 
 const mockGetActiveMfrIncentive = vi.fn()
 const mockGetIncentives = vi.fn()

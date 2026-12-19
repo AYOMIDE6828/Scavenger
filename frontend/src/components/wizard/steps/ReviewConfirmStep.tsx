@@ -1,4 +1,5 @@
-import { Card } from '../../ui/Card'
+import { Card } from '@/components/ui/Card'
+
 import { ReviewConfirmStepProps } from '../types'
 
 export function ReviewConfirmStep({ formData }: ReviewConfirmStepProps) {

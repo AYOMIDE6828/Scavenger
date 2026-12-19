@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   CheckCircle2,
   XCircle,
@@ -10,18 +10,19 @@ import {
   ZoomOut,
   History
 } from 'lucide-react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useState, useCallback } from 'react'
+
 import { ScavengerClient } from '@/api/client'
-import { useContract } from '@/context/ContractContext'
-import { useWallet } from '@/context/WalletContext'
-import { networkConfig } from '@/lib/stellar'
-import { wasteTypeLabel, formatDate, formatAddress } from '@/lib/helpers'
+import type { Material } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { useContract } from '@/context/ContractContext'
+import { useWallet } from '@/context/WalletContext'
 import { useAppTitle } from '@/hooks/useAppTitle'
-import type { Material } from '@/api/types'
 import { cacheKeys } from '@/lib/cacheKeys'
+import { wasteTypeLabel, formatDate, formatAddress } from '@/lib/helpers'
+import { networkConfig } from '@/lib/stellar'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

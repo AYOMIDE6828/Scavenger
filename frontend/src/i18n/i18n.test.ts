@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+
 import i18n from './config'
 import { RTL_LANGUAGES, getDirection } from './config'
 

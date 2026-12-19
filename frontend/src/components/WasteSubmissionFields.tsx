@@ -5,14 +5,16 @@ import {
   type UseFormSetValue,
   type UseFormWatch
 } from 'react-hook-form'
+
 import '@/api/types'
-import { type WeightUnit, type WasteFormValues } from '@/lib/validation/wasteSubmission'
 import { useAuth } from '@/contexts/AuthContext'
 import { useNetwork } from '@/contexts/NetworkContext'
 import { useTheme } from '@/contexts/ThemeContext'
+import { type WeightUnit, type WasteFormValues } from '@/lib/validation/wasteSubmission'
+
+import { WasteLocationFields } from './WasteLocationFields'
 import { WasteMaterialSelector, WASTE_TYPE_OPTIONS } from './WasteMaterialSelector'
 import { WasteWeightField } from './WasteWeightField'
-import { WasteLocationFields } from './WasteLocationFields'
 
 export { WASTE_TYPE_OPTIONS }
 export type { WasteFormValues }

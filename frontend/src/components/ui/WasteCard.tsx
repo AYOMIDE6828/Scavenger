@@ -1,5 +1,3 @@
-import * as React from 'react'
-import { memo } from 'react'
 import {
   Newspaper,
   Recycle,
@@ -10,12 +8,15 @@ import {
   Clock,
   XCircle
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { memo } from 'react'
+import * as React from 'react'
+
 import { Waste, WasteType } from '@/api/types'
-import { wasteTypeLabel } from '@/lib/helpers'
-import { Badge } from '@/components/ui/Badge'
 import { AddressDisplay } from '@/components/ui/AddressDisplay'
+import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/Card'
+import { wasteTypeLabel } from '@/lib/helpers'
+import { cn } from '@/lib/utils'
 
 // ── Waste type icon map ──────────────────────────────────────────────────────
 

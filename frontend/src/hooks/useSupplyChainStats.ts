@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+
 import { ScavengerClient } from '@/api/client'
 import { config } from '@/config'
 import { networkConfig } from '@/lib/stellar'

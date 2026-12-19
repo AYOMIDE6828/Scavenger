@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Select } from './Select'
+
 import { getDirection } from '@/i18n/config'
+
+import { Select } from './Select'
 
 const languages = [
   { value: 'en', label: 'English' },

@@ -1,11 +1,8 @@
+import { Play } from 'lucide-react'
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Joyride, { CallBackProps, STATUS, EVENTS } from 'react-joyride'
-import { useOnboarding } from '@/hooks/useOnboarding'
-import { getOnboardingSteps, getOnboardingStyles } from '@/lib/onboardingSteps'
-import { UserRole } from '@/hooks/useOnboarding'
-import { useAuth } from '@/contexts/AuthContext'
-import { useTheme } from '@/contexts/ThemeContext'
+
 import { Button } from '@/components/ui/Button'
 import { Checkbox } from '@/components/ui/Checkbox'
 import {
@@ -15,8 +12,12 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/Dialog'
+import { useAuth } from '@/contexts/AuthContext'
+import { useTheme } from '@/contexts/ThemeContext'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
-import { Play } from 'lucide-react'
+import { UserRole } from '@/hooks/useOnboarding'
+import { useOnboarding } from '@/hooks/useOnboarding'
+import { getOnboardingSteps, getOnboardingStyles } from '@/lib/onboardingSteps'
 
 interface OnboardingTutorialProps {
   /**

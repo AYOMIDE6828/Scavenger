@@ -1,20 +1,21 @@
-import { useState } from 'react'
 import { Copy, Check, LogOut, Sun, Moon, Monitor } from 'lucide-react'
-import { useWallet } from '@/context/WalletContext'
-import { useContract } from '@/context/ContractContext'
+import { useState } from 'react'
+
+import { Button } from '@/components/ui/Button'
+import { LanguageSelector } from '@/components/ui/LanguageSelector'
+import { Switch } from '@/components/ui/Switch'
 import { useAuth } from '@/context/AuthContext'
+import { useContract } from '@/context/ContractContext'
 import { useTheme } from '@/context/ThemeProvider'
+import { useWallet } from '@/context/WalletContext'
+import { useOnboarding } from '@/hooks/useOnboarding'
 import {
   NotificationStore,
   type NotificationPreferences,
   type NotificationType
 } from '@/lib/notifications'
 import { NETWORK_CONFIGS } from '@/lib/stellar'
-import { Button } from '@/components/ui/Button'
-import { Switch } from '@/components/ui/Switch'
-import { LanguageSelector } from '@/components/ui/LanguageSelector'
 import { cn } from '@/lib/utils'
-import { useOnboarding } from '@/hooks/useOnboarding'
 
 // ── Section wrapper ───────────────────────────────────────────────────────────
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { WasteType } from '@/api/types'
 import { Button } from './Button'
 import { WasteCard } from './WasteCard'
-import { WasteType } from '@/api/types'
 
 const meta: Meta<typeof WasteCard> = {
   title: 'Design System/WasteCard',

@@ -1,5 +1,3 @@
-import type { PropsWithChildren } from 'react'
-import { NavLink } from 'react-router-dom'
 import {
   Home,
   Package,
@@ -27,16 +25,19 @@ import {
   Bell,
   Upload
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { useWallet } from '@/context/WalletContext'
-import { useAuth } from '@/context/AuthContext'
-import { Button } from '@/components/ui/Button'
-import { NotificationBell } from '@/components/ui/NotificationBell'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { SearchBar } from '@/components/ui/SearchBar'
+import type { PropsWithChildren } from 'react'
+import { NavLink } from 'react-router-dom'
+
 import { OfflineStatus } from '@/components/OfflineStatus'
 import { OnboardingTutorial, useOnboardingTutorial } from '@/components/OnboardingTutorial'
+import { Button } from '@/components/ui/Button'
+import { NotificationBell } from '@/components/ui/NotificationBell'
+import { SearchBar } from '@/components/ui/SearchBar'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { useAuth } from '@/context/AuthContext'
+import { useWallet } from '@/context/WalletContext'
 import { UserRole } from '@/hooks/useOnboarding'
+import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
   {

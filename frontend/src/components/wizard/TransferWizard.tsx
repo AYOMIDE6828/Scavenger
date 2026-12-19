@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Card } from '../ui/Card'
-import { Button } from '../ui/Button'
-import { WasteSelectionStep } from './steps/WasteSelectionStep'
-import { RecipientSelectionStep } from './steps/RecipientSelectionStep'
-import { TransferDetailsStep } from './steps/TransferDetailsStep'
-import { ReviewConfirmStep } from './steps/ReviewConfirmStep'
+
 import { ProgressIndicator } from './ProgressIndicator'
+import { Button } from '../ui/Button'
+import { Card } from '../ui/Card'
+import { RecipientSelectionStep } from './steps/RecipientSelectionStep'
+import { ReviewConfirmStep } from './steps/ReviewConfirmStep'
+import { TransferDetailsStep } from './steps/TransferDetailsStep'
+import { WasteSelectionStep } from './steps/WasteSelectionStep'
 
 interface TransferFormData {
   wasteIds: string[]

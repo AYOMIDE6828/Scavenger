@@ -1,4 +1,3 @@
-import { useState, useEffect, useCallback } from 'react'
 import {
   collection,
   addDoc,
@@ -12,6 +11,8 @@ import {
   Timestamp,
   getDocs
 } from 'firebase/firestore'
+import { useState, useEffect, useCallback } from 'react'
+
 import { db } from '@/lib/firebase'
 
 export type MessageFolder = 'inbox' | 'sent' | 'archived'

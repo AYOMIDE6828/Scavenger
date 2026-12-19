@@ -1,5 +1,7 @@
-import * as React from 'react'
 import { Loader2, AlertTriangle } from 'lucide-react'
+import * as React from 'react'
+
+import { Button } from '@/components/ui/Button'
 import {
   Dialog,
   DialogContent,
@@ -8,7 +10,6 @@ import {
   DialogDescription,
   DialogFooter
 } from '@/components/ui/Dialog'
-import { Button } from '@/components/ui/Button'
 
 export interface TxParam {
   label: string

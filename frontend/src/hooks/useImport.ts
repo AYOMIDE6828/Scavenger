@@ -19,6 +19,7 @@
  * callers keep working without modification.
  */
 import { useCallback } from 'react'
+
 import { useAsync, type AsyncState } from './useAsync'
 
 // ── Types ─────────────────────────────────────────────────────────────────
@@ -75,7 +76,7 @@ export function useImport<T = unknown>() {
           .filter((line) => line.length > 0)
 
         if (rows.length === 0) {
-          throw new Error('CSV file is empty')
+          throw new Error('CSV file is empty.')
         }
 
         const headers = rows[0].split(',').map((h) => h.trim())

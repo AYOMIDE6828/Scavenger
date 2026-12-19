@@ -5,8 +5,9 @@
  * suppression, unmount safety, and the reset() helper.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useAsync } from './useAsync'
 
 describe('useAsync', () => {
@@ -75,7 +76,7 @@ describe('useAsync', () => {
   it('transitions to error state on rejected promise', async () => {
     const { result } = renderHook(() =>
       useAsync(async () => {
-        throw new Error('fetch failed')
+        throw new Error('Fetch failed.')
       })
     )
 
@@ -108,7 +109,7 @@ describe('useAsync', () => {
   it('run() resolves to undefined when the promise rejects', async () => {
     const { result } = renderHook(() =>
       useAsync(async () => {
-        throw new Error('oops')
+        throw new Error('Oops.')
       })
     )
     let returnVal: unknown = 'sentinel'
@@ -137,7 +138,7 @@ describe('useAsync', () => {
   it('reset() restores idle state after error', async () => {
     const { result } = renderHook(() =>
       useAsync(async () => {
-        throw new Error('err')
+        throw new Error('Err.')
       })
     )
     await act(async () => {
@@ -228,7 +229,7 @@ describe('useAsync', () => {
     })
     expect(result.current.status).toBe('error')
 
-    let _loadingObserved = false
+    const _loadingObserved = false
     act(() => {
       void result.current.run().then(() => {
         // After run starts the error should be cleared in loading state

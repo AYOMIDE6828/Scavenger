@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import { evaluateBadges, newlyEarnedBadges } from './badges'
 import { UserStats } from './types'
 

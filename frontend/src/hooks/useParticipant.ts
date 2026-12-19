@@ -1,9 +1,10 @@
 import '@tanstack/react-query'
 import { Participant } from '@/api/types'
-import { useWallet } from '@/context/WalletContext'
 import { useContract } from '@/context/ContractContext'
+import { useWallet } from '@/context/WalletContext'
 import { cacheKeys } from '@/lib/cacheKeys'
 import { queryCachePolicy } from '@/lib/queryClient'
+
 import { useContractQuery } from './useContractQuery'
 
 /**

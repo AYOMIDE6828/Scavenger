@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+import { BarChartComponent } from './BarChartComponent'
 import { BarChartCard, LineChartCard, PieChartCard } from './ChartCards'
 import { DEFAULT_CHART_COLORS } from './chartConfig'
-import { BarChartComponent } from './BarChartComponent'
 import { LineChartComponent } from './LineChartComponent'
 import { PieChartComponent } from './PieChartComponent'
 

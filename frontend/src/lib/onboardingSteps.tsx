@@ -1,4 +1,5 @@
 import { Step } from 'react-joyride'
+
 import { UserRole } from '@/hooks/useOnboarding'
 
 export const getOnboardingSteps = (role: UserRole): Step[] => {

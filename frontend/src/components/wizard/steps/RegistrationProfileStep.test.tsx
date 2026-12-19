@@ -1,8 +1,8 @@
 // Test suite for Registration Profile Step (#1221)
 // Validates user profile information collection in wizard flow
 
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
 import 'react-hook-form'
 
 interface ProfileFormData {

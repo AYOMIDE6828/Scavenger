@@ -1,12 +1,13 @@
-import { useState } from 'react'
 import { Navigation, Trash2, Play, Save, Share2, FolderOpen, X, MapPin } from 'lucide-react'
+import { useState } from 'react'
+
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { useAppTitle } from '@/hooks/useAppTitle'
 import { useMapData } from '@/hooks/useMapData'
 import { useRoutePlanner, RouteStop } from '@/hooks/useRoutePlanner'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Badge } from '@/components/ui/Badge'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { wasteTypeLabel } from '@/lib/helpers'
 
 export function RoutePlannerPage() {

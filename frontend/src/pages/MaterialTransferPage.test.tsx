@@ -1,7 +1,9 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { MaterialTransferPage } from './MaterialTransferPage'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+
 import { WasteType } from '@/api/types'
+
+import { MaterialTransferPage } from './MaterialTransferPage'
 
 vi.mock('@/context/ContractContext', () => ({
   useContract: vi.fn(() => ({
@@ -467,7 +469,7 @@ describe('MaterialTransferPage', () => {
       const wasteItem = screen.getByText(/Paper|Plastic/).closest('button')
       fireEvent.click(wasteItem!)
 
-      let nextButton = screen.getByText(/Next/)
+      const nextButton = screen.getByText(/Next/)
       fireEvent.click(nextButton)
 
       await waitFor(() => {

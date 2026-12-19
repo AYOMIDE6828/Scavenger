@@ -1,4 +1,5 @@
 import { useWalletStore } from '@/store'
+
 import { connectWallet, getNetworkMismatchMessage, signTransactionXDR } from './service'
 
 export interface WalletContextType {

@@ -1,15 +1,17 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Card } from '../ui/Card'
-import { Button } from '../ui/Button'
-import { WasteTypeStep } from './steps/WasteTypeStep'
-import { WasteDetailsStep } from './steps/WasteDetailsStep'
-import { LocationStep } from './steps/LocationStep'
-import { ReviewStep } from './steps/ReviewStep'
-import { ProgressIndicator } from './ProgressIndicator'
+
 import { WasteType } from '@/api/types'
 import { wasteSubmissionSchema } from '@/lib/validation/wasteSubmission'
+
+import { ProgressIndicator } from './ProgressIndicator'
+import { Button } from '../ui/Button'
+import { Card } from '../ui/Card'
+import { LocationStep } from './steps/LocationStep'
+import { ReviewStep } from './steps/ReviewStep'
+import { WasteDetailsStep } from './steps/WasteDetailsStep'
+import { WasteTypeStep } from './steps/WasteTypeStep'
 
 interface WasteSubmissionFormData {
   wasteType: WasteType | ''

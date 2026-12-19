@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import {
   encodeQR,
   decodeQR,
@@ -128,19 +129,19 @@ describe('QR Utilities', () => {
 
   describe('handleQRScanError', () => {
     it('should handle permission errors', () => {
-      const error = new Error('Permission denied')
+      const error = new Error('Permission denied.')
       const message = handleQRScanError(error)
       expect(message).toContain('permission')
     })
 
     it('should handle camera access errors', () => {
-      const error = new Error('Camera not accessible')
+      const error = new Error('Camera not accessible.')
       const message = handleQRScanError(error)
       expect(message).toContain('camera')
     })
 
     it('should handle device not found errors', () => {
-      const error = new Error('Device not found')
+      const error = new Error('Device not found.')
       const message = handleQRScanError(error)
       expect(message).toContain('available')
     })
@@ -157,7 +158,7 @@ describe('QR Utilities', () => {
     })
 
     it('should handle case-insensitive error messages', () => {
-      const error = new Error('PERMISSION DENIED')
+      const error = new Error('PERMISSION DENIED.')
       const message = handleQRScanError(error)
       expect(message).toContain('permission')
     })

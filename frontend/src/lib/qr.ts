@@ -41,7 +41,7 @@ export function validateQRPayload(payload: unknown): boolean {
  */
 export function encodeQR(data: unknown, options: QREncodeOptions = {}): string {
   if (!validateQRPayload(data)) {
-    throw new Error('Invalid QR payload: payload is empty, too long, or malformed')
+    throw new Error('Invalid QR payload: payload is empty, too long, or malformed.')
   }
 
   const { size = DEFAULT_QR_SIZE, errorCorrection = DEFAULT_ERROR_CORRECTION } = options

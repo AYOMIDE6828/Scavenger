@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import { linearRegression, usePredictiveAnalytics, DataPoint } from '@/hooks/usePredictiveAnalytics'
+import { describe, it, expect } from 'vitest'
+
 import { Waste, WasteType } from '@/api/types'
+import { linearRegression, usePredictiveAnalytics, DataPoint } from '@/hooks/usePredictiveAnalytics'
 
 // ── linearRegression tests ────────────────────────────────────────────────────
 

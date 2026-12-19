@@ -1,27 +1,29 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Loader2 } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
-import { Loader2 } from 'lucide-react'
+
 import { WasteType } from '@/api/types'
-import { useImageUpload } from '@/hooks/useImageUpload'
-import { useAuth } from '@/contexts/AuthContext'
-import { useNetwork } from '@/contexts/NetworkContext'
-import { useTheme } from '@/contexts/ThemeContext'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { LoadingState } from '@/components/ui/LoadingState'
+import { useToast } from '@/components/ui/Toast'
+import { useAuth } from '@/contexts/AuthContext'
+import { useNetwork } from '@/contexts/NetworkContext'
+import { useTheme } from '@/contexts/ThemeContext'
+import { useImageUpload } from '@/hooks/useImageUpload'
+import { STATUSES, type Status } from '@/lib/constants'
+import { getSubmitErrorMessage, getPhotoError } from '@/lib/format'
 import {
   wasteSubmissionSchema,
   toWeightInGrams,
   type WeightUnit
 } from '@/lib/validation/wasteSubmission'
-import { STATUSES, type Status } from '@/lib/constants'
-import { getSubmitErrorMessage, getPhotoError } from '@/lib/format'
+
 import { WasteSubmissionFields, type WasteFormValues } from './WasteSubmissionFields'
 import { WasteSubmissionImageUpload } from './WasteSubmissionImageUpload'
 import { WasteSubmissionSummary } from './WasteSubmissionSummary'
-import { useToast } from '@/components/ui/Toast'
 
 export { WasteSubmissionFields } from './WasteSubmissionFields'
 export { WasteSubmissionImageUpload } from './WasteSubmissionImageUpload'

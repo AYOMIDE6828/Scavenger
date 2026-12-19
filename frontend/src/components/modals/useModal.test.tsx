@@ -1,4 +1,3 @@
-import { describe, it, expect } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 
 /**
@@ -26,6 +25,7 @@ function useModal(initialOpen = false): UseModalState {
 }
 
 import React from 'react'
+import { describe, it, expect } from 'vitest'
 
 describe('useModal Hook', () => {
   it('should initialize with closed state by default', () => {

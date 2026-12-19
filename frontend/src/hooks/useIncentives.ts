@@ -1,8 +1,8 @@
 import { Incentive, WasteType } from '@/api/types'
 import { useWallet } from '@/context/WalletContext'
+import { useContractQuery, useContractMutation } from '@/hooks/useContractQuery'
 import { useToast } from '@/hooks/useToast'
 import { cacheKeys } from '@/lib/cacheKeys'
-import { useContractQuery, useContractMutation } from '@/hooks/useContractQuery'
 
 const INCENTIVES_STALE_TIME = 30 * 1000 // 30 seconds
 

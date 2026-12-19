@@ -1,9 +1,10 @@
-import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
-import { LineChartComponent } from './LineChartComponent'
-import { BarChartComponent } from './BarChartComponent'
-import { PieChartComponent } from './PieChartComponent'
+import { describe, it, expect } from 'vitest'
+
 import { AreaChartComponent } from './AreaChartComponent'
+import { BarChartComponent } from './BarChartComponent'
+import { LineChartComponent } from './LineChartComponent'
+import { PieChartComponent } from './PieChartComponent'
 
 describe('Chart Components', () => {
   const mockData = [

@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
 import { type UseFormRegister, type UseFormWatch, type FieldErrors } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+
 import { Input } from '@/components/ui/Input'
-import { convertWeight, type WeightUnit } from '@/lib/validation/wasteSubmission'
 import { formatWeightConversion, getWeightPlaceholder, getWeightUnitLabel } from '@/lib/format'
+import { convertWeight, type WeightUnit } from '@/lib/validation/wasteSubmission'
+
 import type { WasteFormValues } from './WasteSubmissionFields'
 
 /**

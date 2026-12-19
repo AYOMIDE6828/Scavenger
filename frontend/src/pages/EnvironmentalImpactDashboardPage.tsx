@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   Leaf,
   Zap,
@@ -14,15 +13,17 @@ import {
   Target,
   TrendingUp
 } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useImpactCalculator } from '@/hooks/useImpactCalculator'
-import { useAppTitle } from '@/hooks/useAppTitle'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
+
 import { Badge } from '@/components/ui/Badge'
-import { StatCard } from '@/components/ui/StatCard'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { StatCardSkeleton } from '@/components/ui/Skeletons'
+import { StatCard } from '@/components/ui/StatCard'
+import { useAppTitle } from '@/hooks/useAppTitle'
+import { useImpactCalculator } from '@/hooks/useImpactCalculator'
 
 // ── Milestone definitions ────────────────────────────────────────────────────
 

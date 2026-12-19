@@ -1,8 +1,10 @@
-import { describe, it, expect, vi } from 'vitest'
 import { existsSync } from 'fs'
 import { resolve } from 'path'
+
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { describe, it, expect, vi } from 'vitest'
+
 import { WasteSubmissionForm } from '@/components/WasteSubmissionForm'
 
 const srcDir = resolve(__dirname, '..')

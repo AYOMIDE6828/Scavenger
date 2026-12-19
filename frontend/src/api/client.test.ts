@@ -15,6 +15,7 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+
 import { ScavengerClient, type ClientOptions } from './client'
 import { WasteType, Role } from './types'
 import type { Participant, Material, Incentive, GlobalMetrics, ParticipantStats } from './types'

@@ -189,10 +189,9 @@ WebSocket frames use a different code space (see `backend/src/errors/ws_errors.r
 
 ## Intentionally Kept Exceptions
 
-### `src/utils/errors.ts` — root-level utility module
+### `src/utils/errors.ts` — root-level utility module (removed)
 
-The file at `src/utils/errors.ts` uses hyphenated codes (`AUTH-001`, `VAL-001`, …).
-This module is a standalone utility for formatting and validating error message strings
-(i.e., linting message text quality). It is **not** an API error-response module and is
-not consumed by the backend or indexer HTTP handlers. Its codes are internal labels and
-are not sent over the wire; therefore they are deliberately excluded from this contract.
+The root-level `src/` directory, including the `src/utils/errors.ts` re-export shim, was
+removed in #1933. It had no importers; the canonical error utilities live in
+`packages/shared/src/errors.ts`. The exception that previously applied to its
+hyphenated codes (`AUTH-001`, `VAL-001`, …) no longer applies.

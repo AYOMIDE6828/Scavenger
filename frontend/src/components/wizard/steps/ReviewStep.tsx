@@ -1,5 +1,6 @@
-import { Card } from '../../ui/Card'
 import { WasteType } from '@/api/types'
+import { Card } from '@/components/ui/Card'
+
 import { ReviewStepProps } from '../types'
 
 const WASTE_TYPE_LABELS: Record<WasteType, string> = {

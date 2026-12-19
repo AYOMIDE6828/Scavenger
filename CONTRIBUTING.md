@@ -109,6 +109,31 @@ pre-commit run cargo-fmt --all-files
 pre-commit run prettier --all-files
 ```
 
+### Husky and lint-staged (JS/TS)
+
+Running `pnpm install` installs [Husky](https://typicode.github.io/husky/) through its
+`prepare` script. The `.husky/pre-commit` hook runs [lint-staged](https://github.com/lint-staged/lint-staged)
+on the files you staged:
+
+| Staged files                 | Command                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| Any text file                | Prettier `--write` (the same version CI checks with)    |
+| `frontend/src/**/*.{ts,tsx}` | ESLint `--fix --max-warnings 0` in the frontend package |
+
+After lint-staged, the hook runs the `cargo-fmt` and `gitleaks` hooks from
+`.pre-commit-config.yaml` if `pre-commit` is installed. Husky replaces `.git/hooks`, so
+those hooks would otherwise stop running.
+
+**Bypass policy.** Skipping hooks is allowed only for local work-in-progress commits, and
+the CI checks still gate the pull request:
+
+- Use `git commit --no-verify` (or `HUSKY=0 git commit`) for a local WIP commit that you
+  will fix up before opening a PR.
+- Do not bypass hooks for the final commits of a PR. Reviewers expect the commits to pass
+  the same checks CI runs (Prettier, ESLint, rustfmt, gitleaks).
+- Set `HUSKY=0` in your shell only if you need to disable hook installation entirely, for
+  example in a CI container. Do not commit that setting.
+
 ---
 
 ## Code Style Guidelines

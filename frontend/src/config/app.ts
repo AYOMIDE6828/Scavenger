@@ -1,5 +1,5 @@
-import { ContractConfig } from '../types'
 import { LogLevel } from '../lib/constants'
+import { ContractConfig } from '../types'
 import { env } from './env'
 
 interface AppConfig {

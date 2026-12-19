@@ -1,6 +1,7 @@
 // Tests for CalendarGrid rendering and date helpers (#1844).
-import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+
 import { CalendarGrid } from './CalendarGrid'
 
 vi.mock('react-i18next', () => ({

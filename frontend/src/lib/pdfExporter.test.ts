@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+
 import PDFExporter, { WasteData } from './pdfExporter'
 
 describe('PDFExporter', () => {

@@ -10,8 +10,9 @@
  *  - state lifecycle (isLoading → data/error) is correct
  *  - no unreachable "dry-run preview" branch exists
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
 import { useImport } from './useImport'
 
 // ── FileReader mock ───────────────────────────────────────────────────────

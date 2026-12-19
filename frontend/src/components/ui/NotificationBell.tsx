@@ -1,9 +1,10 @@
-import { useState, useRef } from 'react'
 import { Bell } from 'lucide-react'
+import { useState, useRef } from 'react'
+
 import { Button } from '@/components/ui/Button'
 import { NotificationPanel } from '@/components/ui/NotificationPanel'
-import { useNotifications } from '@/hooks/useNotifications'
 import { useWallet } from '@/context/WalletContext'
+import { useNotifications } from '@/hooks/useNotifications'
 import { cn } from '@/lib/utils'
 
 interface NotificationBellProps {

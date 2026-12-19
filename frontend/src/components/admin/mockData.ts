@@ -1,7 +1,7 @@
-import type { AdminUser, MockUser } from './UsersTab'
 import type { Dispute } from './DisputesTab'
+import type { AdminUser, MockUser } from './UsersTab'
 
-export type { AdminUser, MockUser, Dispute }
+export type { AdminUser, Dispute, MockUser }
 
 export const MOCK_USERS: AdminUser[] = [
   {
