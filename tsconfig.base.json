@@ -23,7 +23,6 @@
         "emitDecoratorMetadata": true,
         "baseUrl": ".",
         "paths": {
-            "@/*": ["src/*"],
             "@contracts/*": ["contracts/*"],
             "@shared/*": ["shared/*"]
         }
