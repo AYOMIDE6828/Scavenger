@@ -72,8 +72,8 @@ describe('Timestamp Manipulation: Future-dated Submissions', () => {
           expect(waste.submitted_at).toBeGreaterThan(clientTimestamp)
         }
       }
-    } catch {
-      expect(true).toBe(true)
+    } catch (error: any) {
+      expect(error.response?.status ?? 0).not.toBe(500)
     }
   })
 })
@@ -94,8 +94,8 @@ describe('Timestamp Manipulation: Backdated Transfers', () => {
           expect(transfer.transferred_at).toBeGreaterThan(pastTimestamp)
         }
       }
-    } catch {
-      expect(true).toBe(true)
+    } catch (error: any) {
+      expect(error.response?.status ?? 0).not.toBe(500)
     }
   })
 
@@ -117,8 +117,8 @@ describe('Timestamp Manipulation: Backdated Transfers', () => {
           }
         }
       }
-    } catch {
-      expect(true).toBe(true)
+    } catch (error: any) {
+      expect(error.response?.status ?? 0).not.toBe(500)
     }
   })
 
@@ -198,8 +198,8 @@ describe('Timestamp Manipulation: Reward Calculation Timing', () => {
           expect(response.data.claimed_at).toBeLessThanOrEqual(now + 60)
         }
       }
-    } catch {
-      expect(true).toBe(true)
+    } catch (error: any) {
+      expect(error.response?.status ?? 0).not.toBe(500)
     }
   })
 
@@ -272,7 +272,7 @@ describe('Timestamp Manipulation: Transaction Replay', () => {
     try {
       const replay = await axios.post(`${API_URL}/waste/verify`, verifyPayload)
       if (replay.status === 200) {
-        expect(true).toBe(true)
+        expect.fail('Replayed verification request was accepted')
       }
     } catch (error: any) {
       expect([400, 403, 409, 422]).toContain(error.response?.status)
@@ -311,8 +311,8 @@ describe('Timestamp Manipulation: Transaction Replay', () => {
         expect(response.data.transaction.timestamp).toBeDefined()
         expect(response.data.transaction.expiry).toBeDefined()
       }
-    } catch {
-      expect(true).toBe(true)
+    } catch (error: any) {
+      expect(error.response?.status ?? 0).not.toBe(500)
     }
   })
 })

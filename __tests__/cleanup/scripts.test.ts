@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
+import { REPO_ROOT } from '../support/repo'
 
 describe('Scripts Cleanup (Issue #1778)', () => {
-  const scriptsDir = path.resolve(__dirname, '../../scripts')
+  const scriptsDir = path.join(REPO_ROOT, 'scripts')
 
   it('should not have duplicate run-perf-tests.sh in scripts/', () => {
     // The canonical performance test runner lives in performance/run-perf-tests.sh
