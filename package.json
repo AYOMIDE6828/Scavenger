@@ -9,6 +9,7 @@
         "format:check": "./frontend/node_modules/.bin/prettier --check ."
     },
     "devDependencies": {
-        "ts-prune": "^0.10.3"
+        "pg": "^8.13.3",
+        "vitest": "^4.1.12"
     }
 }
