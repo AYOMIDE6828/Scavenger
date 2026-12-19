@@ -53,7 +53,8 @@ find . -type f \
   -not -name "*.log" \
   -not -name "*.pid" \
   | while read -r file; do
-    if file "$file" | grep -q "text" && file "$file" | grep -q "CRLF"; then
+    file_type=$(file "$file")
+    if [[ "$file_type" == *text* && "$file_type" == *CRLF* ]]; then
       echo "$file"
     fi
   done > "$TMPFILE"

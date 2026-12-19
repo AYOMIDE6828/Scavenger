@@ -26,6 +26,16 @@
 
 name: scavngr-dev
 
+# Shared values, defined once and referenced with YAML anchors below. The dev override
+# (docker-compose.dev.yml) inherits them by not redefining them.
+x-database-url: &database-url postgresql://scavngr:scavngr_dev@postgres:5432/scavngr
+x-redis-url: &redis-url redis://redis:6379
+x-data-dependencies: &data-dependencies
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+
 services:
   # ── Stellar standalone network ──────────────────────────────────────────────
   stellar:
@@ -82,19 +92,15 @@ services:
       - '8080:8080'
     environment:
       RUST_LOG: debug
-      DATABASE_URL: postgresql://scavngr:scavngr_dev@postgres:5432/scavngr
-      REDIS_URL: redis://redis:6379
+      DATABASE_URL: *database-url
+      REDIS_URL: *redis-url
       STORAGE_PATH: /tmp
       AWS_REGION: us-east-1
     volumes:
       - ./backend:/app
       - cargo_cache:/usr/local/cargo/registry
       - target_cache:/app/target
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+    depends_on: *data-dependencies
     healthcheck:
       test: ['CMD-SHELL', 'curl -sf http://localhost:8080/health || exit 1']
       interval: 10s
@@ -110,8 +116,8 @@ services:
     ports:
       - '3001:3001'
     environment:
-      DATABASE_URL: postgresql://scavngr:scavngr_dev@postgres:5432/scavngr
-      REDIS_URL: redis://redis:6379
+      DATABASE_URL: *database-url
+      REDIS_URL: *redis-url
       STELLAR_RPC_URL: http://stellar:8000/soroban/rpc
       NETWORK_PASSPHRASE: 'Standalone Network ; February 2017'
       CONTRACT_ID: ${CONTRACT_ID:-}
@@ -120,10 +126,7 @@ services:
     volumes:
       - ./indexer/src:/app/src
     depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+      <<: *data-dependencies
       stellar:
         condition: service_healthy
 
@@ -168,8 +171,7 @@ services:
     ports:
       - '9090:9090'
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./monitoring/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     depends_on:
       - backend
@@ -186,8 +188,7 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: 'false'
     volumes:
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
       - grafana_data:/var/lib/grafana
     depends_on:
       - prometheus
@@ -200,7 +201,7 @@ services:
     ports:
       - '9093:9093'
     volumes:
-      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./config/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
       - alertmanager_data:/alertmanager
     restart: unless-stopped
 
@@ -262,7 +263,7 @@ services:
     image: docker.elastic.co/logstash/logstash:8.13.0
     profiles: ['logging']
     volumes:
-      - ./logging/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - ./config/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
     ports:
       - '5044:5044'
       - '5000:5000/tcp'
@@ -281,7 +282,7 @@ services:
     user: root
     command: filebeat -e -strict.perms=false
     volumes:
-      - ./logging/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ./config/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
     depends_on:
@@ -308,7 +309,8 @@ services:
       elasticsearch:
         condition: service_healthy
     volumes:
-      - ./logging/es-setup.sh:/es-setup.sh:ro
+      - ./config/es-setup.sh:/es-setup.sh:ro
+      - ./config/ilm-policy.json:/config/ilm-policy.json:ro
     entrypoint: ['/bin/sh', '/es-setup.sh']
     restart: 'no'
 

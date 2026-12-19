@@ -95,7 +95,7 @@ CONTRACT_COVERAGE_DIR="${CONTRACT_DIR}/coverage"
 
 echo "==> [1/4] Running coverage for stellar-contract..."
 
-if ! rustup component list --installed | grep -q "llvm-tools-preview"; then
+if ! grep -q "llvm-tools-preview" <<< "$(rustup component list --installed)"; then
   echo "    Installing llvm-tools-preview..."
   rustup component add llvm-tools-preview
 fi

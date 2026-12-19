@@ -80,7 +80,7 @@ echo ""
 # Check stats updates
 echo "Checking stats updates..."
 check_pattern "stellar-contract/src/lib.rs" "Self::update_participant_stats" "stats update function called"
-if grep -c "Self::update_participant_stats" "stellar-contract/src/lib.rs" | grep -q "[4-9]"; then
+if grep -q "[4-9]" <<< "$(grep -c "Self::update_participant_stats" "stellar-contract/src/lib.rs")"; then
     echo -e "${GREEN}✓${NC} stats updated in multiple locations"
     ((CHECKS_PASSED++))
 else
@@ -126,7 +126,7 @@ echo ""
 echo "Checking for common issues..."
 
 # Check that register_participant has correct signature
-if grep -A 5 "pub fn register_participant" "stellar-contract/src/lib.rs" | grep -q "name: soroban_sdk::Symbol"; then
+if grep -q "name: soroban_sdk::Symbol" <<< "$(grep -A 5 "pub fn register_participant" "stellar-contract/src/lib.rs")"; then
     echo -e "${GREEN}✓${NC} register_participant has correct signature"
     ((CHECKS_PASSED++))
 else
@@ -135,7 +135,7 @@ else
 fi
 
 # Check that all tests are updated
-if grep -A 10 "test_register_participant" "stellar-contract/src/lib.rs" | grep -q "Symbol::new"; then
+if grep -q "Symbol::new" <<< "$(grep -A 10 "test_register_participant" "stellar-contract/src/lib.rs")"; then
     echo -e "${GREEN}✓${NC} test_register_participant updated"
     ((CHECKS_PASSED++))
 else

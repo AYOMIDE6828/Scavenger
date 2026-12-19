@@ -43,7 +43,7 @@ find . -type f \
   -not -path "*.pid" \
   | while read -r file; do
     # Check if file is a text file
-    if file "$file" | grep -q "text"; then
+    if [[ "$(file "$file")" == *text* ]]; then
       # Convert CRLF to LF
       sed -i 's/\r$//' "$file"
       echo "  Normalized: $file"
