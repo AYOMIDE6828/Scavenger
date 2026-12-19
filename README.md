@@ -50,18 +50,18 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-| Variable                     | Used by                    | Description                                                     |
-| ---------------------------- | -------------------------- | --------------------------------------------------------------- |
-| `DATABASE_URL`               | backend, indexer           | PostgreSQL connection string (matches `docker-compose.dev.yml`) |
-| `REDIS_URL`                  | backend, indexer           | Redis connection string                                         |
-| `S3_BUCKET`                  | backend                    | Object storage bucket for uploads                               |
-| `AWS_REGION`                 | backend                    | AWS region for S3                                               |
-| `SENDGRID_API_KEY`           | backend                    | Transactional email delivery                                    |
-| `FIREBASE_PROJECT_ID`        | backend, frontend          | Firebase project for auth                                       |
-| `STELLAR_RPC_URL`            | backend, indexer, scripts  | Soroban RPC endpoint                                            |
-| `CONTRACT_ID`                | backend, indexer, frontend | Deployed Scavngr contract ID                                    |
-| `STELLAR_NETWORK_PASSPHRASE` | backend, indexer, scripts  | Network passphrase (testnet/mainnet)                            |
-| `SOROBAN_RPC_HOST`           | scripts, Soroban CLI       | RPC host used by CLI and setup scripts                          |
+| Variable                     | Used by                    | Description                                                |
+| ---------------------------- | -------------------------- | ---------------------------------------------------------- |
+| `DATABASE_URL`               | backend, indexer           | PostgreSQL connection string (set in `docker-compose.yml`) |
+| `REDIS_URL`                  | backend, indexer           | Redis connection string                                    |
+| `S3_BUCKET`                  | backend                    | Object storage bucket for uploads                          |
+| `AWS_REGION`                 | backend                    | AWS region for S3                                          |
+| `SENDGRID_API_KEY`           | backend                    | Transactional email delivery                               |
+| `FIREBASE_PROJECT_ID`        | backend, frontend          | Firebase project for auth                                  |
+| `STELLAR_RPC_URL`            | backend, indexer, scripts  | Soroban RPC endpoint                                       |
+| `CONTRACT_ID`                | backend, indexer, frontend | Deployed Scavngr contract ID                               |
+| `STELLAR_NETWORK_PASSPHRASE` | backend, indexer, scripts  | Network passphrase (testnet/mainnet)                       |
+| `SOROBAN_RPC_HOST`           | scripts, Soroban CLI       | RPC host used by CLI and setup scripts                     |
 
 ### From-Scratch Setup Path
 
