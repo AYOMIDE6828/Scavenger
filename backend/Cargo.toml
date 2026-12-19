@@ -64,6 +64,9 @@ hmac = "0.12"
 #   actix-web-actors  — actix-ws already covers the one websocket handler in use.
 
 [dev-dependencies]
+# #1897: mockall re-added for services_mockall_tests.rs — mock! macros are
+# used directly in that integration-test file (not in src/).
+mockall = "=0.13.1"
 # mockall, tokio-test, tempfile removed by #1085: no `#[automock]`/`mock!`,
 # `tokio_test::`, or `tempfile::` reference anywhere in src/.
 wiremock = "=0.6.5"
