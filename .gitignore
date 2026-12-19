@@ -76,6 +76,13 @@ test-results/
 build/
 out/
 
+# tsc output emitted beside TypeScript sources in packages (#1934). The packages
+# are TypeScript-only, so these names must never be committed.
+packages/*/src/*.js
+packages/*/src/*.js.map
+packages/*/src/*.d.ts
+packages/*/src/*.d.ts.map
+
 # OS
 Thumbs.db
 .kiro/
