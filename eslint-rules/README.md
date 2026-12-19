@@ -14,6 +14,18 @@ Custom ESLint rules for the Scavenger monorepo.
 
 No rules were removed.
 
+## Tests and review — Issue #1930
+
+Each rule is covered by ESLint `RuleTester` suites in
+`frontend/src/lib/eslint-rules.test.ts`. They run as part of the
+frontend unit project (`pnpm --filter scavngr-frontend test`), so CI executes them.
+
+Re-audit on this issue: both rules are still referenced from
+`frontend/eslint.config.js` and `indexer/eslint.config.js`, so none were removed.
+`error-message-format` now implements the auto-fix the table above describes:
+capitalisation and the trailing period are fixed by `eslint --fix`, while vague
+wording is reported without a fix.
+
 ---
 
 ## Rules
