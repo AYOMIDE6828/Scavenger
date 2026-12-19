@@ -1,4 +1,4 @@
-import { RateLimiter } from './rate-limiter'
+import { RateLimiter } from './rateLimiter'
 
 export { RateLimiter }
-export type { RateLimitConfig, UserTier } from './rate-limiter'
+export type { RateLimitConfig, UserTier } from './rateLimiter'

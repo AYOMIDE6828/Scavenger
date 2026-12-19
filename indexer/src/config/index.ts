@@ -43,8 +43,8 @@
  * default and are reported by `validateConfig()` as a startup warning.
  */
 
-import { int, oneOf, parseSchema, str } from './env-schema'
-import type { EnvIssue, EnvSource } from './env-schema'
+import { int, oneOf, parseSchema, str } from './envSchema'
+import type { EnvIssue, EnvSource } from './envSchema'
 
 export const DEFAULT_DATABASE_URL = 'postgresql://localhost/scavenger'
 export const DEFAULT_RPC_URL = 'https://soroban-testnet.stellar.org'

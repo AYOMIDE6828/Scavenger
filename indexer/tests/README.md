@@ -30,7 +30,7 @@ npm run test:coverage
 ## Job Queue Integration Tests
 
 The `job-queue.test.ts` and `jobs-integration.test.ts` files test the `JobQueue` class
-from `src/jobs/job-queue.ts`. They cover:
+from `src/jobs/jobQueue.ts`. They cover:
 
 - **Enqueue/retrieve**: Basic job lifecycle
 - **Processing**: Job execution with registered processors

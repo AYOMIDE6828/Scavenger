@@ -1,5 +1,5 @@
-import { int, oneOf, parseSchema, str } from '../src/config/env-schema';
-import type { EnvIssue, EnvSource, Field } from '../src/config/env-schema';
+import { int, oneOf, parseSchema, str } from '../src/config/envSchema';
+import type { EnvIssue, EnvSource, Field } from '../src/config/envSchema';
 
 function run<T>(field: Field<T>, env: EnvSource): { value: T; issues: EnvIssue[] } {
   const issues: EnvIssue[] = [];
