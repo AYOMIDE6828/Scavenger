@@ -13,6 +13,12 @@ packages:
 allowBuilds:
   '@firebase/util': true
   core-js: true
+  # Explicitly denied: optional native add-ons / donation-only postinstall that
+  # the project does not need. Listing them here stops pnpm from failing the
+  # frozen-lockfile install with ERR_PNPM_IGNORED_BUILDS.
+  core-js-pure: false
+  cpu-features: false
+  ssh2: false
   esbuild: true
   msw: true
   protobufjs: true
