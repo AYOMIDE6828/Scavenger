@@ -11,7 +11,10 @@
  * imports from `frontend/src/api/types` continue to work unchanged.
  */
 
-import { WasteType, WasteStatus, TransferStatus } from '../constants'
+import { WasteStatus, WasteType } from '@scavngr/types'
+
+/** Lifecycle status of a material transfer (frontend-owned; not in @scavngr/types). */
+export type TransferStatus = 'pending' | 'in-transit' | 'delivered' | 'confirmed'
 
 export enum Role {
   Recycler = 'Recycler',
@@ -19,7 +22,7 @@ export enum Role {
   Manufacturer = 'Manufacturer'
 }
 
-export { WasteType, WasteStatus, TransferStatus }
+export { WasteStatus, WasteType }
 
 export interface Participant {
   address: string

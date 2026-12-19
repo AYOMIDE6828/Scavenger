@@ -1,20 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import axios from 'axios'
-
-const API_URL = process.env.API_URL || 'http://localhost:3000/api'
+import { API_URL, registerParticipant } from './support/api'
 
 describe('Contract-Backend Integration', () => {
   it('should sync participant data from contract to backend', async () => {
     const userId = `sync_test_${Date.now()}`
 
     // Register through API
-    await axios.post(`${API_URL}/participants/register`, {
-      address: userId,
-      role: 'recycler',
-      name: 'Sync Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: userId, role: 'recycler', name: 'Sync Test' })
 
     // Verify in backend database
     const response = await axios.get(`${API_URL}/participants/${userId}`)
@@ -27,21 +20,9 @@ describe('Contract-Backend Integration', () => {
     const collector = `collector_${Date.now()}`
 
     // Register participants
-    await axios.post(`${API_URL}/participants/register`, {
-      address: recycler,
-      role: 'recycler',
-      name: 'Recycler',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: recycler, role: 'recycler', name: 'Recycler' })
 
-    await axios.post(`${API_URL}/participants/register`, {
-      address: collector,
-      role: 'collector',
-      name: 'Collector',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: collector, role: 'collector', name: 'Collector' })
 
     // Submit waste
     const wasteRes = await axios.post(`${API_URL}/waste/submit`, {
@@ -73,13 +54,7 @@ describe('Contract-Backend Integration', () => {
     const manufacturer = `mfr_${Date.now()}`
 
     // Register manufacturer
-    await axios.post(`${API_URL}/participants/register`, {
-      address: manufacturer,
-      role: 'manufacturer',
-      name: 'Manufacturer',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: manufacturer, role: 'manufacturer', name: 'Manufacturer' })
 
     // Create incentive
     const incentiveRes = await axios.post(`${API_URL}/incentives/create`, {
@@ -101,13 +76,7 @@ describe('Contract-Backend Integration', () => {
     const submitter = `batch_test_${Date.now()}`
 
     // Register
-    await axios.post(`${API_URL}/participants/register`, {
-      address: submitter,
-      role: 'recycler',
-      name: 'Batch Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: submitter, role: 'recycler', name: 'Batch Test' })
 
     // Batch submit waste
     const materials = [
@@ -132,21 +101,9 @@ describe('Contract-Backend Integration', () => {
     const manufacturer = `reward_mfr_${Date.now()}`
 
     // Register participants
-    await axios.post(`${API_URL}/participants/register`, {
-      address: recycler,
-      role: 'recycler',
-      name: 'Recycler',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: recycler, role: 'recycler', name: 'Recycler' })
 
-    await axios.post(`${API_URL}/participants/register`, {
-      address: manufacturer,
-      role: 'manufacturer',
-      name: 'Manufacturer',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: manufacturer, role: 'manufacturer', name: 'Manufacturer' })
 
     // Create incentive
     const incentiveRes = await axios.post(`${API_URL}/incentives/create`, {
@@ -195,13 +152,7 @@ describe('Contract-Backend Integration', () => {
     const userId = `integrity_test_${Date.now()}`
 
     // Register
-    await axios.post(`${API_URL}/participants/register`, {
-      address: userId,
-      role: 'recycler',
-      name: 'Integrity Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: userId, role: 'recycler', name: 'Integrity Test' })
 
     // Submit multiple wastes
     const wasteIds = []

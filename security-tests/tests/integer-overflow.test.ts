@@ -219,14 +219,14 @@ describe('Integer Overflow: Budget Calculations', () => {
    */
   it('should handle incentive creation with max u64 budget', async () => {
     try {
-      await axios.post(`${API_URL}/incentive/create`, {
+      const response = await axios.post(`${API_URL}/incentive/create`, {
         rewarder: 'MANUFACTURER_OVERFLOW_1',
         waste_type: 'plastic',
         reward_points: 100,
         total_budget: '18446744073709551615' // u64::MAX
       })
       // May succeed or fail, but should not crash
-      expect(true).toBe(true)
+      expect(response.status).toBeLessThan(500)
     } catch (error: any) {
       expect(error.response?.status).not.toBe(500)
     }

@@ -31,6 +31,24 @@ jobs:
           name: contract-performance-results
           path: performance-results.txt
 
+  # Deterministic budget gate: needs no server or k6. Validates the endpoint
+  # budgets and checks the committed sample results against them. Blocking.
+  performance-budgets:
+    name: Performance Budgets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run budget unit tests
+        run: node --test performance/check-budgets.test.mjs
+
+      - name: Check sample results against budgets
+        run: node performance/check-budgets.mjs performance/fixtures/hot-endpoints-sample.json
+
   api-performance:
     name: API Performance
     runs-on: ubuntu-latest

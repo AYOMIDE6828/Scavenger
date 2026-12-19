@@ -176,6 +176,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // Consume the shared types package from source; it is not pre-built in CI.
+      '@scavngr/types': path.resolve(__dirname, '../packages/types/src/index.ts'),
       '@/components': path.resolve(__dirname, './src/components'),
       '@/pages': path.resolve(__dirname, './src/pages'),
       '@/hooks': path.resolve(__dirname, './src/hooks'),

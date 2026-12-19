@@ -16,10 +16,10 @@
             "@/api/*": ["src/api/*"],
             "@/assets/*": ["src/assets/*"],
             "@/i18n/*": ["src/i18n/*"],
-            "@/test-utils/*": ["src/test-utils/*"]
+            "@/test-utils/*": ["src/test-utils/*"],
+            "@scavngr/types": ["../packages/types/src/index.ts"]
         },
         "outDir": "./dist",
-        "rootDir": "./src",
         "module": "ESNext",
         "target": "ES2020",
         "moduleResolution": "bundler",

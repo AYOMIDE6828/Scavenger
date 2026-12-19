@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import axios from 'axios'
-
-const API_URL = process.env.API_URL || 'http://localhost:3000/api'
+import { API_URL, registerParticipant } from './support/api'
 
 describe('Contract-Frontend Integration', () => {
   let testUserId: string
@@ -11,12 +10,10 @@ describe('Contract-Frontend Integration', () => {
   })
 
   it('should register participant through frontend API', async () => {
-    const response = await axios.post(`${API_URL}/participants/register`, {
+    const response = await registerParticipant({
       address: testUserId,
       role: 'recycler',
-      name: 'Test User',
-      lat: 0,
-      lon: 0
+      name: 'Test User'
     })
 
     expect(response.status).toBe(200)
@@ -94,13 +91,7 @@ describe('Contract-Frontend Integration', () => {
     const userId = `consistency_test_${Date.now()}`
 
     // Register
-    await axios.post(`${API_URL}/participants/register`, {
-      address: userId,
-      role: 'recycler',
-      name: 'Consistency Test',
-      lat: 0,
-      lon: 0
-    })
+    await registerParticipant({ address: userId, role: 'recycler', name: 'Consistency Test' })
 
     // Submit waste
     const wasteRes = await axios.post(`${API_URL}/waste/submit`, {

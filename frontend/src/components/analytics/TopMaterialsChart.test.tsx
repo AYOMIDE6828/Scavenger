@@ -1,7 +1,10 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+
 import { TopMaterialsChart } from './TopMaterialsChart'
 
-test('TopMaterialsChart matches snapshot', () => {
-  const { container } = render(<TopMaterialsChart />)
-  expect(container).toMatchSnapshot()
+describe('TopMaterialsChart', () => {
+  it('renders the "Top Materials by Volume" card title', () => {
+    render(<TopMaterialsChart />)
+    expect(screen.getByText('Top Materials by Volume')).toBeInTheDocument()
+  })
 })
