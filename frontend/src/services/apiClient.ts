@@ -1,5 +1,7 @@
 // frontend/src/services/apiClient.ts
 
+import { getSessionToken } from '@/store/auth'
+
 /**
  * Centralized typed HTTP client.
  *
@@ -362,19 +364,12 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
 }
 
 /**
- * Default auth token resolver. Reads from localStorage when available so the
- * singleton works without explicit configuration. Callers can override this
- * via `createApiClient` when integrating with a different auth store.
+ * Default auth token resolver. Returns the in-memory session token from the
+ * auth store (#1944). Tokens are never read from localStorage, where any script
+ * on the page could take them. Callers can override this via `createApiClient`.
  */
 function defaultGetAuthToken(): string | null {
-  try {
-    if (typeof localStorage !== 'undefined') {
-      return localStorage.getItem('auth_token') ?? localStorage.getItem('token') ?? null
-    }
-  } catch {
-    // localStorage may be unavailable (SSR, privacy mode).
-  }
-  return null
+  return getSessionToken()
 }
 
 /**

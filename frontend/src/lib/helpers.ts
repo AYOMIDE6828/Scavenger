@@ -21,7 +21,6 @@ export const roleLabel = (role: Role): string =>
     [Role.Manufacturer]: 'Manufacturer'
   })[role] ?? 'Unknown'
 
-/** Validates a Stellar public key: 56 chars total, starts with G, base-32 alphabet. */
-export function isValidStellarAddress(address: string): boolean {
-  return /^G[A-Z2-7]{55}$/.test(address)
-}
+// Single source of truth for Stellar address validation (#1941). Re-exported so
+// existing `@/lib/helpers` imports keep working without a second regex copy.
+export { isValidStellarAddress } from './validation/stellarAddress'

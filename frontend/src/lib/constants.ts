@@ -104,6 +104,22 @@ export type Status = (typeof STATUSES)[keyof typeof STATUSES]
 /*                              Derived helpers                               */
 /* -------------------------------------------------------------------------- */
 
+/* -------------------------------------------------------------------------- */
+/*                                  Networks                                  */
+/* -------------------------------------------------------------------------- */
+
+// Stellar networks the frontend can target. Imported by config.ts (env
+// validation) and ContractContext.tsx. Previously referenced but never defined,
+// which made config.ts throw at module load and therefore the whole app (#1943).
+export const NETWORKS = {
+  TESTNET: 'TESTNET',
+  MAINNET: 'MAINNET',
+  FUTURENET: 'FUTURENET',
+  STANDALONE: 'STANDALONE'
+} as const
+
+export type Network = (typeof NETWORKS)[keyof typeof NETWORKS]
+
 export const ROLE_VALUES: readonly Role[] = Object.values(ROLES)
 export const WASTE_TYPE_VALUES: readonly WasteType[] = Object.values(WASTE_TYPES)
 export const STATUS_VALUES: readonly Status[] = Object.values(STATUSES)
